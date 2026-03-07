@@ -7,8 +7,8 @@ DbSqlLikeMem is an in-memory database engine for C# unit tests focused on simula
 ## Navigation
 
 - [Getting Started](wiki/Getting-Started)
-- [Providers and Compatibility](wiki/Getting-StartedProviders-and-Compatibility)
-- [Publishing](wiki/Getting-StartedPublishing)
+- [Providers and Compatibility](wiki/Providers-and-Compatibility)
+- [Publishing](wiki/Publishing)
 
 ## Quick highlights
 
