@@ -78,5 +78,6 @@ Os projetos de teste e test-tools usam o conjunto dedicado:
 
 - [Escolha do Provider](Provider-Selection.pt-BR)
 - [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)
-- [Provedores e Compatibilidade](Providers-and-Compatibility.pt-BR)
 - [Interceptação de DbConnection](DbConnection-Interception.pt-BR)
+- [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
+- [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)

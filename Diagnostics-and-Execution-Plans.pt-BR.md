@@ -8,14 +8,20 @@ DbSqlLikeMem pode expor informações de plano de execução mock e diagnóstico
 
 - `LastExecutionPlan`
 - `LastExecutionPlans`
-- Métricas como `EstimatedCost`, `EstimatedRowsRead`, `ActualRows`, `SelectivityPct`, `RowsPerMs` e `ElapsedMs`
-- Fluxos de evento por interceptação com recorder, logging, `DiagnosticListener` e `ActivitySource`
+- `GetDebugTraceSnapshot()`
+- `GetDebugTraceSnapshotText()`
+- `GetDebugTraceSnapshotJson()`
+- `GetLastDebugTraceSnapshot()`
+- `TryGetLastDebugTraceSnapshot(...)`
+- `GetLastDebugTraceSnapshotText()`
+- `GetLastDebugTraceSnapshotJson()`
 
 ## Usos práticos
 
 - Garantir que um statement percorreu o caminho esperado no teste
 - Inspecionar o último fluxo SQL executado quando o teste falha
 - Comparar comportamento relativo entre cenários no mesmo harness de teste
+- Exportar traces retidos sem reexecutar SQL
 - Coletar traces estruturados sem trocar para um banco real
 
 ## Limites importantes
@@ -24,8 +30,16 @@ DbSqlLikeMem pode expor informações de plano de execução mock e diagnóstico
 - Métricas de runtime são sinais relativos de teste, não benchmarks.
 - Ajuste fino de produção continua devendo ser validado no provider real.
 
+## Fluxo sugerido após uma falha
+
+1. Verifique `LastExecutionPlan` ou `LastExecutionPlans`.
+2. Exporte os traces retidos do lote com `GetDebugTraceSnapshotText()`.
+3. Exporte o último trace retido em JSON quando quiser anexar um artefato compacto a uma issue ou falha de teste.
+
 ## Páginas relacionadas
 
 - [Interceptação de DbConnection](DbConnection-Interception.pt-BR)
+- [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
+- [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)
 - [Limitações e Gaps Conhecidos](Limitations-and-Known-Gaps.pt-BR)
 - [Provedores e Compatibilidade](Providers-and-Compatibility.pt-BR)

@@ -23,7 +23,17 @@ O pacote core inclui um pipeline de interceptação ADO.NET que encapsula qualqu
 - `DiagnosticListenerDbConnectionInterceptor`
 - `ActivitySourceDbConnectionInterceptor`
 
-## Uso típico
+## Modos de adoção
+
+### Encapsulamento direto
+
+```csharp
+using var intercepted = connection.WithInterceptors(
+    new RecordingDbConnectionInterceptor(),
+    new LoggingDbConnectionInterceptor(Console.WriteLine));
+```
+
+### Composição por opções
 
 ```csharp
 using var intercepted = connection.WithInterception(options =>
@@ -37,6 +47,28 @@ using var intercepted = connection.WithInterception(options =>
 });
 ```
 
+### Encapsulamento por factory
+
+```csharp
+var factory = new Func<DbConnection>(() => new SqliteConnectionMock(new SqliteDbMock()))
+    .WithInterceptionFactory(options => options.UseRecording());
+
+using var interceptedConnection = factory.CreateOpenConnection();
+```
+
+### Caminho com dependency injection
+
+Para setups baseados em container, a trilha de interceptação também inclui helpers como:
+
+- `AddDbInterception(...)`
+- `AddDbInterceptionRecording(...)`
+- `AddDbInterceptionLogging(...)`
+- `AddDbInterceptionLogger(...)`
+- `AddDbInterceptionTextWriter(...)`
+- `AddDbInterceptionConnectionFactory(...)`
+
+Use `WithRegisteredInterceptors(serviceProvider)` quando os interceptors forem resolvidos por DI mais tarde no mesmo fluxo de teste ou host.
+
 ## Onde isso ajuda mais
 
 - Registrar eventos de conexão, comando e transação em testes
@@ -45,9 +77,14 @@ using var intercepted = connection.WithInterception(options =>
 - Reutilizar o mesmo pipeline por factories ou DI
 - Manter Dapper e outras bibliotecas consumidoras sobre uma `DbConnection` padrão
 
+## Interceptação e Dapper
+
+Os wrappers permanecem na superfície normal de `DbConnection`, então o Dapper continua podendo usar a conexão interceptada diretamente.
+
 ## Páginas relacionadas
 
 - [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)
 - [Diagnóstico e Planos de Execução](Diagnostics-and-Execution-Plans.pt-BR)
+- [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
 - [Extensões e Ecossistema](Extensions-and-Ecosystem.pt-BR)
 - [Integração com MiniProfiler](MiniProfiler-Integration.pt-BR)

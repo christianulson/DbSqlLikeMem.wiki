@@ -78,5 +78,6 @@ Test and test-tools projects use the dedicated override target set:
 
 - [Provider Selection](Provider-Selection)
 - [ADO.NET and Dapper](ADO.NET-and-Dapper)
-- [Providers and Compatibility](Providers-and-Compatibility)
 - [DbConnection Interception](DbConnection-Interception)
+- [Recipes and Common Scenarios](Recipes-and-Common-Scenarios)
+- [FAQ and Troubleshooting](FAQ-and-Troubleshooting)

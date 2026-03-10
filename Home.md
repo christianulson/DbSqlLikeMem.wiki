@@ -19,6 +19,13 @@ This wiki is organized for developers who need to install the library, choose th
 - [Diagnostics and Execution Plans](Diagnostics-and-Execution-Plans)
 - [Limitations and Known Gaps](Limitations-and-Known-Gaps)
 
+## Practical guides
+
+- [Recipes and Common Scenarios](Recipes-and-Common-Scenarios)
+- [Transactions and Volatile Data](Transactions-and-Volatile-Data)
+- [Schema Snapshots and Replay](Schema-Snapshots-and-Replay)
+- [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
+
 ## Ecosystem
 
 - [Extensions and Ecosystem](Extensions-and-Ecosystem)

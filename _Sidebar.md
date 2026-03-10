@@ -10,6 +10,10 @@
 - [DbConnection Interception](DbConnection-Interception)
 - [Diagnostics and Execution Plans](Diagnostics-and-Execution-Plans)
 - [Limitations and Known Gaps](Limitations-and-Known-Gaps)
+- [Recipes and Common Scenarios](Recipes-and-Common-Scenarios)
+- [Transactions and Volatile Data](Transactions-and-Volatile-Data)
+- [Schema Snapshots and Replay](Schema-Snapshots-and-Replay)
+- [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 
 ## English Providers
 
@@ -40,6 +44,10 @@
 - [Interceptação de DbConnection](DbConnection-Interception.pt-BR)
 - [Diagnóstico e Planos de Execução](Diagnostics-and-Execution-Plans.pt-BR)
 - [Limitações e Gaps Conhecidos](Limitations-and-Known-Gaps.pt-BR)
+- [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
+- [Transações e Dados Voláteis](Transactions-and-Volatile-Data.pt-BR)
+- [Snapshots de Schema e Replay](Schema-Snapshots-and-Replay.pt-BR)
+- [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)
 
 ## Provedores em Português
 

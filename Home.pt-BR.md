@@ -19,6 +19,13 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 - [Diagnóstico e Planos de Execução](Diagnostics-and-Execution-Plans.pt-BR)
 - [Limitações e Gaps Conhecidos](Limitations-and-Known-Gaps.pt-BR)
 
+## Guias práticos
+
+- [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
+- [Transações e Dados Voláteis](Transactions-and-Volatile-Data.pt-BR)
+- [Snapshots de Schema e Replay](Schema-Snapshots-and-Replay.pt-BR)
+- [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)
+
 ## Ecossistema
 
 - [Extensões e Ecossistema](Extensions-and-Ecosystem.pt-BR)
