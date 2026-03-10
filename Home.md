@@ -1,36 +1,58 @@
+Language: English | [Português (Brasil)](Home.pt-BR)
+
 # DbSqlLikeMem Wiki
 
-Welcome to the **DbSqlLikeMem** wiki.
+DbSqlLikeMem is an in-memory SQL testing ecosystem for .NET teams that want fast, deterministic tests without spinning up a real database for every run.
 
-DbSqlLikeMem is an in-memory database engine for C# unit tests focused on simulating SQL dialects and ADO.NET behavior across multiple providers.
+This wiki is organized for developers who need to install the library, choose the right provider, write tests, understand dialect behavior, and discover the broader ecosystem around the core package.
 
-## Navigation
+## Start here
 
-- [Getting Started](wiki/Getting-Started)
-- [Providers and Compatibility](wiki/Providers-and-Compatibility)
-- [Publishing](wiki/Publishing)
+- [Getting Started](Getting-Started)
+- [Provider Selection](Provider-Selection)
+- [Providers and Compatibility](Providers-and-Compatibility)
 
-## Quick highlights
+## Core workflows
 
-- SQL Server, PostgreSQL, Oracle, and DB2 now have documented sequence syntax paths in the compatibility guide.
-- The repository getting-started guide includes practical sequence examples by provider.
+- [ADO.NET and Dapper](ADO.NET-and-Dapper)
+- [DbConnection Interception](DbConnection-Interception)
+- [Diagnostics and Execution Plans](Diagnostics-and-Execution-Plans)
+- [Limitations and Known Gaps](Limitations-and-Known-Gaps)
 
-## Useful repository links
+## Ecosystem
+
+- [Extensions and Ecosystem](Extensions-and-Ecosystem)
+- [ORM and Test Integrations](ORM-and-Test-Integrations)
+- [MiniProfiler Integration](MiniProfiler-Integration)
+- [Visual Studio Extension](Visual-Studio-Extension)
+- [VS Code Extension](VS-Code-Extension)
+
+## Providers
+
+- [MySQL](Provider-MySQL)
+- [SQL Server](Provider-SQL-Server)
+- [SQL Azure](Provider-SQL-Azure)
+- [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)
+- [Oracle](Provider-Oracle)
+- [SQLite](Provider-SQLite)
+- [DB2](Provider-DB2)
+
+## When to use DbSqlLikeMem
+
+- You want repeatable repository or service tests with SQL behavior.
+- You need provider-specific ADO.NET mocks and dialect-aware parsing.
+- You want Dapper-friendly test flows with deterministic setup and teardown.
+- You need a fast feedback loop before real-database integration tests.
+
+## When not to use it alone
+
+- You need exact production query-plan behavior or performance benchmarks.
+- You are validating database engine internals, server configuration, or vendor tooling.
+- Your release gate requires full end-to-end verification against the real provider.
+
+## Repository links
 
 - [Main README](https://github.com/christianulson/DbSqlLikeMem/blob/main/README.md)
-- [Getting started (repo docs)](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/getting-started.md)
-- [Providers and features (repo docs)](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/old/providers-and-features.md)
-- [Publishing guide (repo docs)](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/publishing.md)
-
----
-
-## Português
-
-Bem-vindo à wiki do **DbSqlLikeMem**.
-
-DbSqlLikeMem é um engine de banco em memória para testes unitários em C#, com foco em simular dialetos SQL e comportamento ADO.NET para múltiplos provedores.
-
-## Destaques rápidos
-
-- SQL Server, PostgreSQL, Oracle e DB2 agora têm trilhas documentadas de sintaxe de sequence no guia de compatibilidade.
-- O guia de início do repositório inclui exemplos práticos de sequence por provider.
+- [Repository docs index](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/README.md)
+- [Feature backlog](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/features-backlog/index.md)
+- [Maintainer resources](Maintainer-Resources)

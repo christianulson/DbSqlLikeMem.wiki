@@ -1,87 +1,82 @@
+Language: English | [Português (Brasil)](Getting-Started.pt-BR)
+
 # Getting Started
 
-## Installation
+## Install the package you need
 
-### Project reference
-
-```xml
-<ItemGroup>
-  <ProjectReference Include="../DbSqlLikeMem/DbSqlLikeMem.csproj" />
-  <ProjectReference Include="../DbSqlLikeMem.SqlServer/DbSqlLikeMem.SqlServer.csproj" />
-</ItemGroup>
-```
-
-You can switch the provider reference to `DbSqlLikeMem.SqlAzure` when validating Azure SQL compatibility.
-
-### Build the solution
+For most test projects, install the provider package that matches the SQL dialect you want to simulate:
 
 ```bash
-dotnet build src/DbSqlLikeMem.slnx
+dotnet add package DbSqlLikeMem.SqlServer
 ```
 
-## Runtime provider selection
+Common options:
 
-Use a factory to choose `MySql`, `SqlServer`, `SqlAzure`, `Oracle`, `Npgsql`, `Sqlite`, or `Db2` dynamically.
+- `DbSqlLikeMem.MySql`
+- `DbSqlLikeMem.SqlServer`
+- `DbSqlLikeMem.SqlAzure`
+- `DbSqlLikeMem.Npgsql`
+- `DbSqlLikeMem.Oracle`
+- `DbSqlLikeMem.Sqlite`
+- `DbSqlLikeMem.Db2`
 
-## Framework compatibility
+If you work from source instead of NuGet, add project references to the core package and the provider package you want to validate.
 
-Production packages follow the central targets declared in `src/Directory.Build.props`: `net462`, `netstandard2.0`, and `net8.0`.
+## Write the first test
 
-Test and test-tools projects use the dedicated override: `net462`, `net6.0`, and `net8.0`.
+```csharp
+using System.Data;
+using DbSqlLikeMem.SqlServer;
 
-If distribution or versioning is part of the rollout, review `docs/publishing.md` together with the repository guides.
+var db = new SqlServerDbMock();
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false, identity: true);
+users.AddColumn("Name", DbType.String, false);
+
+using var connection = new SqlServerConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Name) VALUES ('Alice')";
+command.ExecuteNonQuery();
+```
+
+## Pick a provider at runtime
+
+When your tests choose the dialect dynamically, use the runtime factory:
+
+```csharp
+var (db, connection) = DbMockConnectionFactory.CreateWithTables(
+    "SqlServer",
+    d => { /* table mappings */ });
+```
+
+Use [Provider Selection](Provider-Selection) when you need help choosing the right package or simulated version family.
+
+## Understand the target frameworks
+
+Production packages follow the central production targets from `src/Directory.Build.props`:
+
+- `net462`
+- `netstandard2.0`
+- `net8.0`
+
+Test and test-tools projects use the dedicated override target set:
+
+- `net462`
+- `net6.0`
+- `net8.0`
 
 ## Sequence quick reference
 
 - SQL Server / SQL Azure: `NEXT VALUE FOR schema.seq_name`
-- PostgreSQL: `nextval`, `currval`, `setval`, `lastval`
+- PostgreSQL: `nextval('schema.seq_name')`, `currval(...)`, `setval(...)`, `lastval()`
 - Oracle: `schema.seq_name.NEXTVAL`, `schema.seq_name.CURRVAL`
 - DB2: `NEXT VALUE FOR schema.seq_name`, `PREVIOUS VALUE FOR schema.seq_name`
 
-## Tests
+## Next steps
 
-```bash
-dotnet test src/DbSqlLikeMem.slnx
-```
-
----
-
-## Português
-
-### Instalação
-
-#### Referência de projeto
-
-```xml
-<ItemGroup>
-  <ProjectReference Include="../DbSqlLikeMem/DbSqlLikeMem.csproj" />
-  <ProjectReference Include="../DbSqlLikeMem.SqlServer/DbSqlLikeMem.SqlServer.csproj" />
-</ItemGroup>
-```
-
-Você pode trocar a referência do provider para `DbSqlLikeMem.SqlAzure` ao validar compatibilidade com Azure SQL.
-
-#### Build da solution
-
-```bash
-dotnet build src/DbSqlLikeMem.slnx
-```
-
-### Seleção de provider em runtime
-
-Use uma factory para escolher `MySql`, `SqlServer`, `SqlAzure`, `Oracle`, `Npgsql`, `Sqlite` ou `Db2` dinamicamente.
-
-### Compatibilidade de frameworks
-
-Os pacotes de produção seguem os alvos centrais declarados em `src/Directory.Build.props`: `net462`, `netstandard2.0` e `net8.0`.
-
-Os projetos de teste e test-tools usam o override dedicado: `net462`, `net6.0` e `net8.0`.
-
-Se distribuição ou versionamento fizerem parte do rollout, revise `docs/publishing.md` junto com os guias principais do repositório.
-
-### Referência rápida de sequence
-
-- SQL Server / SQL Azure: `NEXT VALUE FOR schema.seq_name`
-- PostgreSQL: `nextval`, `currval`, `setval`, `lastval`
-- Oracle: `schema.seq_name.NEXTVAL`, `schema.seq_name.CURRVAL`
-- DB2: `NEXT VALUE FOR schema.seq_name`, `PREVIOUS VALUE FOR schema.seq_name`
+- [Provider Selection](Provider-Selection)
+- [ADO.NET and Dapper](ADO.NET-and-Dapper)
+- [Providers and Compatibility](Providers-and-Compatibility)
+- [DbConnection Interception](DbConnection-Interception)
