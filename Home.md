@@ -6,6 +6,16 @@ DbSqlLikeMem is an in-memory SQL testing ecosystem for .NET teams that want fast
 
 This wiki is organized for developers who need to install the library, choose the right provider, write tests, understand dialect behavior, and discover the broader ecosystem around the core package.
 
+## Choose your path
+
+- First SQL-facing test: [Getting Started](Getting-Started)
+- Pick the right dialect: [Provider Selection](Provider-Selection)
+- Design a sustainable suite: [Testing Strategy](Testing-Strategy)
+- Wire DI or interception: [DI and Interception Setup](DI-and-Interception-Setup)
+- Debug a failing scenario: [Observability and Debugging](Observability-and-Debugging)
+- Compare provider hotspots: [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
+- Optimize a growing suite: [Performance of Test Suites](Performance-of-Test-Suites)
+
 ## Start here
 
 - [Getting Started](Getting-Started)
@@ -16,6 +26,8 @@ This wiki is organized for developers who need to install the library, choose th
 
 - [ADO.NET and Dapper](ADO.NET-and-Dapper)
 - [DbConnection Interception](DbConnection-Interception)
+- [DI and Interception Setup](DI-and-Interception-Setup)
+- [Testing Strategy](Testing-Strategy)
 - [Diagnostics and Execution Plans](Diagnostics-and-Execution-Plans)
 - [Limitations and Known Gaps](Limitations-and-Known-Gaps)
 
@@ -25,6 +37,22 @@ This wiki is organized for developers who need to install the library, choose th
 - [Transactions and Volatile Data](Transactions-and-Volatile-Data)
 - [Schema Snapshots and Replay](Schema-Snapshots-and-Replay)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
+
+## Guided walkthroughs
+
+- [Dapper and Interception Walkthrough](Dapper-and-Interception-Walkthrough)
+- [Snapshot Fixture in CI](Snapshot-Fixture-in-CI)
+- [Troubleshooting by Provider](Troubleshooting-by-Provider)
+
+## Advanced guides
+
+- [Observability and Debugging](Observability-and-Debugging)
+- [Provider-Specific Recipes](Provider-Specific-Recipes)
+- [Examples by Architecture](Examples-by-Architecture)
+- [Migration from Real DB Tests](Migration-from-Real-DB-Tests)
+- [Performance of Test Suites](Performance-of-Test-Suites)
+- [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
+- [Glossary](Glossary)
 
 ## Ecosystem
 

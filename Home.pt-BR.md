@@ -6,6 +6,16 @@ DbSqlLikeMem é um ecossistema de testes SQL em memória para times .NET que que
 
 Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca, escolher o provider correto, escrever testes, entender o comportamento por dialeto e descobrir o ecossistema complementar ao pacote core.
 
+## Escolha seu caminho
+
+- Primeiro teste orientado a SQL: [Começando](Getting-Started.pt-BR)
+- Escolher o dialeto correto: [Escolha do Provider](Provider-Selection.pt-BR)
+- Montar uma suíte sustentável: [Estratégia de Testes](Testing-Strategy.pt-BR)
+- Configurar DI ou interceptação: [Setup de DI e Interceptação](DI-and-Interception-Setup.pt-BR)
+- Debugar um cenário com falha: [Observabilidade e Debugging](Observability-and-Debugging.pt-BR)
+- Comparar hotspots por provider: [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
+- Otimizar uma suíte em crescimento: [Performance da Suíte de Testes](Performance-of-Test-Suites.pt-BR)
+
 ## Comece por aqui
 
 - [Começando](Getting-Started.pt-BR)
@@ -16,6 +26,8 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 
 - [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)
 - [Interceptação de DbConnection](DbConnection-Interception.pt-BR)
+- [Setup de DI e Interceptação](DI-and-Interception-Setup.pt-BR)
+- [Estratégia de Testes](Testing-Strategy.pt-BR)
 - [Diagnóstico e Planos de Execução](Diagnostics-and-Execution-Plans.pt-BR)
 - [Limitações e Gaps Conhecidos](Limitations-and-Known-Gaps.pt-BR)
 
@@ -25,6 +37,22 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 - [Transações e Dados Voláteis](Transactions-and-Volatile-Data.pt-BR)
 - [Snapshots de Schema e Replay](Schema-Snapshots-and-Replay.pt-BR)
 - [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)
+
+## Walkthroughs guiados
+
+- [Walkthrough de Dapper com Interceptação](Dapper-and-Interception-Walkthrough.pt-BR)
+- [Fixture com Snapshot em CI](Snapshot-Fixture-in-CI.pt-BR)
+- [Troubleshooting por Provider](Troubleshooting-by-Provider.pt-BR)
+
+## Guias avançados
+
+- [Observabilidade e Debugging](Observability-and-Debugging.pt-BR)
+- [Receitas Específicas por Provider](Provider-Specific-Recipes.pt-BR)
+- [Exemplos por Arquitetura](Examples-by-Architecture.pt-BR)
+- [Migração de Testes com Banco Real](Migration-from-Real-DB-Tests.pt-BR)
+- [Performance da Suíte de Testes](Performance-of-Test-Suites.pt-BR)
+- [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
+- [Glossário](Glossary.pt-BR)
 
 ## Ecossistema
 

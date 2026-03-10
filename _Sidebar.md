@@ -8,12 +8,30 @@
 - [Providers and Compatibility](Providers-and-Compatibility)
 - [ADO.NET and Dapper](ADO.NET-and-Dapper)
 - [DbConnection Interception](DbConnection-Interception)
+- [DI and Interception Setup](DI-and-Interception-Setup)
+- [Testing Strategy](Testing-Strategy)
 - [Diagnostics and Execution Plans](Diagnostics-and-Execution-Plans)
 - [Limitations and Known Gaps](Limitations-and-Known-Gaps)
 - [Recipes and Common Scenarios](Recipes-and-Common-Scenarios)
 - [Transactions and Volatile Data](Transactions-and-Volatile-Data)
 - [Schema Snapshots and Replay](Schema-Snapshots-and-Replay)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
+
+## English Guided Walkthroughs
+
+- [Dapper and Interception Walkthrough](Dapper-and-Interception-Walkthrough)
+- [Snapshot Fixture in CI](Snapshot-Fixture-in-CI)
+- [Troubleshooting by Provider](Troubleshooting-by-Provider)
+
+## English Advanced Guides
+
+- [Observability and Debugging](Observability-and-Debugging)
+- [Provider-Specific Recipes](Provider-Specific-Recipes)
+- [Examples by Architecture](Examples-by-Architecture)
+- [Migration from Real DB Tests](Migration-from-Real-DB-Tests)
+- [Performance of Test Suites](Performance-of-Test-Suites)
+- [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
+- [Glossary](Glossary)
 
 ## English Providers
 
@@ -42,12 +60,30 @@
 - [Provedores e Compatibilidade](Providers-and-Compatibility.pt-BR)
 - [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)
 - [Interceptação de DbConnection](DbConnection-Interception.pt-BR)
+- [Setup de DI e Interceptação](DI-and-Interception-Setup.pt-BR)
+- [Estratégia de Testes](Testing-Strategy.pt-BR)
 - [Diagnóstico e Planos de Execução](Diagnostics-and-Execution-Plans.pt-BR)
 - [Limitações e Gaps Conhecidos](Limitations-and-Known-Gaps.pt-BR)
 - [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
 - [Transações e Dados Voláteis](Transactions-and-Volatile-Data.pt-BR)
 - [Snapshots de Schema e Replay](Schema-Snapshots-and-Replay.pt-BR)
 - [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)
+
+## Walkthroughs Guiados em Português
+
+- [Walkthrough de Dapper com Interceptação](Dapper-and-Interception-Walkthrough.pt-BR)
+- [Fixture com Snapshot em CI](Snapshot-Fixture-in-CI.pt-BR)
+- [Troubleshooting por Provider](Troubleshooting-by-Provider.pt-BR)
+
+## Guias Avançados em Português
+
+- [Observabilidade e Debugging](Observability-and-Debugging.pt-BR)
+- [Receitas Específicas por Provider](Provider-Specific-Recipes.pt-BR)
+- [Exemplos por Arquitetura](Examples-by-Architecture.pt-BR)
+- [Migração de Testes com Banco Real](Migration-from-Real-DB-Tests.pt-BR)
+- [Performance da Suíte de Testes](Performance-of-Test-Suites.pt-BR)
+- [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
+- [Glossário](Glossary.pt-BR)
 
 ## Provedores em Português
 

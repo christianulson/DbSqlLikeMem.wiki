@@ -12,22 +12,28 @@ Idioma: [English](Providers-and-Compatibility) | Português (Brasil)
 - SQLite
 - DB2
 
-## O que a compatibilidade cobre
+## O que a história de compatibilidade cobre
 
 - Parsing e execução sensíveis ao dialeto para fluxos comuns de DDL e DML
-- Sintaxes específicas por provider, como `ON DUPLICATE`, `ON CONFLICT`, variantes de paginação e sequence
-- Mocks ADO.NET para comandos, readers, transações e ciclo de vida de conexão
+- Sintaxe específica por provider, como `ON DUPLICATE`, `ON CONFLICT`, variantes de paginação e sintaxe de sequence
+- Mocks compatíveis com ADO.NET para comandos, readers, transações e ciclo de vida da conexão
 - Uso amigável com Dapper sobre a superfície padrão de `DbConnection`
-- Planos de execução diagnósticos e métricas de runtime voltadas a testes
+- Planos de execução diagnósticos e métricas de runtime voltadas a feedback de teste
 
-## Pontos que merecem checagem cedo
+## Melhores páginas para consultar primeiro
+
+- [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR) para um mapa rápido dos hotspots
+- [Receitas Específicas por Provider](Provider-Specific-Recipes.pt-BR) para orientação guiada por exemplos
+- [Escolha do Provider](Provider-Selection.pt-BR) para decidir o pacote correto em uma nova suíte
+
+## Hotspots de compatibilidade para checar cedo
 
 - Comportamento SQL sensível à versão por provider
-- Formato de UPSERT por dialeto
+- Forma de UPSERT por dialeto
 - Sintaxe de paginação por família de banco
 - Sintaxe de sequence e qualificação por schema
 - Comportamento de tabelas temporárias e expectativas transacionais
-- Caminhos específicos de ORM ou tooling no ecossistema mais amplo
+- Caminhos de adoção específicos de ORM ou tooling no ecossistema mais amplo
 
 ## Páginas de referência
 
@@ -41,12 +47,12 @@ Idioma: [English](Providers-and-Compatibility) | Português (Brasil)
 
 ## Expectativas importantes
 
-- A compatibilidade é prática e orientada a testes, não uma promessa de espelhar todos os detalhes do engine de produção.
-- Construções não suportadas devem falhar de forma clara para expor gaps cedo.
-- Métricas de plano de execução em modo mock são diagnósticas e não devem ser usadas como benchmark de produção.
+- A compatibilidade é intencionalmente prática e orientada a testes, não uma promessa de espelhar todo detalhe do engine de produção.
+- Construções não suportadas devem falhar de forma clara para que os gaps apareçam cedo.
+- Métricas de plano de execução são diagnósticos relativos em modo mock e não devem ser usadas como benchmark de produção.
 
-## Referências mais profundas no repositório
+## Referências mais profundas do repositório
 
-- [Matriz de compatibilidade SQL](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/sql-compatibility-matrix.md)
+- [Matriz SQL de compatibilidade](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/sql-compatibility-matrix.md)
 - [Backlog funcional](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/features-backlog/index.md)
-- [Notas de compatibilidade do repositório](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/old/providers-and-features.md)
+- [Notas antigas de compatibilidade](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/old/providers-and-features.md)

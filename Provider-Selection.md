@@ -21,10 +21,18 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 - Prefer one provider package per test project or test suite when possible.
 - Use [Providers and Compatibility](Providers-and-Compatibility) before documenting support assumptions in your own codebase.
 
+## Good next pages
+
+- Use [Compatibility Matrix Summary](Compatibility-Matrix-Summary) for a quick hotspot comparison.
+- Use [Provider-Specific Recipes](Provider-Specific-Recipes) when the team needs example-driven dialect guidance.
+- Use [Troubleshooting by Provider](Troubleshooting-by-Provider) when a SQL shape works in one provider but fails in another.
+
 ## Related pages
 
 - [Getting Started](Getting-Started)
 - [Providers and Compatibility](Providers-and-Compatibility)
+- [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
+- [Troubleshooting by Provider](Troubleshooting-by-Provider)
 - [MySQL](Provider-MySQL)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)

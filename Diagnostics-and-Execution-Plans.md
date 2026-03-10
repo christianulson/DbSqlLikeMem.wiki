@@ -24,20 +24,22 @@ DbSqlLikeMem can expose mock execution-plan information and runtime-oriented dia
 - Export retained debug traces without rerunning SQL
 - Collect structured traces without switching to a real database server
 
+## Suggested workflow after a failure
+
+1. Check `LastExecutionPlan` or `LastExecutionPlans`.
+2. Export the retained batch traces with `GetDebugTraceSnapshotText()`.
+3. Export the last retained trace as JSON when you want to attach a compact artifact to an issue or test failure.
+4. Move to [Observability and Debugging](Observability-and-Debugging) if you need interception-based logging, event recording, or runtime hooks.
+
 ## Important limits
 
 - Mock execution plans are diagnostic, not production plans.
 - Runtime metrics are relative test signals, not performance benchmarks.
 - Final production tuning should still be validated against the real provider.
 
-## Suggested workflow after a failure
-
-1. Check `LastExecutionPlan` or `LastExecutionPlans`.
-2. Export the retained batch traces with `GetDebugTraceSnapshotText()`.
-3. Export the last retained trace as JSON when you want to attach a compact artifact to an issue or test failure.
-
 ## Related pages
 
+- [Observability and Debugging](Observability-and-Debugging)
 - [DbConnection Interception](DbConnection-Interception)
 - [Recipes and Common Scenarios](Recipes-and-Common-Scenarios)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)

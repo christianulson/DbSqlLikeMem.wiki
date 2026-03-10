@@ -45,12 +45,16 @@ sourceConnection.ExportSchemaSnapshotToFile(path);
 targetConnection.ImportSchemaSnapshotFromFile(path, ensureCompatibility: true);
 ```
 
+For a CI-oriented version of this pattern, see [Snapshot Fixture in CI](Snapshot-Fixture-in-CI).
+
 ## Compatibility note
 
 Strict import mode is useful when the target provider or version must match the source snapshot expectations. If compatibility fails, import should be rejected before mutating the target structure.
 
 ## Related pages
 
+- [Snapshot Fixture in CI](Snapshot-Fixture-in-CI)
 - [Recipes and Common Scenarios](Recipes-and-Common-Scenarios)
 - [Providers and Compatibility](Providers-and-Compatibility)
+- [Performance of Test Suites](Performance-of-Test-Suites)
 - [Maintainer Resources](Maintainer-Resources)

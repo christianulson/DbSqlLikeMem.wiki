@@ -20,6 +20,12 @@ Language: English | [Português (Brasil)](Providers-and-Compatibility.pt-BR)
 - Dapper-friendly usage on top of the standard `DbConnection` surface
 - Diagnostic execution plans and related runtime metrics for test feedback
 
+## Best pages to check first
+
+- [Compatibility Matrix Summary](Compatibility-Matrix-Summary) for a quick hotspot map
+- [Provider-Specific Recipes](Provider-Specific-Recipes) for example-driven guidance
+- [Provider Selection](Provider-Selection) when choosing the right package for a new test suite
+
 ## Compatibility hotspots to check early
 
 - Version-sensitive SQL behavior by provider
