@@ -4,15 +4,23 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 
 ## Choose the package by dialect
 
-| Provider | Package | Best fit |
+| Provider | Package | Choose this when |
 | --- | --- | --- |
-| MySQL | `DbSqlLikeMem.MySql` | MySQL-focused repositories, services, and Dapper tests |
-| SQL Server | `DbSqlLikeMem.SqlServer` | T-SQL-oriented applications and SQL Server-specific test flows |
-| SQL Azure | `DbSqlLikeMem.SqlAzure` | Azure SQL compatibility-level validation |
-| PostgreSQL | `DbSqlLikeMem.Npgsql` | PostgreSQL applications using Npgsql |
-| Oracle | `DbSqlLikeMem.Oracle` | Oracle-style SQL, sequence usage, and dialect-sensitive tests |
-| SQLite | `DbSqlLikeMem.Sqlite` | Lightweight local test suites and SQLite-flavored behavior |
-| DB2 | `DbSqlLikeMem.Db2` | DB2-oriented repositories and provider-specific SQL behavior |
+| MySQL | `DbSqlLikeMem.MySql` | Your production SQL depends on MySQL-specific write and dialect behavior |
+| SQL Server | `DbSqlLikeMem.SqlServer` | Your application ships T-SQL and SQL Server-specific test flows |
+| SQL Azure | `DbSqlLikeMem.SqlAzure` | Your target is Azure SQL and you want Azure-oriented compatibility checks |
+| PostgreSQL | `DbSqlLikeMem.Npgsql` | Your application depends on PostgreSQL or Npgsql-specific syntax such as `ON CONFLICT` |
+| Oracle | `DbSqlLikeMem.Oracle` | Your tests rely on Oracle syntax or sequence-driven insert flows |
+| SQLite | `DbSqlLikeMem.Sqlite` | You want SQLite-flavored behavior and a very lightweight local loop |
+| DB2 | `DbSqlLikeMem.Db2` | Your SQL and test behavior are anchored in DB2-specific syntax |
+
+## Quick decisions
+
+- If the code depends on `ON CONFLICT` or `RETURNING`, start with PostgreSQL / Npgsql.
+- If the code depends on `ON DUPLICATE KEY UPDATE`, start with MySQL.
+- If the code depends on `OUTPUT` or SQL Server-style write flows, start with SQL Server or SQL Azure.
+- If the code depends on `NEXTVAL` in Oracle form, start with Oracle.
+- If you only want a fast local loop, do not automatically default to SQLite unless production also ships SQLite-flavored SQL.
 
 ## Selection checklist
 

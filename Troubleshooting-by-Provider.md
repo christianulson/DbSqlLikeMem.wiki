@@ -4,6 +4,16 @@ Language: English | [Português (Brasil)](Troubleshooting-by-Provider.pt-BR)
 
 Use this page when a test behaves differently after switching dialects or when a SQL shape works for one provider but not another.
 
+## Start with the symptom
+
+| Symptom | First provider to verify | Likely hotspot |
+| --- | --- | --- |
+| `ON CONFLICT` fails | PostgreSQL / Npgsql | Wrong provider package or wrong upsert syntax |
+| `ON DUPLICATE KEY UPDATE` fails | MySQL | MySQL-specific write path |
+| Returned values after insert differ | SQL Server / SQL Azure / PostgreSQL | `OUTPUT` versus `RETURNING` expectations |
+| Sequence syntax fails | Oracle / SQL Server / DB2 / PostgreSQL | Wrong sequence form for the selected dialect |
+| Savepoint behavior differs | SQL Server first | Provider-specific savepoint semantics |
+
 ## MySQL
 
 ### Common hotspot
@@ -80,6 +90,10 @@ Keep DB2-sensitive syntax and sequence expectations under explicit DB2 coverage.
 2. Check the provider page and [Compatibility Matrix Summary](Compatibility-Matrix-Summary).
 3. Move to [Provider-Specific Recipes](Provider-Specific-Recipes) for example-driven guidance.
 4. Add [Observability and Debugging](Observability-and-Debugging) if the failure still needs more context.
+
+## When to create a dedicated provider test
+
+Create one when the scenario depends on dialect syntax, version-sensitive behavior, sequence format, temp-table behavior, or provider-specific transaction semantics.
 
 ## Related pages
 

@@ -4,17 +4,25 @@ Language: English | [Português (Brasil)](Compatibility-Matrix-Summary.pt-BR)
 
 This page is a quick compatibility map for teams that want the main provider hotspots in one place before diving into the provider pages.
 
+## Fast reading guide
+
+- If your SQL uses `ON CONFLICT` or `RETURNING`, check PostgreSQL / Npgsql first.
+- If your SQL uses `ON DUPLICATE KEY UPDATE`, check MySQL first.
+- If your SQL uses `OUTPUT` or SQL Server-style write flows, check SQL Server or SQL Azure first.
+- If your SQL uses `NEXT VALUE FOR`, check SQL Server, SQL Azure, or DB2.
+- If your SQL uses Oracle-style `NEXTVAL`, check Oracle.
+
 ## Quick summary
 
-| Provider | Common write pattern | Sequence style | Transaction note | Details |
-| --- | --- | --- | --- | --- |
-| MySQL | `ON DUPLICATE KEY UPDATE` | Provider-specific sequence expectations | Keep MySQL-specific write syntax explicit | [MySQL](Provider-MySQL) |
-| SQL Server | SQL Server-style write flows and `OUTPUT` | `NEXT VALUE FOR schema.seq_name` | Reconfirm savepoint-release expectations | [SQL Server](Provider-SQL-Server) |
-| SQL Azure | SQL Server-style write flows | `NEXT VALUE FOR schema.seq_name` | Azure-oriented compatibility checks | [SQL Azure](Provider-SQL-Azure) |
-| PostgreSQL / Npgsql | `ON CONFLICT ... RETURNING` | `nextval(...)` | Strong returning/upsert hotspot | [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql) |
-| Oracle | Oracle-style inserts with `NEXTVAL` | `schema.seq_name.NEXTVAL` | Validate Oracle-specific syntax branches | [Oracle](Provider-Oracle) |
-| SQLite | Compact local scenarios | Provider-specific lightweight flow | Great for short fast loops | [SQLite](Provider-SQLite) |
-| DB2 | DB2-specific write patterns | `NEXT VALUE FOR schema.seq_name` | Keep DB2 syntax under explicit coverage | [DB2](Provider-DB2) |
+| Provider | Main hotspot | Best first follow-up | Details |
+| --- | --- | --- | --- |
+| MySQL | `ON DUPLICATE KEY UPDATE` and MySQL-specific write shape | [Provider-Specific Recipes](Provider-Specific-Recipes) | [MySQL](Provider-MySQL) |
+| SQL Server | T-SQL write flows, `OUTPUT`, and savepoint-release expectations | [Troubleshooting by Provider](Troubleshooting-by-Provider) | [SQL Server](Provider-SQL-Server) |
+| SQL Azure | Azure-oriented compatibility on top of SQL Server-style syntax | [Provider-Specific Recipes](Provider-Specific-Recipes) | [SQL Azure](Provider-SQL-Azure) |
+| PostgreSQL / Npgsql | `ON CONFLICT`, `RETURNING`, and PostgreSQL sequence usage | [Provider-Specific Recipes](Provider-Specific-Recipes) | [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql) |
+| Oracle | Oracle sequence syntax and Oracle-specific SQL branches | [Troubleshooting by Provider](Troubleshooting-by-Provider) | [Oracle](Provider-Oracle) |
+| SQLite | Fast local loops and SQLite-flavored behavior | [Examples by Architecture](Examples-by-Architecture) | [SQLite](Provider-SQLite) |
+| DB2 | DB2-specific syntax and sequence expectations | [Troubleshooting by Provider](Troubleshooting-by-Provider) | [DB2](Provider-DB2) |
 
 ## How to use this page
 
@@ -31,6 +39,7 @@ This is a summary for test design, not a complete feature contract. Use the prov
 - [Providers and Compatibility](Providers-and-Compatibility)
 - [Provider-Specific Recipes](Provider-Specific-Recipes)
 - [Provider Selection](Provider-Selection)
+- [Troubleshooting by Provider](Troubleshooting-by-Provider)
 - [MySQL](Provider-MySQL)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)

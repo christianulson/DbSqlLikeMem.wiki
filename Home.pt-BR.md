@@ -6,6 +6,14 @@ DbSqlLikeMem é um ecossistema de testes SQL em memória para times .NET que que
 
 Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca, escolher o provider correto, escrever testes, entender o comportamento por dialeto e descobrir o ecossistema complementar ao pacote core.
 
+## Jornada típica do cliente
+
+1. Comece por [Começando](Getting-Started.pt-BR) para o primeiro teste orientado a SQL.
+2. Vá para [Escolha do Provider](Provider-Selection.pt-BR) para definir o pacote de dialeto correto.
+3. Use [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR) ou [Setup de DI e Interceptação](DI-and-Interception-Setup.pt-BR) conforme a aplicação cria conexões.
+4. Adicione [Observabilidade e Debugging](Observability-and-Debugging.pt-BR) quando um cenário precisar de mais visibilidade.
+5. Use [Performance da Suíte de Testes](Performance-of-Test-Suites.pt-BR) e [Migração de Testes com Banco Real](Migration-from-Real-DB-Tests.pt-BR) quando a suíte começar a crescer.
+
 ## Escolha seu caminho
 
 - Primeiro teste orientado a SQL: [Começando](Getting-Started.pt-BR)
@@ -53,6 +61,14 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 - [Performance da Suíte de Testes](Performance-of-Test-Suites.pt-BR)
 - [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
 - [Glossário](Glossary.pt-BR)
+
+## Atalhos rápidos de avaliação
+
+- Testes de repositório ou serviço: [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)
+- Comparação de SQL sensível a provider: [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
+- Dapper com diagnósticos: [Walkthrough de Dapper com Interceptação](Dapper-and-Interception-Walkthrough.pt-BR)
+- Reuso de fixture em CI: [Fixture com Snapshot em CI](Snapshot-Fixture-in-CI.pt-BR)
+- Limites finais e risco: [Limitações e Gaps Conhecidos](Limitations-and-Known-Gaps.pt-BR)
 
 ## Ecossistema
 

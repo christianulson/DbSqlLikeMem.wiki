@@ -6,6 +6,14 @@ DbSqlLikeMem is an in-memory SQL testing ecosystem for .NET teams that want fast
 
 This wiki is organized for developers who need to install the library, choose the right provider, write tests, understand dialect behavior, and discover the broader ecosystem around the core package.
 
+## Typical customer journey
+
+1. Start with [Getting Started](Getting-Started) for the first SQL-facing test.
+2. Move to [Provider Selection](Provider-Selection) to choose the right dialect package.
+3. Use [ADO.NET and Dapper](ADO.NET-and-Dapper) or [DI and Interception Setup](DI-and-Interception-Setup) based on how the application creates connections.
+4. Add [Observability and Debugging](Observability-and-Debugging) when a scenario needs more insight.
+5. Use [Performance of Test Suites](Performance-of-Test-Suites) and [Migration from Real DB Tests](Migration-from-Real-DB-Tests) when the suite starts to scale.
+
 ## Choose your path
 
 - First SQL-facing test: [Getting Started](Getting-Started)
@@ -53,6 +61,14 @@ This wiki is organized for developers who need to install the library, choose th
 - [Performance of Test Suites](Performance-of-Test-Suites)
 - [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
 - [Glossary](Glossary)
+
+## Fast evaluation shortcuts
+
+- Repository or service tests: [ADO.NET and Dapper](ADO.NET-and-Dapper)
+- Provider-sensitive SQL comparison: [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
+- Dapper plus diagnostics: [Dapper and Interception Walkthrough](Dapper-and-Interception-Walkthrough)
+- CI fixture reuse: [Snapshot Fixture in CI](Snapshot-Fixture-in-CI)
+- Final risk boundaries: [Limitations and Known Gaps](Limitations-and-Known-Gaps)
 
 ## Ecosystem
 

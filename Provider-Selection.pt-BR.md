@@ -4,15 +4,23 @@ Idioma: [English](Provider-Selection) | Português (Brasil)
 
 ## Escolha o pacote pelo dialeto
 
-| Provider | Pacote | Melhor uso |
+| Provider | Pacote | Escolha quando |
 | --- | --- | --- |
-| MySQL | `DbSqlLikeMem.MySql` | Repositórios, serviços e testes com Dapper orientados a MySQL |
-| SQL Server | `DbSqlLikeMem.SqlServer` | Aplicações orientadas a T-SQL e fluxos de teste específicos de SQL Server |
-| SQL Azure | `DbSqlLikeMem.SqlAzure` | Validação em nível de compatibilidade com Azure SQL |
-| PostgreSQL | `DbSqlLikeMem.Npgsql` | Aplicações PostgreSQL usando Npgsql |
-| Oracle | `DbSqlLikeMem.Oracle` | SQL no estilo Oracle, uso de sequence e testes sensíveis ao dialeto |
-| SQLite | `DbSqlLikeMem.Sqlite` | Suítes locais leves e comportamento no estilo SQLite |
-| DB2 | `DbSqlLikeMem.Db2` | Repositórios orientados a DB2 e comportamento SQL específico do provider |
+| MySQL | `DbSqlLikeMem.MySql` | O SQL de produção depende de comportamento de escrita e dialeto específicos de MySQL |
+| SQL Server | `DbSqlLikeMem.SqlServer` | A aplicação entrega T-SQL e fluxos de teste específicos de SQL Server |
+| SQL Azure | `DbSqlLikeMem.SqlAzure` | O alvo é Azure SQL e você quer checks orientados a compatibilidade Azure |
+| PostgreSQL | `DbSqlLikeMem.Npgsql` | A aplicação depende de sintaxe específica de PostgreSQL ou Npgsql, como `ON CONFLICT` |
+| Oracle | `DbSqlLikeMem.Oracle` | Os testes dependem de sintaxe Oracle ou de inserts dirigidos por sequence |
+| SQLite | `DbSqlLikeMem.Sqlite` | Você quer comportamento no estilo SQLite com loop local muito leve |
+| DB2 | `DbSqlLikeMem.Db2` | O SQL e o comportamento de teste estão ancorados em sintaxe específica de DB2 |
+
+## Decisões rápidas
+
+- Se o código depende de `ON CONFLICT` ou `RETURNING`, comece por PostgreSQL / Npgsql.
+- Se o código depende de `ON DUPLICATE KEY UPDATE`, comece por MySQL.
+- Se o código depende de `OUTPUT` ou de fluxos de escrita no estilo SQL Server, comece por SQL Server ou SQL Azure.
+- Se o código depende de `NEXTVAL` no formato Oracle, comece por Oracle.
+- Se você quer apenas um loop local rápido, não assuma SQLite por padrão, a menos que produção também entregue SQL no estilo SQLite.
 
 ## Checklist de seleção
 

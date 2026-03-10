@@ -4,6 +4,16 @@ Idioma: [English](Observability-and-Debugging) | Português (Brasil)
 
 Quando um teste orientado a SQL falha, o DbSqlLikeMem oferece várias formas de inspecionar o que aconteceu sem precisar saltar imediatamente para um servidor de banco real.
 
+## Comece pelo sintoma
+
+| Sintoma | Melhor primeiro sinal |
+| --- | --- |
+| Linhas erradas ou caminho SQL errado | `LastExecutionPlan` ou `LastExecutionPlans` |
+| Precisa de um artefato retido para CI ou issue | `GetDebugTraceSnapshotJson()` ou `GetLastDebugTraceSnapshotJson()` |
+| Precisa validar ordem dos eventos | `RecordingDbConnectionInterceptor` |
+| Precisa de saída legível em tempo real | `LoggingDbConnectionInterceptor`, `TextWriterDbConnectionInterceptor` ou `ILoggerDbConnectionInterceptor` |
+| Precisa de hooks para telemetria existente | `DiagnosticListenerDbConnectionInterceptor` ou `ActivitySourceDbConnectionInterceptor` |
+
 ## Escolha primeiro o sinal certo
 
 - Use `LastExecutionPlan` ou `LastExecutionPlans` quando quiser uma visão rápida do caminho executado.
@@ -64,17 +74,6 @@ using var connection = new SqliteConnectionMock(new SqliteDbMock())
 
 Use isso quando o host já consome eventos via `DiagnosticListener` ou `ActivitySource`.
 
-## Em que cada ferramenta é melhor
-
-| Ferramenta | Melhor uso |
-| --- | --- |
-| `LastExecutionPlan` | Inspeção rápida dentro de um teste com falha |
-| APIs de snapshot de debug trace | Artefatos retidos e exportáveis |
-| `RecordingDbConnectionInterceptor` | Asserções sobre eventos capturados |
-| Interceptors de logging/TextWriter/ILogger | Saída legível imediata |
-| DiagnosticListener/ActivitySource | Integração com tooling de observabilidade existente |
-| MiniProfiler | Inspeção orientada a timing em pipeline compatível com profiling |
-
 ## Bons defaults
 
 - Comece com traces retidos antes de adicionar mais wrappers.
@@ -86,6 +85,7 @@ Use isso quando o host já consome eventos via `DiagnosticListener` ou `Activity
 
 - [Diagnóstico e Planos de Execução](Diagnostics-and-Execution-Plans.pt-BR)
 - [Interceptação de DbConnection](DbConnection-Interception.pt-BR)
+- [Walkthrough de Dapper com Interceptação](Dapper-and-Interception-Walkthrough.pt-BR)
 - [Integração com MiniProfiler](MiniProfiler-Integration.pt-BR)
 - [FAQ e Troubleshooting](FAQ-and-Troubleshooting.pt-BR)
 - [Performance da Suíte de Testes](Performance-of-Test-Suites.pt-BR)

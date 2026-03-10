@@ -4,6 +4,16 @@ Idioma: [English](Troubleshooting-by-Provider) | Português (Brasil)
 
 Use esta página quando um teste se comporta diferente após trocar de dialeto ou quando um formato de SQL funciona em um provider, mas não em outro.
 
+## Comece pelo sintoma
+
+| Sintoma | Primeiro provider a verificar | Hotspot provável |
+| --- | --- | --- |
+| `ON CONFLICT` falha | PostgreSQL / Npgsql | Pacote de provider errado ou sintaxe de upsert errada |
+| `ON DUPLICATE KEY UPDATE` falha | MySQL | Caminho de escrita específico do MySQL |
+| Valores retornados após insert diferem | SQL Server / SQL Azure / PostgreSQL | Expectativas de `OUTPUT` versus `RETURNING` |
+| Sintaxe de sequence falha | Oracle / SQL Server / DB2 / PostgreSQL | Forma errada de sequence para o dialeto escolhido |
+| Comportamento de savepoint difere | SQL Server primeiro | Semântica de savepoint específica do provider |
+
 ## MySQL
 
 ### Hotspot comum
@@ -80,6 +90,10 @@ Mantenha a sintaxe sensível ao DB2 e as expectativas de sequence sob cobertura 
 2. Consulte a página do provider e o [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR).
 3. Vá para [Receitas Específicas por Provider](Provider-Specific-Recipes.pt-BR) para orientação guiada por exemplos.
 4. Adicione [Observabilidade e Debugging](Observability-and-Debugging.pt-BR) se a falha ainda precisar de mais contexto.
+
+## Quando criar um teste dedicado por provider
+
+Crie um quando o cenário depender de sintaxe de dialeto, comportamento sensível à versão, formato de sequence, comportamento de tabela temporária ou semântica transacional específica do provider.
 
 ## Páginas relacionadas
 

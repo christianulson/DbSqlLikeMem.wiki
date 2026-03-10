@@ -4,6 +4,16 @@ Language: English | [Português (Brasil)](Observability-and-Debugging.pt-BR)
 
 When a SQL-focused test fails, DbSqlLikeMem gives you several ways to inspect what happened without immediately jumping to a real database server.
 
+## Start with the symptom
+
+| Symptom | Best first signal |
+| --- | --- |
+| Wrong rows or wrong SQL path | `LastExecutionPlan` or `LastExecutionPlans` |
+| Need a retained artifact for CI or issue tracking | `GetDebugTraceSnapshotJson()` or `GetLastDebugTraceSnapshotJson()` |
+| Need to assert event order | `RecordingDbConnectionInterceptor` |
+| Need readable live output | `LoggingDbConnectionInterceptor`, `TextWriterDbConnectionInterceptor`, or `ILoggerDbConnectionInterceptor` |
+| Need hooks for existing telemetry | `DiagnosticListenerDbConnectionInterceptor` or `ActivitySourceDbConnectionInterceptor` |
+
 ## Pick the right signal first
 
 - Use `LastExecutionPlan` or `LastExecutionPlans` when you want a quick view of the executed test path.
@@ -64,17 +74,6 @@ using var connection = new SqliteConnectionMock(new SqliteDbMock())
 
 Use this when your host already consumes `DiagnosticListener` or `ActivitySource` events.
 
-## What each tool is best at
-
-| Tool | Best for |
-| --- | --- |
-| `LastExecutionPlan` | Quick inspection inside a failing test |
-| Debug trace snapshot APIs | Exportable retained artifacts |
-| `RecordingDbConnectionInterceptor` | Assertions over captured events |
-| Logging/TextWriter/ILogger interceptors | Immediate readable output |
-| DiagnosticListener/ActivitySource | Integration with existing observability tooling |
-| MiniProfiler | Timing-oriented inspection in a profiling-friendly pipeline |
-
 ## Good defaults
 
 - Start with retained traces before adding more wrappers.
@@ -86,6 +85,7 @@ Use this when your host already consumes `DiagnosticListener` or `ActivitySource
 
 - [Diagnostics and Execution Plans](Diagnostics-and-Execution-Plans)
 - [DbConnection Interception](DbConnection-Interception)
+- [Dapper and Interception Walkthrough](Dapper-and-Interception-Walkthrough)
 - [MiniProfiler Integration](MiniProfiler-Integration)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 - [Performance of Test Suites](Performance-of-Test-Suites)
