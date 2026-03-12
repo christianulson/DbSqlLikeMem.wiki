@@ -8,20 +8,20 @@
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 4,281 us | 452,500 us | 448,219 us | :white_check_mark: |
-| CreateSchema | 19,258 us | 211.794,000 us | 211.774,742 us | :white_check_mark: |
-| InsertSingle | 51,257 us | 114.122,200 us | 114.070,943 us | :white_check_mark: |
-| InsertBatch100 | 1.482,873 us | 1.148.892,700 us | 1.147.409,827 us | :white_check_mark: |
-| SelectByPk | 44,875 us | 86.138,300 us | 86.093,425 us | :white_check_mark: |
-| SelectJoin | 119,667 us | 212.514,400 us | 212.394,733 us | :white_check_mark: |
-| UpdateByPk | 66,087 us | 121.569,100 us | 121.503,013 us | :white_check_mark: |
-| DeleteByPk | 78,094 us | 126.712,000 us | 126.633,906 us | :white_check_mark: |
-| TransactionCommit | 53,729 us | 102.848,300 us | 102.794,571 us | :white_check_mark: |
-| TransactionRollback | 46,681 us | 110.127,500 us | 110.080,819 us | :white_check_mark: |
-| Upsert | 69,534 us | 132.908,400 us | 132.838,866 us | :white_check_mark: |
+| ConnectionOpen | 6,843 us | 709,900 us | 703,057 us | :white_check_mark: |
+| CreateSchema | 28,032 us | 273.522,000 us | 273.493,968 us | :white_check_mark: |
+| InsertSingle | 77,489 us | 123.435,700 us | 123.358,211 us | :white_check_mark: |
+| InsertBatch100 | 2.327,825 us | 1.371.496,300 us | 1.369.168,475 us | :white_check_mark: |
+| SelectByPk | 78,073 us | 120.626,200 us | 120.548,127 us | :white_check_mark: |
+| SelectJoin | 181,833 us | 257.932,400 us | 257.750,567 us | :white_check_mark: |
+| UpdateByPk | 96,835 us | 132.350,000 us | 132.253,165 us | :white_check_mark: |
+| DeleteByPk | 124,069 us | 144.336,200 us | 144.212,131 us | :white_check_mark: |
+| TransactionCommit | 73,292 us | 135.471,000 us | 135.397,708 us | :white_check_mark: |
+| TransactionRollback | 75,682 us | 116.590,000 us | 116.514,318 us | :white_check_mark: |
+| Upsert | 108,747 us | 131.425,600 us | 131.316,853 us | :white_check_mark: |
 | SequenceNextValue | N/A | N/A | - | - |
-| StringAggregate | 83,501 us | 130.698,500 us | 130.614,999 us | :white_check_mark: |
-| DateScalar | 16,687 us | 927,600 us | 910,913 us | :white_check_mark: |
+| StringAggregate | 121,174 us | 148.998,900 us | 148.877,726 us | :white_check_mark: |
+| DateScalar | 26,550 us | 1.530,300 us | 1.503,750 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
 
 Source files:
@@ -32,20 +32,20 @@ Source files:
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 3,246 us | 0,928 us | -2,318 us | :x: |
-| CreateSchema | 15,721 us | 35.912,098 us | 35.896,377 us | :white_check_mark: |
-| InsertSingle | 35,344 us | 30.351,116 us | 30.315,772 us | :white_check_mark: |
-| InsertBatch100 | 1.164,474 us | 859.670,604 us | 858.506,130 us | :white_check_mark: |
-| SelectByPk | 34,409 us | 35.481,658 us | 35.447,249 us | :white_check_mark: |
-| SelectJoin | 88,058 us | 83.640,433 us | 83.552,374 us | :white_check_mark: |
-| UpdateByPk | 108,385 us | 41.133,704 us | 41.025,319 us | :white_check_mark: |
-| DeleteByPk | 115,856 us | 51.697,975 us | 51.582,119 us | :white_check_mark: |
-| TransactionCommit | 36,162 us | 31.439,858 us | 31.403,696 us | :white_check_mark: |
-| TransactionRollback | 34,660 us | 23.210,289 us | 23.175,629 us | :white_check_mark: |
-| Upsert | 150,661 us | 44.417,410 us | 44.266,749 us | :white_check_mark: |
-| SequenceNextValue | 18,834 us | 31.788,004 us | 31.769,170 us | :white_check_mark: |
-| StringAggregate | 60,469 us | 45.188,235 us | 45.127,766 us | :white_check_mark: |
-| DateScalar | 12,808 us | 645,209 us | 632,401 us | :white_check_mark: |
+| ConnectionOpen | 5,817 us | 1,676 us | -4,141 us | :x: |
+| CreateSchema | 27,200 us | 42.333,468 us | 42.306,268 us | :white_check_mark: |
+| InsertSingle | 73,274 us | 34.190,358 us | 34.117,084 us | :white_check_mark: |
+| InsertBatch100 | 2.175,488 us | 925.747,212 us | 923.571,724 us | :white_check_mark: |
+| SelectByPk | 67,528 us | 41.466,976 us | 41.399,448 us | :white_check_mark: |
+| SelectJoin | 197,738 us | 85.265,811 us | 85.068,073 us | :white_check_mark: |
+| UpdateByPk | 233,409 us | 50.061,049 us | 49.827,640 us | :white_check_mark: |
+| DeleteByPk | 277,963 us | 60.909,859 us | 60.631,896 us | :white_check_mark: |
+| TransactionCommit | 83,188 us | 36.471,659 us | 36.388,471 us | :white_check_mark: |
+| TransactionRollback | 74,818 us | 30.021,616 us | 29.946,798 us | :white_check_mark: |
+| Upsert | 360,278 us | 51.715,131 us | 51.354,853 us | :white_check_mark: |
+| SequenceNextValue | 37,906 us | 36.260,158 us | 36.222,252 us | :white_check_mark: |
+| StringAggregate | 125,210 us | 50.009,552 us | 49.884,342 us | :white_check_mark: |
+| DateScalar | 28,455 us | 1.040,089 us | 1.011,634 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
 
 Source files:
@@ -56,20 +56,20 @@ Source files:
 
 | Feature | DbSqlLikeMem | External | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 4,296 us | pending | - | - |
-| CreateSchema | 16,369 us | pending | - | - |
-| InsertSingle | 37,072 us | pending | - | - |
-| InsertBatch100 | 1.212,257 us | pending | - | - |
-| SelectByPk | 36,509 us | pending | - | - |
-| SelectJoin | 89,948 us | pending | - | - |
-| UpdateByPk | 112,212 us | pending | - | - |
-| DeleteByPk | 117,615 us | pending | - | - |
-| TransactionCommit | 37,918 us | pending | - | - |
-| TransactionRollback | 36,637 us | pending | - | - |
-| Upsert | 153,339 us | pending | - | - |
-| SequenceNextValue | 20,364 us | pending | - | - |
-| StringAggregate | 64,626 us | pending | - | - |
-| DateScalar | 14,257 us | pending | - | - |
+| ConnectionOpen | 8,313 us | pending | - | - |
+| CreateSchema | 31,680 us | pending | - | - |
+| InsertSingle | 85,750 us | pending | - | - |
+| InsertBatch100 | 2.108,598 us | pending | - | - |
+| SelectByPk | 72,695 us | pending | - | - |
+| SelectJoin | 184,920 us | pending | - | - |
+| UpdateByPk | 210,578 us | pending | - | - |
+| DeleteByPk | 237,513 us | pending | - | - |
+| TransactionCommit | 76,195 us | pending | - | - |
+| TransactionRollback | 76,633 us | pending | - | - |
+| Upsert | 312,503 us | pending | - | - |
+| SequenceNextValue | 41,650 us | pending | - | - |
+| StringAggregate | 133,804 us | pending | - | - |
+| DateScalar | 27,721 us | pending | - | - |
 | ExecutionPlan | pending | pending | - | - |
 
 Source files:
@@ -79,20 +79,20 @@ Source files:
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 3,301 us | 5,991 us | 2,690 us | :white_check_mark: |
-| CreateSchema | 15,319 us | 43.278,978 us | 43.263,659 us | :white_check_mark: |
-| InsertSingle | 36,701 us | 96.076,573 us | 96.039,872 us | :white_check_mark: |
-| InsertBatch100 | 1.467,293 us | 630.427,561 us | 628.960,268 us | :white_check_mark: |
-| SelectByPk | 35,868 us | 101.756,136 us | 101.720,268 us | :white_check_mark: |
-| SelectJoin | 91,174 us | 190.656,553 us | 190.565,379 us | :white_check_mark: |
-| UpdateByPk | 52,584 us | 98.916,124 us | 98.863,540 us | :white_check_mark: |
-| DeleteByPk | 59,944 us | 97.084,651 us | 97.024,707 us | :white_check_mark: |
-| TransactionCommit | 38,005 us | 91.450,156 us | 91.412,151 us | :white_check_mark: |
-| TransactionRollback | 38,210 us | 92.575,721 us | 92.537,511 us | :white_check_mark: |
-| Upsert | 132,322 us | 107.013,895 us | 106.881,573 us | :white_check_mark: |
-| SequenceNextValue | 18,076 us | 21.702,027 us | 21.683,951 us | :white_check_mark: |
-| StringAggregate | 75,843 us | 103.140,523 us | 103.064,680 us | :white_check_mark: |
-| DateScalar | 13,871 us | 478,028 us | 464,157 us | :white_check_mark: |
+| ConnectionOpen | 5,870 us | 11,240 us | 5,370 us | :white_check_mark: |
+| CreateSchema | 27,024 us | 63.760,510 us | 63.733,486 us | :white_check_mark: |
+| InsertSingle | 69,453 us | 108.519,670 us | 108.450,217 us | :white_check_mark: |
+| InsertBatch100 | 2.435,256 us | 678.801,150 us | 676.365,894 us | :white_check_mark: |
+| SelectByPk | 81,008 us | 112.396,450 us | 112.315,442 us | :white_check_mark: |
+| SelectJoin | 181,199 us | 235.138,140 us | 234.956,941 us | :white_check_mark: |
+| UpdateByPk | 110,798 us | 120.851,930 us | 120.741,132 us | :white_check_mark: |
+| DeleteByPk | 119,369 us | 123.571,220 us | 123.451,851 us | :white_check_mark: |
+| TransactionCommit | 76,942 us | 113.600,130 us | 113.523,188 us | :white_check_mark: |
+| TransactionRollback | 67,209 us | 115.080,790 us | 115.013,581 us | :white_check_mark: |
+| Upsert | 260,871 us | 135.039,140 us | 134.778,269 us | :white_check_mark: |
+| SequenceNextValue | 33,922 us | 24.312,280 us | 24.278,358 us | :white_check_mark: |
+| StringAggregate | 180,736 us | 127.032,240 us | 126.851,504 us | :white_check_mark: |
+| DateScalar | 31,912 us | 780,540 us | 748,628 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
 
 Source files:
@@ -103,20 +103,20 @@ Source files:
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 3,750 us | 0,218 us | -3,532 us | :x: |
-| CreateSchema | 15,531 us | 2.936,585 us | 2.921,054 us | :white_check_mark: |
-| InsertSingle | 36,646 us | 2.638,431 us | 2.601,785 us | :white_check_mark: |
-| InsertBatch100 | 1.212,967 us | 45.565,843 us | 44.352,876 us | :white_check_mark: |
-| SelectByPk | 34,725 us | 2.564,506 us | 2.529,781 us | :white_check_mark: |
-| SelectJoin | 89,122 us | 5.180,792 us | 5.091,670 us | :white_check_mark: |
-| UpdateByPk | 49,822 us | 3.372,665 us | 3.322,843 us | :white_check_mark: |
-| DeleteByPk | 57,775 us | 4.765,143 us | 4.707,368 us | :white_check_mark: |
-| TransactionCommit | 36,681 us | 3.185,634 us | 3.148,953 us | :white_check_mark: |
-| TransactionRollback | 35,747 us | 3.159,528 us | 3.123,781 us | :white_check_mark: |
-| Upsert | 51,979 us | 4.520,258 us | 4.468,279 us | :white_check_mark: |
-| SequenceNextValue | 18,146 us | 1.896,780 us | 1.878,634 us | :white_check_mark: |
-| StringAggregate | 62,191 us | 3.495,198 us | 3.433,007 us | :white_check_mark: |
-| DateScalar | 12,865 us | 437,705 us | 424,840 us | :white_check_mark: |
+| ConnectionOpen | 7,377 us | 0,340 us | -7,038 us | :x: |
+| CreateSchema | 36,978 us | 5.200,627 us | 5.163,649 us | :white_check_mark: |
+| InsertSingle | 92,009 us | 4.379,983 us | 4.287,974 us | :white_check_mark: |
+| InsertBatch100 | 2.140,352 us | 71.661,346 us | 69.520,994 us | :white_check_mark: |
+| SelectByPk | 77,593 us | 4.268,401 us | 4.190,808 us | :white_check_mark: |
+| SelectJoin | 183,696 us | 8.371,700 us | 8.188,004 us | :white_check_mark: |
+| UpdateByPk | 117,314 us | 5.086,535 us | 4.969,221 us | :white_check_mark: |
+| DeleteByPk | 135,682 us | 6.062,455 us | 5.926,773 us | :white_check_mark: |
+| TransactionCommit | 74,596 us | 5.094,122 us | 5.019,526 us | :white_check_mark: |
+| TransactionRollback | 72,009 us | 4.826,785 us | 4.754,776 us | :white_check_mark: |
+| Upsert | 129,429 us | 5.477,155 us | 5.347,726 us | :white_check_mark: |
+| SequenceNextValue | 38,677 us | 2.614,092 us | 2.575,415 us | :white_check_mark: |
+| StringAggregate | 129,815 us | 5.984,257 us | 5.854,442 us | :white_check_mark: |
+| DateScalar | 26,889 us | 661,254 us | 634,365 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
 
 Source files:
@@ -127,20 +127,20 @@ Source files:
 
 | Feature | DbSqlLikeMem | Native | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 3,696 us | 9,867 us | 6,171 us | :white_check_mark: |
-| CreateSchema | 15,243 us | 57,695 us | 42,452 us | :white_check_mark: |
-| InsertSingle | 36,465 us | 41,067 us | 4,602 us | :white_check_mark: |
-| InsertBatch100 | 1.181,119 us | 262,114 us | -919,005 us | :x: |
-| SelectByPk | 34,756 us | 51,522 us | 16,766 us | :white_check_mark: |
-| SelectJoin | 94,494 us | 84,483 us | -10,011 us | :x: |
-| UpdateByPk | 53,258 us | 56,623 us | 3,365 us | :white_check_mark: |
-| DeleteByPk | 57,200 us | 58,957 us | 1,757 us | :white_check_mark: |
-| TransactionCommit | 36,792 us | 43,206 us | 6,414 us | :white_check_mark: |
-| TransactionRollback | 36,031 us | 45,842 us | 9,811 us | :white_check_mark: |
-| Upsert | 52,526 us | 44,880 us | -7,646 us | :x: |
+| ConnectionOpen | 7,350 us | 15,260 us | 7,910 us | :white_check_mark: |
+| CreateSchema | 28,515 us | 95,100 us | 66,585 us | :white_check_mark: |
+| InsertSingle | 82,806 us | 68,100 us | -14,706 us | :x: |
+| InsertBatch100 | 2.343,207 us | 505,680 us | -1.837,527 us | :x: |
+| SelectByPk | 75,297 us | 72,660 us | -2,637 us | :x: |
+| SelectJoin | 196,536 us | 122,400 us | -74,136 us | :x: |
+| UpdateByPk | 104,148 us | 73,690 us | -30,458 us | :x: |
+| DeleteByPk | 120,750 us | 84,180 us | -36,570 us | :x: |
+| TransactionCommit | 72,352 us | 77,490 us | 5,138 us | :white_check_mark: |
+| TransactionRollback | 70,527 us | 73,670 us | 3,143 us | :white_check_mark: |
+| Upsert | 106,933 us | 78,380 us | -28,553 us | :x: |
 | SequenceNextValue | N/A | N/A | - | - |
-| StringAggregate | 65,223 us | 45,709 us | -19,514 us | :x: |
-| DateScalar | 13,006 us | 10,594 us | -2,412 us | :x: |
+| StringAggregate | 132,991 us | 85,180 us | -47,811 us | :x: |
+| DateScalar | 26,656 us | 17,880 us | -8,776 us | :x: |
 | ExecutionPlan | pending | N/A | - | - |
 
 Source files:
@@ -151,20 +151,20 @@ Source files:
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
 |---|---:|---:|---:|:---:|
-| ConnectionOpen | 3,234 us | NA | - | - |
-| CreateSchema | 14,557 us | NA | - | - |
-| InsertSingle | 35,441 us | NA | - | - |
-| InsertBatch100 | 1.230,168 us | NA | - | - |
-| SelectByPk | 35,072 us | NA | - | - |
-| SelectJoin | 88,110 us | NA | - | - |
-| UpdateByPk | 50,275 us | NA | - | - |
-| DeleteByPk | 55,665 us | NA | - | - |
-| TransactionCommit | 36,473 us | NA | - | - |
-| TransactionRollback | 49,258 us | NA | - | - |
-| Upsert | NA | NA | - | - |
-| SequenceNextValue | 6,914 us | NA | - | - |
-| StringAggregate | 73,688 us | NA | - | - |
-| DateScalar | NA | NA | - | - |
+| ConnectionOpen | 3,360 us | 1.164.000,000 us | 1.163.996,640 us | :white_check_mark: |
+| CreateSchema | 15,069 us | 2.191.000,000 us | 2.190.984,931 us | :white_check_mark: |
+| InsertSingle | 35,289 us | 2.212.000,000 us | 2.211.964,711 us | :white_check_mark: |
+| InsertBatch100 | 1.199,457 us | 2.201.000,000 us | 2.199.800,543 us | :white_check_mark: |
+| SelectByPk | 35,380 us | 2.224.000,000 us | 2.223.964,620 us | :white_check_mark: |
+| SelectJoin | 88,177 us | 2.189.000,000 us | 2.188.911,823 us | :white_check_mark: |
+| UpdateByPk | 50,373 us | 2.185.000,000 us | 2.184.949,627 us | :white_check_mark: |
+| DeleteByPk | 55,276 us | 2.222.000,000 us | 2.221.944,724 us | :white_check_mark: |
+| TransactionCommit | 35,840 us | 2.170.000,000 us | 2.169.964,160 us | :white_check_mark: |
+| TransactionRollback | 35,275 us | 2.192.000,000 us | 2.191.964,725 us | :white_check_mark: |
+| Upsert | NA | 2.028.000,000 us | - | - |
+| SequenceNextValue | 6,909 us | 1.210.000,000 us | 1.209.993,091 us | :white_check_mark: |
+| StringAggregate | 72,055 us | 2.203.000,000 us | 2.202.927,945 us | :white_check_mark: |
+| DateScalar | NA | 1.211.000,000 us | - | - |
 | ExecutionPlan | pending | N/A | - | - |
 
 Source files:
