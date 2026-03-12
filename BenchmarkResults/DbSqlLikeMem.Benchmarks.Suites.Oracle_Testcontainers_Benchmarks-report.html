@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DbSqlLikeMem.Benchmarks.Suites.Oracle_Testcontainers_Benchmarks-20260311-174319</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.7922/25H2/2025Update/HudsonValley2)
+Intel Core Ultra 9 285H 2.90GHz, 1 CPU, 16 logical and 16 physical cores
+.NET SDK 10.0.200
+  [Host]     : .NET 8.0.25 (8.0.25, 8.0.2526.11203), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 8.0.25 (8.0.25, 8.0.2526.11203), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method       </th><th>Mean    </th><th>Error   </th><th>StdDev  </th><th>Median  </th><th>Gen0</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>ConnectionOpen</td><td>5.991 &mu;s</td><td>0.1187 &mu;s</td><td>0.1917 &mu;s</td><td>5.956 &mu;s</td><td>0.2365</td><td>2.98 KB</td>
+</tr><tr><td>CreateSchema</td><td>43,278.978 &mu;s</td><td>2,224.7776 &mu;s</td><td>6,238.5153 &mu;s</td><td>41,905.037 &mu;s</td><td>-</td><td>5.82 KB</td>
+</tr><tr><td>InsertSingle</td><td>96,076.573 &mu;s</td><td>4,617.2628 &mu;s</td><td>13,173.3117 &mu;s</td><td>92,260.071 &mu;s</td><td>-</td><td>9.18 KB</td>
+</tr><tr><td>InsertBatch100</td><td>630,427.561 &mu;s</td><td>23,685.4615 &mu;s</td><td>68,337.9769 &mu;s</td><td>622,877.100 &mu;s</td><td>-</td><td>120.16 KB</td>
+</tr><tr><td>SelectByPk</td><td>101,756.136 &mu;s</td><td>4,156.5456 &mu;s</td><td>11,586.7886 &mu;s</td><td>98,317.208 &mu;s</td><td>-</td><td>9.17 KB</td>
+</tr><tr><td>SelectJoin</td><td>190,656.553 &mu;s</td><td>9,617.6941 &mu;s</td><td>27,283.7993 &mu;s</td><td>182,892.100 &mu;s</td><td>-</td><td>13.35 KB</td>
+</tr><tr><td>UpdateByPk</td><td>98,916.124 &mu;s</td><td>5,282.8734 &mu;s</td><td>14,900.4393 &mu;s</td><td>99,785.258 &mu;s</td><td>-</td><td>10.25 KB</td>
+</tr><tr><td>DeleteByPk</td><td>97,084.651 &mu;s</td><td>3,135.2770 &mu;s</td><td>8,687.8385 &mu;s</td><td>95,031.300 &mu;s</td><td>-</td><td>11.13 KB</td>
+</tr><tr><td>Upsert</td><td>107,013.895 &mu;s</td><td>4,032.9651 &mu;s</td><td>11,375.0505 &mu;s</td><td>103,773.183 &mu;s</td><td>-</td><td>12.04 KB</td>
+</tr><tr><td>SequenceNextValue</td><td>21,702.027 &mu;s</td><td>703.5435 &mu;s</td><td>2,007.2492 &mu;s</td><td>21,121.534 &mu;s</td><td>-</td><td>7.68 KB</td>
+</tr><tr><td>StringAggregate</td><td>103,140.523 &mu;s</td><td>3,788.1176 &mu;s</td><td>10,868.8202 &mu;s</td><td>100,105.357 &mu;s</td><td>-</td><td>11.97 KB</td>
+</tr><tr><td>DateScalar</td><td>478.028 &mu;s</td><td>17.1843 &mu;s</td><td>50.3987 &mu;s</td><td>472.508 &mu;s</td><td>-</td><td>3.99 KB</td>
+</tr><tr><td>TransactionCommit</td><td>91,450.156 &mu;s</td><td>3,838.3998 &mu;s</td><td>11,074.6619 &mu;s</td><td>88,249.283 &mu;s</td><td>-</td><td>9.68 KB</td>
+</tr><tr><td>TransactionRollback</td><td>92,575.721 &mu;s</td><td>3,038.3235 &mu;s</td><td>8,668.5085 &mu;s</td><td>89,358.850 &mu;s</td><td>-</td><td>9.75 KB</td>
+</tr></tbody></table>
+</body>
+</html>

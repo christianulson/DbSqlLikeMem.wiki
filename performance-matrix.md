@@ -24,6 +24,10 @@
 | DateScalar | 16,687 us | 927,600 us | 910,913 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
 
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.MySql_DbSqlLikeMem_Benchmarks-report.html
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.MySql_Testcontainers_Benchmarks-report.html
+
 ## SQL Server
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
@@ -43,6 +47,10 @@
 | StringAggregate | 60,469 us | 45.188,235 us | 45.127,766 us | :white_check_mark: |
 | DateScalar | 12,808 us | 645,209 us | 632,401 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
+
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.SqlServer_DbSqlLikeMem_Benchmarks-report.html
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.SqlServer_Testcontainers_Benchmarks-report.html
 
 ## SQL Azure
 
@@ -64,6 +72,9 @@
 | DateScalar | 14,257 us | pending | - | - |
 | ExecutionPlan | pending | pending | - | - |
 
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.SqlAzure_DbSqlLikeMem_Benchmarks-report.html
+
 ## Oracle
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
@@ -83,6 +94,10 @@
 | StringAggregate | 75,843 us | 103.140,523 us | 103.064,680 us | :white_check_mark: |
 | DateScalar | 13,871 us | 478,028 us | 464,157 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
+
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Oracle_DbSqlLikeMem_Benchmarks-report.html
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Oracle_Testcontainers_Benchmarks-report.html
 
 ## PostgreSQL / Npgsql
 
@@ -104,6 +119,10 @@
 | DateScalar | 12,865 us | 437,705 us | 424,840 us | :white_check_mark: |
 | ExecutionPlan | pending | N/A | - | - |
 
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Npgsql_DbSqlLikeMem_Benchmarks-report.html
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Npgsql_Testcontainers_Benchmarks-report.html
+
 ## SQLite
 
 | Feature | DbSqlLikeMem | Native | Diff | Result |
@@ -124,6 +143,10 @@
 | DateScalar | 13,006 us | 10,594 us | -2,412 us | :x: |
 | ExecutionPlan | pending | N/A | - | - |
 
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Sqlite_DbSqlLikeMem_Benchmarks-report.html
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Sqlite_Native_Benchmarks-report.html
+
 ## DB2
 
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
@@ -143,4 +166,8 @@
 | StringAggregate | 73,688 us | NA | - | - |
 | DateScalar | NA | NA | - | - |
 | ExecutionPlan | pending | N/A | - | - |
+
+Source files:
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Db2_DbSqlLikeMem_Benchmarks-report.html
+- ./BenchmarkResults/DbSqlLikeMem.Benchmarks.Suites.Db2_Testcontainers_Benchmarks-report.html
 
