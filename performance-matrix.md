@@ -1,33 +1,146 @@
-# Performance matrix
+﻿# Performance matrix
 
-> Generated automatically from BenchmarkDotNet `*-report-github.md` reports and `benchmark-feature-map.json`.
+> All numeric values are normalized to **us**.
+> Diff = OtherEngine - DbSqlLikeMem.
+> :white_check_mark: means DbSqlLikeMem is faster. :x: means the external/native engine is faster.
 
-| Feature | MySql-DbSqlLikeMem | MySql-Testcontainers | SqlServer-DbSqlLikeMem | SqlServer-Testcontainers | SqlAzure-DbSqlLikeMem | Oracle-DbSqlLikeMem | Oracle-Testcontainers | Npgsql-DbSqlLikeMem | Npgsql-Testcontainers | Sqlite-DbSqlLikeMem | Sqlite-Native | Db2-DbSqlLikeMem | Db2-Testcontainers |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ConnectionOpen | 4.281 us :white_check_mark: app +99.1% | 452.5 us :x: app +99.1% | 3.246 us :x: db +71.4% | 928.3 ns :white_check_mark: db +71.4% | 4.296 us | 3.301 us :white_check_mark: app +44.9% | 5.991 us :x: app +44.9% | 3.75 us :x: db +94.2% | 218 ns :white_check_mark: db +94.2% | 3.696 us :white_check_mark: app +62.5% | 9.867 us :x: app +62.5% | 3.234 us | NA |
-| CreateSchema | 19.258 us :white_check_mark: app +100.0% | 211.794 ms :x: app +100.0% | 15.721 us :white_check_mark: app +100.0% | 35.912 ms :x: app +100.0% | 16.369 us | 15.319 us :white_check_mark: app +100.0% | 43.279 ms :x: app +100.0% | 15.531 us :white_check_mark: app +99.5% | 2.937 ms :x: app +99.5% | 15.243 us :white_check_mark: app +73.6% | 57.695 us :x: app +73.6% | 14.557 us | NA |
-| InsertSingle | 51.257 us :white_check_mark: app +100.0% | 114.122 ms :x: app +100.0% | 35.344 us :white_check_mark: app +99.9% | 30.351 ms :x: app +99.9% | 37.072 us | 36.701 us :white_check_mark: app +100.0% | 96.077 ms :x: app +100.0% | 36.646 us :white_check_mark: app +98.6% | 2.638 ms :x: app +98.6% | 36.465 us :white_check_mark: app +11.2% | 41.067 us :x: app +11.2% | 35.441 us | NA |
-| InsertBatch100 | 1.483 ms :white_check_mark: app +99.9% | 1.149 s :x: app +99.9% | 1.164 ms :white_check_mark: app +99.9% | 859.671 ms :x: app +99.9% | 1.212 ms | 1.467 ms :white_check_mark: app +99.8% | 630.428 ms :x: app +99.8% | 1.213 ms :white_check_mark: app +97.3% | 45.566 ms :x: app +97.3% | 1.181 ms :x: db +77.8% | 262.114 us :white_check_mark: db +77.8% | 1.23 ms | NA |
-| SelectByPk | 44.875 us :white_check_mark: app +99.9% | 86.138 ms :x: app +99.9% | 34.409 us :white_check_mark: app +99.9% | 35.482 ms :x: app +99.9% | 36.509 us | 35.868 us :white_check_mark: app +100.0% | 101.756 ms :x: app +100.0% | 34.725 us :white_check_mark: app +98.6% | 2.565 ms :x: app +98.6% | 34.756 us :white_check_mark: app +32.5% | 51.522 us :x: app +32.5% | 35.072 us | NA |
-| SelectJoin | 119.667 us :white_check_mark: app +99.9% | 212.514 ms :x: app +99.9% | 88.058 us :white_check_mark: app +99.9% | 83.64 ms :x: app +99.9% | 89.948 us | 91.174 us :white_check_mark: app +100.0% | 190.657 ms :x: app +100.0% | 89.122 us :white_check_mark: app +98.3% | 5.181 ms :x: app +98.3% | 94.494 us :x: db +10.6% | 84.483 us :white_check_mark: db +10.6% | 88.11 us | NA |
-| UpdateByPk | 66.087 us :white_check_mark: app +99.9% | 121.569 ms :x: app +99.9% | 108.385 us :white_check_mark: app +99.7% | 41.134 ms :x: app +99.7% | 112.212 us | 52.584 us :white_check_mark: app +99.9% | 98.916 ms :x: app +99.9% | 49.822 us :white_check_mark: app +98.5% | 3.373 ms :x: app +98.5% | 53.258 us :white_check_mark: app +5.9% | 56.623 us :x: app +5.9% | 50.275 us | NA |
-| DeleteByPk | 78.094 us :white_check_mark: app +99.9% | 126.712 ms :x: app +99.9% | 115.856 us :white_check_mark: app +99.8% | 51.698 ms :x: app +99.8% | 117.615 us | 59.944 us :white_check_mark: app +99.9% | 97.085 ms :x: app +99.9% | 57.775 us :white_check_mark: app +98.8% | 4.765 ms :x: app +98.8% | 57.2 us :white_check_mark: app +3.0% | 58.957 us :x: app +3.0% | 55.665 us | NA |
-| TransactionCommit | 53.729 us :white_check_mark: app +99.9% | 102.848 ms :x: app +99.9% | 36.162 us :white_check_mark: app +99.9% | 31.44 ms :x: app +99.9% | 37.918 us | 38.005 us :white_check_mark: app +100.0% | 91.45 ms :x: app +100.0% | 36.681 us :white_check_mark: app +98.8% | 3.186 ms :x: app +98.8% | 36.792 us :white_check_mark: app +14.8% | 43.206 us :x: app +14.8% | 36.473 us | NA |
-| TransactionRollback | 46.681 us :white_check_mark: app +100.0% | 110.127 ms :x: app +100.0% | 34.66 us :white_check_mark: app +99.9% | 23.21 ms :x: app +99.9% | 36.637 us | 38.21 us :white_check_mark: app +100.0% | 92.576 ms :x: app +100.0% | 35.747 us :white_check_mark: app +98.9% | 3.16 ms :x: app +98.9% | 36.031 us :white_check_mark: app +21.4% | 45.842 us :x: app +21.4% | 49.258 us | NA |
-| Upsert | 69.534 us :white_check_mark: app +99.9% | 132.908 ms :x: app +99.9% | 150.661 us :white_check_mark: app +99.7% | 44.417 ms :x: app +99.7% | 153.339 us | 132.322 us :white_check_mark: app +99.9% | 107.014 ms :x: app +99.9% | 51.979 us :white_check_mark: app +98.9% | 4.52 ms :x: app +98.9% | 52.526 us :x: db +14.6% | 44.88 us :white_check_mark: db +14.6% | NA | NA |
-| SequenceNextValue | N/A | N/A | 18.834 us :white_check_mark: app +99.9% | 31.788 ms :x: app +99.9% | 20.364 us | 18.076 us :white_check_mark: app +99.9% | 21.702 ms :x: app +99.9% | 18.146 us :white_check_mark: app +99.0% | 1.897 ms :x: app +99.0% | N/A | N/A | 6.914 us | NA |
-| StringAggregate | 83.501 us :white_check_mark: app +99.9% | 130.698 ms :x: app +99.9% | 60.469 us :white_check_mark: app +99.9% | 45.188 ms :x: app +99.9% | 64.626 us | 75.843 us :white_check_mark: app +99.9% | 103.141 ms :x: app +99.9% | 62.191 us :white_check_mark: app +98.2% | 3.495 ms :x: app +98.2% | 65.223 us :x: db +29.9% | 45.709 us :white_check_mark: db +29.9% | 73.688 us | NA |
-| DateScalar | 16.687 us :white_check_mark: app +98.2% | 927.6 us :x: app +98.2% | 12.808 us :white_check_mark: app +98.0% | 645.209 us :x: app +98.0% | 14.257 us | 13.871 us :white_check_mark: app +97.1% | 478.028 us :x: app +97.1% | 12.865 us :white_check_mark: app +97.1% | 437.704 us :x: app +97.1% | 13.006 us :x: db +18.5% | 10.594 us :white_check_mark: db +18.5% | NA | NA |
-| ExecutionPlan | pending | N/A | pending | N/A | pending | pending | N/A | pending | N/A | pending | N/A | pending | N/A |
+## MySQL
 
-## Legend
+| Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 4,281 us | 452,500 us | 448,219 us | :white_check_mark: |
+| CreateSchema | 19,258 us | 211.794,000 us | 211.774,742 us | :white_check_mark: |
+| InsertSingle | 51,257 us | 114.122,200 us | 114.070,943 us | :white_check_mark: |
+| InsertBatch100 | 1.482,873 us | 1.148.892,700 us | 1.147.409,827 us | :white_check_mark: |
+| SelectByPk | 44,875 us | 86.138,300 us | 86.093,425 us | :white_check_mark: |
+| SelectJoin | 119,667 us | 212.514,400 us | 212.394,733 us | :white_check_mark: |
+| UpdateByPk | 66,087 us | 121.569,100 us | 121.503,013 us | :white_check_mark: |
+| DeleteByPk | 78,094 us | 126.712,000 us | 126.633,906 us | :white_check_mark: |
+| TransactionCommit | 53,729 us | 102.848,300 us | 102.794,571 us | :white_check_mark: |
+| TransactionRollback | 46,681 us | 110.127,500 us | 110.080,819 us | :white_check_mark: |
+| Upsert | 69,534 us | 132.908,400 us | 132.838,866 us | :white_check_mark: |
+| SequenceNextValue | N/A | N/A | - | - |
+| StringAggregate | 83,501 us | 130.698,500 us | 130.614,999 us | :white_check_mark: |
+| DateScalar | 16,687 us | 927,600 us | 910,913 us | :white_check_mark: |
+| ExecutionPlan | pending | N/A | - | - |
 
-- `:white_check_mark: app +X%`: DbSqlLikeMem was faster than the paired real/native engine by X%.
-- `:white_check_mark: db +X%`: The paired real/native engine was faster than DbSqlLikeMem by X%.
-- `:x: db +X%`: This DbSqlLikeMem cell lost to the paired real/native engine by X%.
-- `:x: app +X%`: This real/native engine cell lost to DbSqlLikeMem by X%.
-- `NA`: the benchmark ran but BenchmarkDotNet reported no numeric result for that method.
-- `pending`: the feature is supported in the catalog, but the report file or method row was not found.
-- `N/A`: the feature is not applicable for that provider/engine pair.
+## SQL Server
 
-> Comparison is always pairwise within the same provider family: DbSqlLikeMem vs external engine (or SQLite Native). Lower mean is better.
+| Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 3,246 us | 0,928 us | -2,318 us | :x: |
+| CreateSchema | 15,721 us | 35.912,098 us | 35.896,377 us | :white_check_mark: |
+| InsertSingle | 35,344 us | 30.351,116 us | 30.315,772 us | :white_check_mark: |
+| InsertBatch100 | 1.164,474 us | 859.670,604 us | 858.506,130 us | :white_check_mark: |
+| SelectByPk | 34,409 us | 35.481,658 us | 35.447,249 us | :white_check_mark: |
+| SelectJoin | 88,058 us | 83.640,433 us | 83.552,374 us | :white_check_mark: |
+| UpdateByPk | 108,385 us | 41.133,704 us | 41.025,319 us | :white_check_mark: |
+| DeleteByPk | 115,856 us | 51.697,975 us | 51.582,119 us | :white_check_mark: |
+| TransactionCommit | 36,162 us | 31.439,858 us | 31.403,696 us | :white_check_mark: |
+| TransactionRollback | 34,660 us | 23.210,289 us | 23.175,629 us | :white_check_mark: |
+| Upsert | 150,661 us | 44.417,410 us | 44.266,749 us | :white_check_mark: |
+| SequenceNextValue | 18,834 us | 31.788,004 us | 31.769,170 us | :white_check_mark: |
+| StringAggregate | 60,469 us | 45.188,235 us | 45.127,766 us | :white_check_mark: |
+| DateScalar | 12,808 us | 645,209 us | 632,401 us | :white_check_mark: |
+| ExecutionPlan | pending | N/A | - | - |
+
+## SQL Azure
+
+| Feature | DbSqlLikeMem | External | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 4,296 us | pending | - | - |
+| CreateSchema | 16,369 us | pending | - | - |
+| InsertSingle | 37,072 us | pending | - | - |
+| InsertBatch100 | 1.212,257 us | pending | - | - |
+| SelectByPk | 36,509 us | pending | - | - |
+| SelectJoin | 89,948 us | pending | - | - |
+| UpdateByPk | 112,212 us | pending | - | - |
+| DeleteByPk | 117,615 us | pending | - | - |
+| TransactionCommit | 37,918 us | pending | - | - |
+| TransactionRollback | 36,637 us | pending | - | - |
+| Upsert | 153,339 us | pending | - | - |
+| SequenceNextValue | 20,364 us | pending | - | - |
+| StringAggregate | 64,626 us | pending | - | - |
+| DateScalar | 14,257 us | pending | - | - |
+| ExecutionPlan | pending | pending | - | - |
+
+## Oracle
+
+| Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 3,301 us | 5,991 us | 2,690 us | :white_check_mark: |
+| CreateSchema | 15,319 us | 43.278,978 us | 43.263,659 us | :white_check_mark: |
+| InsertSingle | 36,701 us | 96.076,573 us | 96.039,872 us | :white_check_mark: |
+| InsertBatch100 | 1.467,293 us | 630.427,561 us | 628.960,268 us | :white_check_mark: |
+| SelectByPk | 35,868 us | 101.756,136 us | 101.720,268 us | :white_check_mark: |
+| SelectJoin | 91,174 us | 190.656,553 us | 190.565,379 us | :white_check_mark: |
+| UpdateByPk | 52,584 us | 98.916,124 us | 98.863,540 us | :white_check_mark: |
+| DeleteByPk | 59,944 us | 97.084,651 us | 97.024,707 us | :white_check_mark: |
+| TransactionCommit | 38,005 us | 91.450,156 us | 91.412,151 us | :white_check_mark: |
+| TransactionRollback | 38,210 us | 92.575,721 us | 92.537,511 us | :white_check_mark: |
+| Upsert | 132,322 us | 107.013,895 us | 106.881,573 us | :white_check_mark: |
+| SequenceNextValue | 18,076 us | 21.702,027 us | 21.683,951 us | :white_check_mark: |
+| StringAggregate | 75,843 us | 103.140,523 us | 103.064,680 us | :white_check_mark: |
+| DateScalar | 13,871 us | 478,028 us | 464,157 us | :white_check_mark: |
+| ExecutionPlan | pending | N/A | - | - |
+
+## PostgreSQL / Npgsql
+
+| Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 3,750 us | 0,218 us | -3,532 us | :x: |
+| CreateSchema | 15,531 us | 2.936,585 us | 2.921,054 us | :white_check_mark: |
+| InsertSingle | 36,646 us | 2.638,431 us | 2.601,785 us | :white_check_mark: |
+| InsertBatch100 | 1.212,967 us | 45.565,843 us | 44.352,876 us | :white_check_mark: |
+| SelectByPk | 34,725 us | 2.564,506 us | 2.529,781 us | :white_check_mark: |
+| SelectJoin | 89,122 us | 5.180,792 us | 5.091,670 us | :white_check_mark: |
+| UpdateByPk | 49,822 us | 3.372,665 us | 3.322,843 us | :white_check_mark: |
+| DeleteByPk | 57,775 us | 4.765,143 us | 4.707,368 us | :white_check_mark: |
+| TransactionCommit | 36,681 us | 3.185,634 us | 3.148,953 us | :white_check_mark: |
+| TransactionRollback | 35,747 us | 3.159,528 us | 3.123,781 us | :white_check_mark: |
+| Upsert | 51,979 us | 4.520,258 us | 4.468,279 us | :white_check_mark: |
+| SequenceNextValue | 18,146 us | 1.896,780 us | 1.878,634 us | :white_check_mark: |
+| StringAggregate | 62,191 us | 3.495,198 us | 3.433,007 us | :white_check_mark: |
+| DateScalar | 12,865 us | 437,705 us | 424,840 us | :white_check_mark: |
+| ExecutionPlan | pending | N/A | - | - |
+
+## SQLite
+
+| Feature | DbSqlLikeMem | Native | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 3,696 us | 9,867 us | 6,171 us | :white_check_mark: |
+| CreateSchema | 15,243 us | 57,695 us | 42,452 us | :white_check_mark: |
+| InsertSingle | 36,465 us | 41,067 us | 4,602 us | :white_check_mark: |
+| InsertBatch100 | 1.181,119 us | 262,114 us | -919,005 us | :x: |
+| SelectByPk | 34,756 us | 51,522 us | 16,766 us | :white_check_mark: |
+| SelectJoin | 94,494 us | 84,483 us | -10,011 us | :x: |
+| UpdateByPk | 53,258 us | 56,623 us | 3,365 us | :white_check_mark: |
+| DeleteByPk | 57,200 us | 58,957 us | 1,757 us | :white_check_mark: |
+| TransactionCommit | 36,792 us | 43,206 us | 6,414 us | :white_check_mark: |
+| TransactionRollback | 36,031 us | 45,842 us | 9,811 us | :white_check_mark: |
+| Upsert | 52,526 us | 44,880 us | -7,646 us | :x: |
+| SequenceNextValue | N/A | N/A | - | - |
+| StringAggregate | 65,223 us | 45,709 us | -19,514 us | :x: |
+| DateScalar | 13,006 us | 10,594 us | -2,412 us | :x: |
+| ExecutionPlan | pending | N/A | - | - |
+
+## DB2
+
+| Feature | DbSqlLikeMem | Testcontainers | Diff | Result |
+|---|---:|---:|---:|:---:|
+| ConnectionOpen | 3,234 us | NA | - | - |
+| CreateSchema | 14,557 us | NA | - | - |
+| InsertSingle | 35,441 us | NA | - | - |
+| InsertBatch100 | 1.230,168 us | NA | - | - |
+| SelectByPk | 35,072 us | NA | - | - |
+| SelectJoin | 88,110 us | NA | - | - |
+| UpdateByPk | 50,275 us | NA | - | - |
+| DeleteByPk | 55,665 us | NA | - | - |
+| TransactionCommit | 36,473 us | NA | - | - |
+| TransactionRollback | 49,258 us | NA | - | - |
+| Upsert | NA | NA | - | - |
+| SequenceNextValue | 6,914 us | NA | - | - |
+| StringAggregate | 73,688 us | NA | - | - |
+| DateScalar | NA | NA | - | - |
+| ExecutionPlan | pending | N/A | - | - |
+
