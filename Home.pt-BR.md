@@ -107,3 +107,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 - [Índice da documentação](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/README.md)
 - [Backlog funcional](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/features-backlog/index.md)
 - [Recursos para mantenedores](Maintainer-Resources.pt-BR)
+
+## Último Comparativo
+
+- [Comparativo](performance-matrix)
