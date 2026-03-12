@@ -110,4 +110,5 @@ This wiki is organized for developers who need to install the library, choose th
 
 ## Last Bechmarch
 
-- [Bechmarch](performance-matrix)
+- [Bechmarch cross DB](performance-matrix)
+- [Bechmarch App Specific Features](performance-matrix-app-specific)
