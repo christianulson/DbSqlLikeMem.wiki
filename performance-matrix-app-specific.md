@@ -3,31 +3,35 @@
 > Gerado automaticamente a partir dos relatórios `*-report-github.md` do BenchmarkDotNet e do catálogo `benchmark-feature-map.app-specific.json`.
 > Tabela única com uma coluna por banco/provider.
 
-| Feature | MySQL | SQL Server | SQL Azure | Oracle | PostgreSQL / Npgsql | SQLite | DB2 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| ExecutionPlanSelect | pending | pending | pending | pending | pending | pending | pending |
-| ExecutionPlanJoin | pending | pending | pending | pending | pending | pending | pending |
-| ExecutionPlanDml | pending | pending | pending | pending | pending | pending | pending |
-| DebugTraceSelect | pending | pending | pending | pending | pending | pending | pending |
-| DebugTraceBatch | pending | pending | pending | pending | pending | pending | pending |
-| DebugTraceJson | pending | pending | pending | pending | pending | pending | pending |
-| LastExecutionPlansHistory | pending | pending | pending | pending | pending | pending | pending |
-| TempTableCreateAndUse | pending | pending | pending | pending | pending | pending | pending |
-| TempTableRollback | pending | pending | pending | pending | pending | pending | pending |
-| TempTableCrossConnectionIsolation | pending | pending | pending | pending | pending | pending | pending |
-| ResetVolatileData | pending | pending | pending | pending | pending | pending | pending |
-| ResetAllVolatileData | pending | pending | pending | pending | pending | pending | pending |
-| ConnectionReopenAfterClose | pending | pending | pending | pending | pending | pending | pending |
-| SchemaSnapshotExport | pending | pending | pending | pending | pending | pending | pending |
-| SchemaSnapshotToJson | pending | pending | pending | pending | pending | pending | pending |
-| SchemaSnapshotLoadJson | pending | pending | pending | pending | pending | pending | pending |
-| SchemaSnapshotApply | pending | pending | pending | pending | pending | pending | pending |
-| SchemaSnapshotRoundTrip | pending | pending | pending | pending | pending | pending | pending |
-| SchemaSnapshotCompare | pending | pending | pending | pending | pending | pending | pending |
-| FluentSchemaBuild | pending | pending | pending | pending | pending | pending | pending |
-| FluentSeed100 | pending | pending | pending | pending | pending | pending | pending |
-| FluentSeed1000 | pending | pending | pending | pending | pending | pending | pending |
-| FluentScenarioCompose | pending | pending | pending | pending | pending | pending | pending |
+| Feature | MySQL | SQL Server | SQL Azure | Oracle | PostgreSQL / Npgsql | SQLite | DB2 | Description |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **Diagnostics** |  |  |  |  |  |  |
+| Debug trace batch | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Debug trace JSON | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Debug trace select | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Execution plan DML | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Execution plan join | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Execution plan select | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Last execution plans history | pending | pending | pending | pending | pending | pending | pending | $notes |
+| **Setup** |  |  |  |  |  |  |
+| Connection reopen after close | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Fluent scenario compose | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Fluent schema build | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Fluent seed 100 | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Fluent seed 1000 | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Reset all volatile data | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Reset volatile data | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Temp table create and use | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Temp table cross-connection isolation | pending | pending | pending | pending | pending | pending | pending | $notes |
+| **Snapshot** |  |  |  |  |  |  |
+| Schema snapshot apply | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Schema snapshot compare | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Schema snapshot export | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Schema snapshot load JSON | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Schema snapshot round-trip | pending | pending | pending | pending | pending | pending | pending | $notes |
+| Schema snapshot to JSON | pending | pending | pending | pending | pending | pending | pending | $notes |
+| **Transactions** |  |  |  |  |  |  |
+| Temp table rollback | pending | pending | pending | pending | pending | pending | pending | $notes |
 
 ## Source files
 
