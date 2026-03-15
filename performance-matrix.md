@@ -56,8 +56,6 @@
 | Sequence next value | N/A | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 56.2263 μs | 158,294.2333 μs | 158.238,007 us | 99,96% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 46.7434 μs | 124,709.3533 μs | 124.662,610 us | 99,96% | :white_check_mark: | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 32.4346 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.2465 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 61.6420 μs | 123,893.1333 μs | 123.831,491 us | 99,95% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
@@ -143,8 +141,6 @@ Source files:
 | Sequence next value | 35.3424 μs | 42,655.5641 μs | 42.620,222 us | 99,92% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 73.8537 μs | 58,710.5889 μs | 58.636,735 us | 99,87% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 123.3178 μs | 52,566.7633 μs | 52.443,446 us | 99,77% | :white_check_mark: | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 48.2686 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.2524 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 75.7672 μs | 47,793.1424 μs | 47.717,375 us | 99,84% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
@@ -230,8 +226,6 @@ Source files:
 | Sequence next value | 60.0115 μs | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 100.7762 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
 | Upsert | 265.6796 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 81.5490 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.4986 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 113.9814 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
@@ -316,8 +310,6 @@ Source files:
 | Sequence next value | 34.5868 μs | 112,975.7333 μs | 112.941,147 us | 99,97% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 143.2151 μs | 157,872.3444 μs | 157.729,129 us | 99,91% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 160.1199 μs | 188,545.3667 μs | 188.385,247 us | 99,92% | :white_check_mark: | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 57.8031 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.3436 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 143.5285 μs | 194,791.1583 μs | 194.647,630 us | 99,93% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
@@ -403,8 +395,6 @@ Source files:
 | Sequence next value | 28.1308 μs | 31,376.1771 μs | 31.348,046 us | 99,91% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 171.5646 μs | 59,581.2333 μs | 59.409,669 us | 99,71% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 130.5727 μs | 40,054.1361 μs | 39.923,563 us | 99,67% | :white_check_mark: | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 54.4507 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.4789 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 97.2053 μs | 47,848.9500 μs | 47.751,745 us | 99,8% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
@@ -490,8 +480,6 @@ Source files:
 | Sequence next value | N/A | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 67.9542 μs | 55.3573 μs | -12,597 us | -22,76% | :x: | Measures updating one row identified by primary key. |
 | Upsert | 48.4826 μs | 53.3882 μs | 4,906 us | 9,19% | :white_check_mark: | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 36.8052 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.2580 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 65.9362 μs | 55.5800 μs | -10,356 us | -18,63% | :x: | Measures provider string aggregation with default ordering/shape. |
@@ -577,8 +565,6 @@ Source files:
 | Sequence next value | 6.4416 μs | 33,705.2178 μs | 33.698,776 us | 99,98% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Update by PK | 62.2565 μs | 440,221.9333 μs | 440.159,677 us | 99,99% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 146.9093 μs | 362,464.6000 μs | 362.317,691 us | 99,96% | :white_check_mark: | Measures the provider-specific upsert path. |
-| **Diagnostics** |  |  |  |  |  |  |
-| Execution plan / LastExecutionPlan | 35.4949 μs | N/A | - | - | - | Mock-only backlog seed for the wiki matrix. |
 | **Dialect** |  |  |  |  |  |  |
 | Parse string aggregate within group | 0.2595 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 87.2883 μs | 359,846.8667 μs | 359.759,578 us | 99,98% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |

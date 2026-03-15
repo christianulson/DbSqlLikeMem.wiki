@@ -9,6 +9,7 @@
 | Debug trace batch | 33.6232 μs | 29.9658 μs | 56.9101 μs | 50.4319 μs | 46.2224 μs | 31.0007 μs | 30.2116 μs | Overhead of DebugSqlBatch and multi-statement trace generation. |
 | Debug trace JSON | 0.2983 μs | 0.2663 μs | 0.3762 μs | 0.4056 μs | 0.5993 μs | 0.2629 μs | 0.2644 μs | Overhead to emit structured JSON debug/trace payloads. |
 | Debug trace select | 34.7347 μs | 52.9274 μs | 112.0327 μs | 62.5471 μs | 64.8235 μs | 33.9485 μs | 32.8359 μs | Overhead of DebugSql / query trace generation on SELECT. |
+| Execution plan / LastExecutionPlan | 32.4346 μs | 48.2686 μs | 81.5490 μs | 57.8031 μs | 54.4507 μs | 36.8052 μs | 35.4949 μs | Mock-only backlog seed for the wiki matrix. |
 | Execution plan DML | 19.4241 μs | 21.8798 μs | 32.2150 μs | 28.8752 μs | 49.6088 μs | 19.7451 μs | 18.7935 μs | Cost to generate LastExecutionPlan for INSERT/UPDATE/DELETE. |
 | Execution plan join | 63.2342 μs | 84.1751 μs | 155.0746 μs | 143.5686 μs | 90.1004 μs | 68.7654 μs | 62.6893 μs | Cost to generate LastExecutionPlan for join-heavy queries. |
 | Execution plan select | 34.4633 μs | 49.6469 μs | 80.9661 μs | 68.0730 μs | 75.6417 μs | 35.3246 μs | 32.8542 μs | Cost to generate LastExecutionPlan for SELECT. |
