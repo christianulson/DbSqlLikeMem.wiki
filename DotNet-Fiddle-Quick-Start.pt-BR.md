@@ -5,6 +5,7 @@ Idioma: [English](DotNet-Fiddle-Quick-Start) | Português (Brasil)
 Esta página mostra como experimentar o DbSqlLikeMem no navegador com o .NET Fiddle para que clientes, testadores e equipes técnicas validem código orientado a SQL sem instalar um banco real.
 
 Use esses fiddles para testes rápidos, validação local, onboarding e demonstrações. Eles não substituem bancos de produção nem a validação final contra o provider real.
+link: [.NET Fiddle](https://dotnetfiddle.net/)
 
 ## Pré-requisitos
 
@@ -59,8 +60,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 A chamada extra para `DebugSql(...)` captura um trace de runtime retido para a mesma consulta, permitindo imprimir `LastDebugTrace` junto com o resultado.
@@ -97,8 +98,143 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+```
+
+Run Exemple:
+```text
+Last Run:	11:42:50 am
+Compile:	0.019s
+Execute:	0.35s
+Memory:	34.43Mb
+CPU:	0.369s
+
+```
+
+Log run Exemple:
+```text
+Alice
+[QUERY-TRACE-STEP-CTOR] Operator='TableScan' Ticks=1183 ElapsedMs=0.118
+[QUERY-TRACE-STEP-CTOR] Operator='Filter' Ticks=474 ElapsedMs=0.047
+[QUERY-TRACE-STEP-CTOR] Operator='Project' Ticks=1014 ElapsedMs=0.101
+[QUERY-TRACE-CTOR] QueryType='SELECT' StatementIndex=0 StepTicks=[1183, 474, 1014] StepMs=[0.118, 0.047, 0.101] TotalTicks=2671 TotalMs=0.267
+[QUERY-TRACE-CTOR] QueryType='SELECT' StatementIndex=0 StepTicks=[1183, 474, 1014] StepMs=[0.118, 0.047, 0.101] TotalTicks=2671 TotalMs=0.267
+Execution Plan (mock)
+- QueryType: SELECT
+- EstimatedCost: 19
+- FROM: users
+- WHERE: Id = 1
+- Projection: 1 item(s)
+- InputTables: 1
+- EstimatedRowsRead: 1
+- ActualRows: 1
+- SelectivityPct: 100.00
+- RowsPerMs: 1.00
+- ElapsedMs: 1
+- PerformanceDisclaimer: Mock metrics are diagnostic and relative; do not use them as production performance benchmarks.
+- MockRuntimeContext: metricsAreRelative:true;simulatedLatencyMs:0;dropProbability:0.0000;threadSafe:false
+- PlanMetadataVersion: 1
+- PlanCorrelationId: 613b61683017407fb17890bd924d7219
+- PlanFlags: hasWarnings:false;hasIndexRecommendations:false
+- PlanPerformanceBand: Fast
+Metrics:{
+  "Selects": 2,
+  "Inserts": 1,
+  "Updates": 0,
+  "Deletes": 0,
+  "NonQueryStatements": 1,
+  "NonQueryParseCacheHits": 0,
+  "NonQueryParseCacheMisses": 1,
+  "IndexLookups": 0,
+  "IndexHints": {},
+  "TableHints": {
+    "users": 2
+  },
+  "NonQueryHandlerHits": {
+    "AstDmlNonQueryCommandHandler": 1
+  },
+  "NonQueryHandlerElapsedTicks": {
+    "AstDmlNonQueryCommandHandler": 612362
+  },
+  "NonQueryHandlerFailures": {},
+  "NonQueryExceptions": 0,
+  "NonQueryUnhandledStatements": 0,
+  "ReaderProcessedStatements": 2,
+  "ReaderControlStatements": 0,
+  "ReaderCallStatements": 0,
+  "ReaderStoredProcedureStatements": 0,
+  "ReaderResultTables": 2,
+  "ReaderRowsReturned": 2,
+  "ReaderWithoutSelectErrors": 0,
+  "ReaderQueryTypeHits": {
+    "SqlSelectQuery": 2
+  },
+  "BatchNonQueryCommands": 0,
+  "BatchReaderCommands": 0,
+  "BatchScalarCommands": 0,
+  "BatchReaderFallbackToNonQuery": 0,
+  "BatchMaterializations": 0,
+  "BatchResultTables": 0,
+  "BatchRowsReturned": 0,
+  "BatchExceptions": 0,
+  "BatchCancellations": 0,
+  "BatchEmptyNonQueryExecutions": 0,
+  "BatchEmptyReaderExecutions": 0,
+  "BatchEmptyScalarExecutions": 0,
+  "BatchCommandTypeHits": {},
+  "BatchPhaseFailures": {},
+  "BatchPhaseCancellations": {},
+  "BatchPhaseElapsedTicks": {},
+  "Elapsed": "00:00:00.2751216"
+}
+LastDebugTrace:{
+  "QueryType": "SELECT",
+  "Steps": [
+    {
+      "Operator": "TableScan",
+      "InputRows": 1,
+      "OutputRows": 1,
+      "ExecutionTime": "00:00:00.0001183",
+      "Details": "users"
+    },
+    {
+      "Operator": "Filter",
+      "InputRows": 1,
+      "OutputRows": 1,
+      "ExecutionTime": "00:00:00.0000474",
+      "Details": "Id = 1"
+    },
+    {
+      "Operator": "Project",
+      "InputRows": 1,
+      "OutputRows": 1,
+      "ExecutionTime": "00:00:00.0001014",
+      "Details": "columns=1;items=Name"
+    }
+  ],
+  "StatementIndex": 0,
+  "SqlText": "SELECT Name FROM users WHERE Id = 1",
+  "TotalExecutionTime": "00:00:00.0002671",
+  "MaxInputRows": 1,
+  "MaxOutputRows": 1,
+  "OperatorSignature": "TableScan -\u003E Filter -\u003E Project",
+  "FirstOperator": "TableScan",
+  "LastOperator": "Project",
+  "OperatorCounts": "Filter:1;Project:1;TableScan:1",
+  "SlowestOperator": "TableScan",
+  "SlowestStepIndex": 0,
+  "SlowestStepDetails": "users",
+  "FastestOperator": "Filter",
+  "FastestStepIndex": 1,
+  "FastestStepDetails": "Id = 1",
+  "WidestOperator": "TableScan",
+  "WidestStepIndex": 0,
+  "WidestStepDetails": "users",
+  "NarrowestOperator": "TableScan",
+  "NarrowestStepIndex": 0,
+  "NarrowestStepDetails": "users"
+}
 ```
 
 ### SQL Server
@@ -131,8 +267,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 ### SQL Azure
@@ -165,8 +301,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 ### Oracle
@@ -199,8 +335,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 ### PostgreSQL (Npgsql)
@@ -233,8 +369,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 ### SQLite
@@ -267,8 +403,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 ### DB2
@@ -301,8 +437,8 @@ Console.WriteLine(command.ExecuteScalar());
 
 connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
 Console.WriteLine(connection.LastExecutionPlan);
-Console.WriteLine(connection.Metrics);
-Console.WriteLine(connection.LastDebugTrace);
+Console.WriteLine("Metrics:" + System.Text.Json.JsonSerializer.Serialize(connection.Metrics, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
+Console.WriteLine("LastDebugTrace:" + System.Text.Json.JsonSerializer.Serialize(connection.LastDebugTrace, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true}));
 ```
 
 ## Boas práticas
