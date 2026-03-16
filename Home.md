@@ -17,6 +17,7 @@ This wiki is organized for developers who need to install the library, choose th
 ## Choose your path
 
 - First SQL-facing test: [Getting Started](Getting-Started)
+- Try DbSqlLikeMem in the browser: [DotNet Fiddle Quick Start](DotNet-Fiddle-Quick-Start)
 - Pick the right dialect: [Provider Selection](Provider-Selection)
 - Design a sustainable suite: [Testing Strategy](Testing-Strategy)
 - Wire DI or interception: [DI and Interception Setup](DI-and-Interception-Setup)
@@ -27,6 +28,7 @@ This wiki is organized for developers who need to install the library, choose th
 ## Start here
 
 - [Getting Started](Getting-Started)
+- [DotNet Fiddle Quick Start](DotNet-Fiddle-Quick-Start)
 - [Provider Selection](Provider-Selection)
 - [Providers and Compatibility](Providers-and-Compatibility)
 
@@ -64,6 +66,7 @@ This wiki is organized for developers who need to install the library, choose th
 
 ## Fast evaluation shortcuts
 
+- Browser-based smoke test: [DotNet Fiddle Quick Start](DotNet-Fiddle-Quick-Start)
 - Repository or service tests: [ADO.NET and Dapper](ADO.NET-and-Dapper)
 - Provider-sensitive SQL comparison: [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
 - Dapper plus diagnostics: [Dapper and Interception Walkthrough](Dapper-and-Interception-Walkthrough)

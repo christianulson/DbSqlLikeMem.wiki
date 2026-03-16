@@ -1,0 +1,325 @@
+Language: English | [Português (Brasil)](DotNet-Fiddle-Quick-Start.pt-BR)
+
+# DotNet Fiddle Quick Start
+
+This page shows how to try DbSqlLikeMem in the browser with .NET Fiddle so customers, testers, and teammates can validate SQL-oriented code without installing a real database.
+
+Use these fiddles for quick tests, local validation, onboarding, and demos. They do not replace production databases or release validation against the real provider.
+
+## Prerequisites
+
+Before pasting a sample into .NET Fiddle:
+
+1. Choose the `Console` template.
+2. Prefer the `.NET 8` compiler when it is available.
+3. Add the core package and one provider package through NuGet, or keep the `@nuget` directives shown below.
+
+Each sample on this page uses:
+
+- `DbSqlLikeMem`
+- One provider package such as `DbSqlLikeMem.SqlServer`
+
+## Common base example
+
+The pattern is the same for every provider:
+
+1. Add the core package.
+2. Add the provider package.
+3. Create the provider `DbMock`.
+4. Create a table.
+5. Insert data.
+6. Query data.
+7. Print the result with `Console.WriteLine`.
+
+This compact example uses SQLite because it is the smallest setup:
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.Sqlite
+
+using System;
+using System.Data;
+using DbSqlLikeMem.Sqlite;
+
+var db = new SqliteDbMock(version: 3);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new SqliteConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+The extra `DebugSql(...)` call captures a retained runtime trace for the same query so the sample can print `LastDebugTrace` in addition to the result.
+
+## Provider examples
+
+### MySQL
+
+Use `DbSqlLikeMem.MySql` when you want MySQL-flavored SQL behavior in the browser. Documentation usually refers to MySQL `8.0` and `8.4`, while the provider API uses `80` and `84`.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.MySql
+
+using System;
+using System.Data;
+using DbSqlLikeMem.MySql;
+
+var db = new MySqlDbMock(version: 80);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new MySqlConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+### SQL Server
+
+Use `DbSqlLikeMem.SqlServer` for T-SQL-oriented tests and quick repository checks.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.SqlServer
+
+using System;
+using System.Data;
+using DbSqlLikeMem.SqlServer;
+
+var db = new SqlServerDbMock(version: 2022);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new SqlServerConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+### SQL Azure
+
+Use `DbSqlLikeMem.SqlAzure` when you want SQL Azure compatibility levels without external infrastructure. The example below uses compatibility level `160`, which maps to the SQL Server 2022 family in the current mock.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.SqlAzure
+
+using System;
+using System.Data;
+using DbSqlLikeMem.SqlAzure;
+
+var db = new SqlAzureDbMock(version: 160);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new SqlAzureConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+### Oracle
+
+Use `DbSqlLikeMem.Oracle` for quick Oracle-oriented validation flows. The sample below uses version `23`.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.Oracle
+
+using System;
+using System.Data;
+using DbSqlLikeMem.Oracle;
+
+var db = new OracleDbMock(version: 23);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new OracleConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+### PostgreSQL (Npgsql)
+
+Use `DbSqlLikeMem.Npgsql` for PostgreSQL-style tests with the Npgsql provider surface. The sample below uses version `17`.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.Npgsql
+
+using System;
+using System.Data;
+using DbSqlLikeMem.Npgsql;
+
+var db = new NpgsqlDbMock(version: 17);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new NpgsqlConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+### SQLite
+
+Use `DbSqlLikeMem.Sqlite` for lightweight SQLite-oriented demos in the browser. The sample below uses version `3`.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.Sqlite
+
+using System;
+using System.Data;
+using DbSqlLikeMem.Sqlite;
+
+var db = new SqliteDbMock(version: 3);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new SqliteConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+### DB2
+
+Use `DbSqlLikeMem.Db2` when you want IBM DB2-flavored testing without a DB2 server. The sample below uses version `11`.
+
+```csharp
+// @nuget: DbSqlLikeMem
+// @nuget: DbSqlLikeMem.Db2
+
+using System;
+using System.Data;
+using DbSqlLikeMem.Db2;
+
+var db = new Db2DbMock(version: 11);
+var users = db.AddTable("users");
+users.AddColumn("Id", DbType.Int32, false);
+users.AddColumn("Name", DbType.String, false);
+users.AddPrimaryKeyIndexes("id");
+
+using var connection = new Db2ConnectionMock(db);
+connection.Open();
+
+using var command = connection.CreateCommand();
+command.CommandText = "INSERT INTO users (Id, Name) VALUES (1, 'Alice')";
+command.ExecuteNonQuery();
+
+command.CommandText = "SELECT Name FROM users WHERE Id = 1";
+Console.WriteLine(command.ExecuteScalar());
+
+connection.DebugSql("SELECT Name FROM users WHERE Id = 1");
+Console.WriteLine(connection.LastExecutionPlan);
+Console.WriteLine(connection.Metrics);
+Console.WriteLine(connection.LastDebugTrace);
+```
+
+## Good practices
+
+- Keep one fiddle per provider so the packages and namespaces stay obvious.
+- Keep the first example small enough to read in under 30 seconds.
+- Print output with `Console.WriteLine` before introducing assertions or abstractions.
+- Avoid Dapper, EF Core, DI, or interception in the first fiddle unless the goal is specifically to demonstrate those integrations.
+
+## Limitations and notes
+
+- The package version you reference must already be published on NuGet for .NET Fiddle to restore it.
+- The sample depends on compiler and package compatibility in the .NET Fiddle environment.
+- The main goal is quick demonstration, onboarding, and technical validation in the browser.
+
+## Next steps
+
+- Start from [Getting Started](Getting-Started) for a fuller installation and usage path.
+- Use the provider pages for deeper provider-specific guidance: [MySQL](Provider-MySQL), [SQL Server](Provider-SQL-Server), [SQL Azure](Provider-SQL-Azure), [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql), [Oracle](Provider-Oracle), [SQLite](Provider-SQLite), and [DB2](Provider-DB2).
+- Return to the [repository README](https://github.com/christianulson/DbSqlLikeMem/blob/main/README.md) for the main project overview.

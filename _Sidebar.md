@@ -4,6 +4,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [DotNet Fiddle Quick Start](DotNet-Fiddle-Quick-Start)
 - [Provider Selection](Provider-Selection)
 - [Providers and Compatibility](Providers-and-Compatibility)
 - [ADO.NET and Dapper](ADO.NET-and-Dapper)
@@ -56,6 +57,7 @@
 
 - [Início](Home.pt-BR)
 - [Começando](Getting-Started.pt-BR)
+- [Começando no .NET Fiddle](DotNet-Fiddle-Quick-Start.pt-BR)
 - [Escolha do Provider](Provider-Selection.pt-BR)
 - [Provedores e Compatibilidade](Providers-and-Compatibility.pt-BR)
 - [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)

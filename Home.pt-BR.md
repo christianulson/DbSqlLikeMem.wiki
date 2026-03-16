@@ -17,6 +17,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 ## Escolha seu caminho
 
 - Primeiro teste orientado a SQL: [Começando](Getting-Started.pt-BR)
+- Testar o DbSqlLikeMem no navegador: [Começando no .NET Fiddle](DotNet-Fiddle-Quick-Start.pt-BR)
 - Escolher o dialeto correto: [Escolha do Provider](Provider-Selection.pt-BR)
 - Montar uma suíte sustentável: [Estratégia de Testes](Testing-Strategy.pt-BR)
 - Configurar DI ou interceptação: [Setup de DI e Interceptação](DI-and-Interception-Setup.pt-BR)
@@ -27,6 +28,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 ## Comece por aqui
 
 - [Começando](Getting-Started.pt-BR)
+- [Começando no .NET Fiddle](DotNet-Fiddle-Quick-Start.pt-BR)
 - [Escolha do Provider](Provider-Selection.pt-BR)
 - [Provedores e Compatibilidade](Providers-and-Compatibility.pt-BR)
 
@@ -64,6 +66,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 
 ## Atalhos rápidos de avaliação
 
+- Smoke test no navegador: [Começando no .NET Fiddle](DotNet-Fiddle-Quick-Start.pt-BR)
 - Testes de repositório ou serviço: [ADO.NET e Dapper](ADO.NET-and-Dapper.pt-BR)
 - Comparação de SQL sensível a provider: [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
 - Dapper com diagnósticos: [Walkthrough de Dapper com Interceptação](Dapper-and-Interception-Walkthrough.pt-BR)
