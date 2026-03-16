@@ -15,11 +15,11 @@
 | Merge basic | N/A | N/A | - | - | - | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | pending | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | pending | pending | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.2227 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 0.4498 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.2255 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.3252 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.1161 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.2147 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 0.4254 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.2411 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.3352 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.1180 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
 | Partition pruning select | N/A | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
 | Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
 | Returning insert | N/A | N/A | - | - | - | INSERT ... RETURNING / OUTPUT benchmark. |
@@ -32,57 +32,57 @@
 | Window LAG | N/A | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
 | Window ROW_NUMBER | N/A | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 88.2629 μs | 124,175.2750 μs | 124.087,012 us | 99,93% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 700.0495 μs | 167,231.5083 μs | 166.531,459 us | 99,58% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 67.4581 μs | 147,215.6250 μs | 147.148,167 us | 99,95% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 97.8965 μs | 149,563.3167 μs | 149.465,420 us | 99,93% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 55.2533 μs | 157,934.3250 μs | 157.879,072 us | 99,97% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 56.0713 μs | 145,835.5667 μs | 145.779,495 us | 99,96% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 28.1306 μs | 164,671.1167 μs | 164.642,986 us | 99,98% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 124.9502 μs | 210,165.3667 μs | 210.040,417 us | 99,94% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 1,157.5530 μs | 1,218,716.4333 μs | 1.217.558,880 us | 99,91% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 1,411.3569 μs | 254,618.7167 μs | 253.207,360 us | 99,45% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 0.4268 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 44.0979 μs | 119,309.2833 μs | 119.265,185 us | 99,96% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | 103.0735 μs | 383,479.8000 μs | 383.376,727 μs | 99,97% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 772.4130 μs | 363,325.1667 μs | 362.552,754 μs | 99,79% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 79.8105 μs | 454,421.5667 μs | 454.341,756 μs | 99,98% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 99.5632 μs | 394,907.3111 μs | 394.807,748 μs | 99,97% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 66.0395 μs | 469,919.8167 μs | 469.853,777 μs | 99,99% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 66.6555 μs | 457,954.3667 μs | 457.887,711 μs | 99,99% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 30.4665 μs | 406,829.3667 μs | 406.798,900 μs | 99,99% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 141.4057 μs | 827,804.0000 μs | 827.662,594 μs | 99,98% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 1,263.5618 μs | 3,999,124.0667 μs | 3.997.860,505 μs | 99,97% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 2,295.7939 μs | 464,493.6333 μs | 462.197,839 μs | 99,51% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 0.4348 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 50.6831 μs | 422,968.4667 μs | 422.917,784 μs | 99,99% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 1.9457 μs | 6,537.2402 μs | 6.535,295 us | 99,97% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 63.2435 μs | 212,085.2222 μs | 212.021,979 us | 99,97% | :white_check_mark: | Measures deleting one row identified by primary key. |
-| Insert single row | 32.2786 μs | 133,901.9600 μs | 133.869,681 us | 99,98% | :white_check_mark: | Measures a single-row insert path end-to-end. |
-| Row count after insert | 19.3463 μs | 126,738.4067 μs | 126.719,060 us | 99,98% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 37.9590 μs | 119,209.6467 μs | 119.171,688 us | 99,97% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 39.7212 μs | 126,775.2067 μs | 126.735,486 us | 99,97% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 31.2856 μs | 148,146.6917 μs | 148.115,406 us | 99,98% | :white_check_mark: | Measures point lookup by primary key. |
-| Select join | 80.2647 μs | 258,956.7167 μs | 258.876,452 us | 99,97% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
+| Connection open | 2.1857 μs | 9,996.4482 μs | 9.994,263 μs | 99,98% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 112.1365 μs | 365,208.2000 μs | 365.096,064 μs | 99,97% | :white_check_mark: | Measures deleting one row identified by primary key. |
+| Insert single row | 39.5119 μs | 312,780.4222 μs | 312.740,910 μs | 99,99% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Row count after insert | 17.9113 μs | 402,117.7833 μs | 402.099,872 μs | 100% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 41.6571 μs | 375,664.7000 μs | 375.623,043 μs | 99,99% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 44.2020 μs | 392,328.0000 μs | 392.283,798 μs | 99,99% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 35.0869 μs | 286,626.6667 μs | 286.591,580 μs | 99,99% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 91.2027 μs | 812,098.4333 μs | 812.007,231 μs | 99,99% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | N/A | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 56.2263 μs | 158,294.2333 μs | 158.238,007 us | 99,96% | :white_check_mark: | Measures updating one row identified by primary key. |
-| Upsert | 46.7434 μs | 124,709.3533 μs | 124.662,610 us | 99,96% | :white_check_mark: | Measures the provider-specific upsert path. |
+| Update by PK | 61.5944 μs | 436,624.1667 μs | 436.562,572 μs | 99,99% | :white_check_mark: | Measures updating one row identified by primary key. |
+| Upsert | 72.9521 μs | 404,670.7833 μs | 404.597,831 μs | 99,98% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.2465 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 61.6420 μs | 123,893.1333 μs | 123.831,491 us | 99,95% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 49.2660 μs | 124,810.4083 μs | 124.761,142 us | 99,96% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 68.1373 μs | 131,190.1583 μs | 131.122,021 us | 99,95% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 587.8380 μs | 1,163,508.2333 μs | 1.162.920,395 us | 99,95% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 65.8061 μs | 133,249.4417 μs | 133.183,636 us | 99,95% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.2939 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 108.6242 μs | 399,042.0333 μs | 398.933,409 μs | 99,97% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 74.5855 μs | 458,927.3000 μs | 458.852,715 μs | 99,98% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 134.9725 μs | 503,791.0167 μs | 503.656,044 μs | 99,97% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 1,140.0172 μs | 1,827,927.6333 μs | 1.826.787,616 μs | 99,94% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 100.2394 μs | 319,176.7333 μs | 319.076,494 μs | 99,97% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 18.8105 μs | 10,334.4174 μs | 10.315,607 us | 99,82% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 18.7831 μs | 10,734.3438 μs | 10.715,561 us | 99,83% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 18.5588 μs | 18,064.7687 μs | 18.046,210 us | 99,9% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.1780 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 52.3639 μs | 19,241.6281 μs | 19.189,264 μs | 99,73% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 60.2514 μs | 21,081.5823 μs | 21.021,331 μs | 99,71% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 47.1621 μs | 15,415.7536 μs | 15.368,592 μs | 99,69% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.2389 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 12.8120 μs | 208,983.2667 μs | 208.970,455 us | 99,99% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 13.6469 μs | 687,786.1333 μs | 687.772,486 μs | 100% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 10.6925 μs | 14,227.7130 μs | 14.217,021 us | 99,92% | :white_check_mark: | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 10.7464 μs | 11,001.4203 μs | 10.990,674 us | 99,9% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 16.9412 μs | 21,881.8281 μs | 21.864,887 us | 99,92% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 44.4583 μs | 128,352.2778 μs | 128.307,820 us | 99,97% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 35.3156 μs | 90,163.8222 μs | 90.128,507 us | 99,96% | :white_check_mark: | Predicate evaluation with current time function. |
+| Date scalar | 22.6176 μs | 21,621.2536 μs | 21.598,636 μs | 99,9% | :white_check_mark: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 28.5320 μs | 13,848.7208 μs | 13.820,189 μs | 99,79% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 35.3451 μs | 16,826.9578 μs | 16.791,613 μs | 99,79% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 109.1613 μs | 496,342.3500 μs | 496.233,189 μs | 99,98% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 174.5870 μs | 320,856.0500 μs | 320.681,463 μs | 99,95% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 59.5302 μs | 102,720.5533 μs | 102.661,023 us | 99,94% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 3.3545 μs | 25,219.5594 μs | 25.216,205 us | 99,99% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 45.6906 μs | 112,237.8583 μs | 112.192,168 us | 99,96% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 3.0633 μs | 12,793.7156 μs | 12.790,652 us | 99,98% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 32.6084 μs | 112,330.3733 μs | 112.297,765 us | 99,97% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 32.0339 μs | 121,008.3667 μs | 120.976,333 us | 99,97% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 166.1029 μs | 493,384.7833 μs | 493.218,680 μs | 99,97% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 7.6828 μs | 20,356.6172 μs | 20.348,934 μs | 99,96% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 83.5192 μs | 441,053.4500 μs | 440.969,931 μs | 99,98% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 7.4456 μs | 12,415.2156 μs | 12.407,770 μs | 99,94% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 89.4051 μs | 248,183.9667 μs | 248.094,562 μs | 99,96% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 73.7167 μs | 397,387.4333 μs | 397.313,717 μs | 99,98% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.MySql_DbSqlLikeMem_Benchmarks-report.html
@@ -94,80 +94,80 @@ Source files:
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | pending | pending | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 63.9486 μs | 37,256.4154 μs | 37.192,467 us | 99,83% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| CTE simple | 230.3511 μs | 154,786.7222 μs | 154.556,371 μs | 99,85% | :white_check_mark: | Backlog benchmark for common table expressions. |
 | Distinct projection | pending | pending | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | pending | pending | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
-| Merge basic | 129.1780 μs | 52,826.5700 μs | 52.697,392 us | 99,76% | :white_check_mark: | Backlog benchmark for MERGE-based upsert flows. |
+| Merge basic | 276.4468 μs | 85,247.9889 μs | 84.971,542 μs | 99,68% | :white_check_mark: | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | pending | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | pending | pending | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.2088 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 0.4101 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.2427 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.3304 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.1168 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 310.7011 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | 83.7356 μs | 38,414.1897 μs | 38.330,454 us | 99,78% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 49.2137 μs | 35,659.4896 μs | 35.610,276 us | 99,86% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
-| Returning update | 96.4206 μs | 50,482.8000 μs | 50.386,379 us | 99,81% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.3923 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 1.1100 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.5326 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.7397 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.2414 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 641.2739 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | 202.0469 μs | 65,733.6259 μs | 65.531,579 μs | 99,69% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Returning insert | 150.6115 μs | 54,287.5467 μs | 54.136,935 μs | 99,72% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
+| Returning update | 163.7319 μs | 74,982.2722 μs | 74.818,540 μs | 99,78% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
 | Select correlated count | pending | pending | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
 | Select EXISTS predicate | pending | pending | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
 | Select IN subquery | pending | pending | - | - | - | Complex query benchmark using an IN sub-select predicate. |
 | Select scalar subquery | pending | pending | - | - | - | Complex query benchmark using a scalar sub-select. |
 | UNION ALL projection | pending | pending | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| Window LAG | 97.4496 μs | 47,881.8028 μs | 47.784,353 us | 99,8% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window ROW_NUMBER | 92.2639 μs | 47,004.5333 μs | 46.912,269 us | 99,8% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Window LAG | 371.8376 μs | 70,501.7458 μs | 70.129,908 μs | 99,47% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window ROW_NUMBER | 176.0385 μs | 63,749.7708 μs | 63.573,732 μs | 99,72% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 115.9121 μs | 35,472.8738 μs | 35.356,962 us | 99,67% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 757.4245 μs | 40,626.3179 μs | 39.868,893 us | 98,14% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 107.3852 μs | 49,476.3636 μs | 49.368,978 us | 99,78% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 114.1725 μs | 58,184.8600 μs | 58.070,688 us | 99,8% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 100.7096 μs | 55,065.4100 μs | 54.964,700 us | 99,82% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 102.9124 μs | 50,210.0758 μs | 50.107,163 us | 99,8% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 31.0299 μs | 32,564.0356 μs | 32.533,006 us | 99,9% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 156.5307 μs | 96,147.4833 μs | 95.990,953 us | 99,84% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 1,213.0557 μs | 764,040.5000 μs | 762.827,444 us | 99,84% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 1,523.8176 μs | 252,603.4667 μs | 251.079,649 us | 99,4% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 0.4651 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 67.9318 μs | 46,469.1818 μs | 46.401,250 us | 99,85% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | 241.6063 μs | 58,855.8667 μs | 58.614,260 μs | 99,59% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 1,447.7212 μs | 63,466.9111 μs | 62.019,190 μs | 97,72% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 224.2026 μs | 80,118.7389 μs | 79.894,536 μs | 99,72% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 291.2419 μs | 78,888.3952 μs | 78.597,153 μs | 99,63% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 354.1071 μs | 88,288.5111 μs | 87.934,404 μs | 99,6% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 241.1673 μs | 75,842.8083 μs | 75.601,641 μs | 99,68% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 52.1964 μs | 54,376.6000 μs | 54.324,404 μs | 99,9% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 325.6324 μs | 141,498.0750 μs | 141.172,443 μs | 99,77% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 2,916.6911 μs | 1,099,243.8667 μs | 1.096.327,176 μs | 99,73% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 4,122.2855 μs | 848,235.3667 μs | 844.113,081 μs | 99,51% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 0.9842 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 168.2291 μs | 68,396.4000 μs | 68.228,171 μs | 99,75% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 2.1448 μs | 10,310.8464 μs | 10.308,702 us | 99,98% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 81.1011 μs | 68,130.8778 μs | 68.049,777 us | 99,88% | :white_check_mark: | Measures deleting one row identified by primary key. |
-| Insert single row | 48.3794 μs | 38,467.5833 μs | 38.419,204 us | 99,87% | :white_check_mark: | Measures a single-row insert path end-to-end. |
-| Row count after insert | 20.2154 μs | 55,114.7889 μs | 55.094,574 us | 99,96% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 56.9081 μs | 43,712.8967 μs | 43.655,989 us | 99,87% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 46.4280 μs | 56,925.8222 μs | 56.879,394 us | 99,92% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 53.8274 μs | 48,986.5303 μs | 48.932,703 us | 99,89% | :white_check_mark: | Measures point lookup by primary key. |
-| Select join | 105.7677 μs | 81,905.4333 μs | 81.799,666 us | 99,87% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
-| Sequence next value | 35.3424 μs | 42,655.5641 μs | 42.620,222 us | 99,92% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 73.8537 μs | 58,710.5889 μs | 58.636,735 us | 99,87% | :white_check_mark: | Measures updating one row identified by primary key. |
-| Upsert | 123.3178 μs | 52,566.7633 μs | 52.443,446 us | 99,77% | :white_check_mark: | Measures the provider-specific upsert path. |
+| Connection open | 5.2530 μs | 24,222.9635 μs | 24.217,711 μs | 99,98% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 210.1461 μs | 104,595.0500 μs | 104.384,904 μs | 99,8% | :white_check_mark: | Measures deleting one row identified by primary key. |
+| Insert single row | 142.1314 μs | 59,068.6148 μs | 58.926,483 μs | 99,76% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Row count after insert | 41.0536 μs | 56,946.1033 μs | 56.905,050 μs | 99,93% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 99.3367 μs | 66,671.6958 μs | 66.572,359 μs | 99,85% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 100.6950 μs | 81,034.6905 μs | 80.933,995 μs | 99,88% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 121.0232 μs | 68,838.1750 μs | 68.717,152 μs | 99,82% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 265.4827 μs | 123,207.7400 μs | 122.942,257 μs | 99,78% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
+| Sequence next value | 92.2138 μs | 51,732.6067 μs | 51.640,393 μs | 99,82% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
+| Update by PK | 179.6926 μs | 77,123.9143 μs | 76.944,222 μs | 99,77% | :white_check_mark: | Measures updating one row identified by primary key. |
+| Upsert | 281.9884 μs | 69,718.7917 μs | 69.436,803 μs | 99,6% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.2524 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 75.7672 μs | 47,793.1424 μs | 47.717,375 us | 99,84% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 76.8620 μs | 45,392.8750 μs | 45.316,013 us | 99,83% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 97.8552 μs | 59,049.8111 μs | 58.951,956 us | 99,83% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 694.8191 μs | 362,789.2333 μs | 362.094,414 us | 99,81% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 86.5889 μs | 53,658.0600 μs | 53.571,471 us | 99,84% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.6394 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 213.0790 μs | 107,252.2917 μs | 107.039,213 μs | 99,8% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 194.3497 μs | 59,612.1963 μs | 59.417,847 μs | 99,67% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 242.8251 μs | 77,884.3905 μs | 77.641,565 μs | 99,69% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 1,515.1444 μs | 495,311.0667 μs | 493.795,922 μs | 99,69% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 255.3555 μs | 67,242.6458 μs | 66.987,290 μs | 99,62% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 30.1581 μs | 10,192.9214 μs | 10.162,763 us | 99,7% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 31.4908 μs | 10,151.9083 μs | 10.120,418 us | 99,69% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 38.9375 μs | 9,961.4833 μs | 9.922,546 us | 99,61% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.1812 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 88.6031 μs | 23,369.0531 μs | 23.280,450 μs | 99,62% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 84.8932 μs | 22,525.9839 μs | 22.441,091 μs | 99,62% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 86.0923 μs | 19,082.8927 μs | 18.996,800 μs | 99,55% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.4314 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 13.8706 μs | 45,243.2600 μs | 45.229,389 us | 99,97% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 31.7994 μs | 66,120.5000 μs | 66.088,701 μs | 99,95% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 26.8501 μs | 10,232.8359 μs | 10.205,986 us | 99,74% | :white_check_mark: | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 26.9563 μs | 10,584.0115 μs | 10.557,055 us | 99,75% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 36.3132 μs | 10,494.7563 μs | 10.458,443 us | 99,65% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 63.6158 μs | 33,990.6458 μs | 33.927,030 us | 99,81% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 53.8343 μs | 36,971.1381 μs | 36.917,304 us | 99,85% | :white_check_mark: | Predicate evaluation with current time function. |
+| Date scalar | 59.5651 μs | 16,143.5023 μs | 16.083,937 μs | 99,63% | :white_check_mark: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 59.7593 μs | 19,309.1161 μs | 19.249,357 μs | 99,69% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 105.2048 μs | 19,211.1760 μs | 19.105,971 μs | 99,45% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 149.9445 μs | 59,334.1500 μs | 59.184,206 μs | 99,75% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 139.0960 μs | 49,801.3900 μs | 49.662,294 μs | 99,72% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 156.3322 μs | 36,750.5583 μs | 36.594,226 us | 99,57% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 76.0061 μs | 11,242.0406 μs | 11.166,035 us | 99,32% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 127.3620 μs | 33,167.2578 μs | 33.039,896 us | 99,62% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 78.9437 μs | 11,076.8841 μs | 10.997,940 us | 99,29% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 53.7819 μs | 31,187.4792 μs | 31.133,697 us | 99,83% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 50.4958 μs | 29,865.7917 μs | 29.815,296 us | 99,83% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 392.3425 μs | 61,158.3259 μs | 60.765,983 μs | 99,36% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 221.5319 μs | 21,555.6708 μs | 21.334,139 μs | 98,97% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 417.1648 μs | 56,310.0600 μs | 55.892,895 μs | 99,26% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 253.3220 μs | 21,170.1667 μs | 20.916,845 μs | 98,8% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 115.6151 μs | 53,079.0100 μs | 52.963,395 μs | 99,78% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 102.3683 μs | 49,673.7788 μs | 49.571,411 μs | 99,79% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.SqlServer_DbSqlLikeMem_Benchmarks-report.html
@@ -179,80 +179,80 @@ Source files:
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | pending | N/A | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 116.8380 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
+| CTE simple | 178.0470 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
 | Distinct projection | pending | N/A | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | pending | N/A | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
-| Merge basic | 160.4394 μs | N/A | - | - | - | Backlog benchmark for MERGE-based upsert flows. |
+| Merge basic | 284.6672 μs | N/A | - | - | - | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | N/A | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | pending | N/A | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.4807 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 0.8432 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.3637 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.5107 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.2427 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 455.6306 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | 141.7821 μs | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 86.3226 μs | N/A | - | - | - | INSERT ... RETURNING / OUTPUT benchmark. |
-| Returning update | 176.3062 μs | N/A | - | - | - | UPDATE ... RETURNING / OUTPUT benchmark. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.4773 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 0.9991 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.5081 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.7419 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.2362 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 574.7622 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | 234.1346 μs | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Returning insert | 118.9979 μs | N/A | - | - | - | INSERT ... RETURNING / OUTPUT benchmark. |
+| Returning update | 178.3007 μs | N/A | - | - | - | UPDATE ... RETURNING / OUTPUT benchmark. |
 | Select correlated count | pending | N/A | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
 | Select EXISTS predicate | pending | N/A | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
 | Select IN subquery | pending | N/A | - | - | - | Complex query benchmark using an IN sub-select predicate. |
 | Select scalar subquery | pending | N/A | - | - | - | Complex query benchmark using a scalar sub-select. |
 | UNION ALL projection | pending | N/A | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| Window LAG | 169.5489 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
-| Window ROW_NUMBER | 175.5698 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
+| Window LAG | 243.5783 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
+| Window ROW_NUMBER | 234.9941 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 166.0444 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 1,514.0911 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 174.0964 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 227.2294 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 200.8769 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 142.7837 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 57.6230 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 369.1318 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 3,511.2382 μs | N/A | - | - | - | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 3,171.1344 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 0.6725 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 100.2702 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
+| Batch insert 10 | 334.6181 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 1,751.0419 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 294.5603 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 312.4052 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 236.1290 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 195.4235 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 72.0847 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 373.4541 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 2,321.5999 μs | N/A | - | - | - | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 4,924.1842 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 0.9924 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 171.9777 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 3.4713 μs | N/A | - | - | - | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 181.4451 μs | N/A | - | - | - | Measures deleting one row identified by primary key. |
-| Insert single row | 81.4124 μs | N/A | - | - | - | Measures a single-row insert path end-to-end. |
-| Row count after insert | 51.9567 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 95.6161 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 68.6384 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 86.8473 μs | N/A | - | - | - | Measures point lookup by primary key. |
-| Select join | 201.1036 μs | N/A | - | - | - | Measures a representative joined read query across benchmark tables. |
-| Sequence next value | 60.0115 μs | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 100.7762 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
-| Upsert | 265.6796 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
+| Connection open | 5.8565 μs | N/A | - | - | - | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 199.7698 μs | N/A | - | - | - | Measures deleting one row identified by primary key. |
+| Insert single row | 157.3846 μs | N/A | - | - | - | Measures a single-row insert path end-to-end. |
+| Row count after insert | 45.0773 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 142.6352 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 102.5245 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 116.4642 μs | N/A | - | - | - | Measures point lookup by primary key. |
+| Select join | 298.5604 μs | N/A | - | - | - | Measures a representative joined read query across benchmark tables. |
+| Sequence next value | 85.7440 μs | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
+| Update by PK | 178.7347 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
+| Upsert | 265.9732 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.4986 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 113.9814 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 120.1169 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 139.4964 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 1,205.8558 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 202.1638 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.5030 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 169.9304 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 217.5426 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 304.9061 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 1,550.0775 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 162.6621 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 82.6992 μs | N/A | - | - | - | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 62.3319 μs | N/A | - | - | - | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 67.7373 μs | N/A | - | - | - | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.4625 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 68.6531 μs | N/A | - | - | - | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 87.5367 μs | N/A | - | - | - | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 78.8889 μs | N/A | - | - | - | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.4348 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 22.0621 μs | N/A | - | - | - | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 31.4456 μs | N/A | - | - | - | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 54.6562 μs | N/A | - | - | - | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 58.3889 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 57.9834 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 135.3473 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 124.7479 μs | N/A | - | - | - | Predicate evaluation with current time function. |
+| Date scalar | 92.4601 μs | N/A | - | - | - | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 65.7557 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 110.5669 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 154.6001 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 149.5936 μs | N/A | - | - | - | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 447.4840 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 311.0873 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 434.7207 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 320.4584 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 127.8621 μs | N/A | - | - | - | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 81.9181 μs | N/A | - | - | - | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 638.4367 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 280.3634 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 422.8857 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 238.8259 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 139.1072 μs | N/A | - | - | - | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 116.0853 μs | N/A | - | - | - | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.SqlAzure_DbSqlLikeMem_Benchmarks-report.html
@@ -263,80 +263,80 @@ Source files:
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | pending | pending | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 73.8335 μs | 135,581.9250 μs | 135.508,091 us | 99,95% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| CTE simple | 52.9708 μs | 179,379.4333 μs | 179.326,463 μs | 99,97% | :white_check_mark: | Backlog benchmark for common table expressions. |
 | Distinct projection | pending | pending | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | pending | pending | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
 | Merge basic | N/A | N/A | - | - | - | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | pending | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | pending | pending | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.5242 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 1.0451 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.6134 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.7412 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.3221 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 561.9361 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.2180 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 0.4762 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.2575 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.3817 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.1318 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 314.7893 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
 | Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 59.0690 μs | 146,915.3667 μs | 146.856,298 us | 99,96% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
-| Returning update | 196.5450 μs | 166,821.5250 μs | 166.624,980 us | 99,88% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
+| Returning insert | 39.9976 μs | 402,380.7889 μs | 402.340,791 μs | 99,99% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
+| Returning update | 70.2373 μs | 512,071.8000 μs | 512.001,563 μs | 99,99% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
 | Select correlated count | pending | pending | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
 | Select EXISTS predicate | pending | pending | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
 | Select IN subquery | pending | pending | - | - | - | Complex query benchmark using an IN sub-select predicate. |
 | Select scalar subquery | pending | pending | - | - | - | Complex query benchmark using a scalar sub-select. |
 | UNION ALL projection | pending | pending | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| Window LAG | 274.2429 μs | 186,553.2333 μs | 186.278,990 us | 99,85% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window ROW_NUMBER | 132.2263 μs | 144,668.4167 μs | 144.536,190 us | 99,91% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Window LAG | 104.7728 μs | 431,336.8000 μs | 431.232,027 μs | 99,98% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window ROW_NUMBER | 94.8901 μs | 437,995.1000 μs | 437.900,210 μs | 99,98% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 175.1704 μs | 180,182.6667 μs | 180.007,496 us | 99,9% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 1,047.8716 μs | 175,073.7667 μs | 174.025,895 us | 99,4% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 296.3749 μs | 156,188.3917 μs | 155.892,017 us | 99,81% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 154.9973 μs | 147,740.9333 μs | 147.585,936 us | 99,9% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 97.8318 μs | 163,177.7667 μs | 163.079,935 us | 99,94% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 86.3826 μs | 163,944.8556 μs | 163.858,473 us | 99,95% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 94.6046 μs | 164,542.0750 μs | 164.447,470 us | 99,94% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 249.9664 μs | 193,469.2667 μs | 193.219,300 us | 99,87% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 1,983.6502 μs | 676,504.9000 μs | 674.521,250 us | 99,71% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 5,039.9182 μs | 9,966,217.9000 μs | 9.961.177,982 us | 99,95% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 0.8492 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 72.8352 μs | 144,147.0167 μs | 144.074,182 us | 99,95% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | 116.7898 μs | 516,407.8222 μs | 516.291,032 μs | 99,98% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 852.1080 μs | 553,687.3000 μs | 552.835,192 μs | 99,85% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 80.4792 μs | 326,713.2500 μs | 326.632,771 μs | 99,98% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 109.4750 μs | 531,367.2000 μs | 531.257,725 μs | 99,98% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 134.6362 μs | 816,811.7333 μs | 816.677,097 μs | 99,98% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 73.5905 μs | 459,665.4111 μs | 459.591,821 μs | 99,98% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 46.2284 μs | 355,887.4667 μs | 355.841,238 μs | 99,99% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 156.5881 μs | 408,428.5333 μs | 408.271,945 μs | 99,96% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 2,754.7735 μs | 1,505,243.3333 μs | 1.502.488,560 μs | 99,82% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 4,685.2732 μs | 10,472,751.3667 μs | 10.468.066,094 μs | 99,96% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 0.8232 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 63.2150 μs | 423,468.4333 μs | 423.405,218 μs | 99,99% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 3.7304 μs | 45,578.2611 μs | 45.574,531 us | 99,99% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 119.8568 μs | 147,929.0333 μs | 147.809,177 us | 99,92% | :white_check_mark: | Measures deleting one row identified by primary key. |
-| Insert single row | 61.3747 μs | 261,364.1833 μs | 261.302,809 us | 99,98% | :white_check_mark: | Measures a single-row insert path end-to-end. |
-| Row count after insert | 29.3122 μs | 124,154.4400 μs | 124.125,128 us | 99,98% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 90.1896 μs | 152,593.8750 μs | 152.503,685 us | 99,94% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 70.5263 μs | 154,992.8333 μs | 154.922,307 us | 99,95% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 66.8241 μs | 150,473.0917 μs | 150.406,268 us | 99,96% | :white_check_mark: | Measures point lookup by primary key. |
-| Select join | 224.5156 μs | 433,732.2000 μs | 433.507,684 us | 99,95% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
-| Sequence next value | 34.5868 μs | 112,975.7333 μs | 112.941,147 us | 99,97% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 143.2151 μs | 157,872.3444 μs | 157.729,129 us | 99,91% | :white_check_mark: | Measures updating one row identified by primary key. |
-| Upsert | 160.1199 μs | 188,545.3667 μs | 188.385,247 us | 99,92% | :white_check_mark: | Measures the provider-specific upsert path. |
+| Connection open | 3.5787 μs | 93,823.8667 μs | 93.820,288 μs | 100% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 90.6063 μs | 319,629.9000 μs | 319.539,294 μs | 99,97% | :white_check_mark: | Measures deleting one row identified by primary key. |
+| Insert single row | 55.8217 μs | 228,203.9667 μs | 228.148,145 μs | 99,98% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Row count after insert | 54.3306 μs | 335,939.4000 μs | 335.885,069 μs | 99,98% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 96.5772 μs | 340,035.6333 μs | 339.939,056 μs | 99,97% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 90.4144 μs | 390,604.0667 μs | 390.513,652 μs | 99,98% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 58.0553 μs | 348,275.6333 μs | 348.217,578 μs | 99,98% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 162.9515 μs | 494,064.5333 μs | 493.901,582 μs | 99,97% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
+| Sequence next value | 37.2168 μs | 132,441.5867 μs | 132.404,370 μs | 99,97% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
+| Update by PK | 84.6747 μs | 436,495.0333 μs | 436.410,359 μs | 99,98% | :white_check_mark: | Measures updating one row identified by primary key. |
+| Upsert | 203.9900 μs | 350,058.0500 μs | 349.854,060 μs | 99,94% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.3436 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 143.5285 μs | 194,791.1583 μs | 194.647,630 us | 99,93% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 105.7859 μs | 332,238.4083 μs | 332.132,622 us | 99,97% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 127.5909 μs | 158,465.1000 μs | 158.337,509 us | 99,92% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 2,597.3665 μs | 422,544.0000 μs | 419.946,634 us | 99,39% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 116.1747 μs | 258,385.1889 μs | 258.269,014 us | 99,96% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.4644 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 133.9502 μs | 334,188.6333 μs | 334.054,683 μs | 99,96% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 116.6445 μs | 250,138.0167 μs | 250.021,372 μs | 99,95% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 165.2011 μs | 306,420.2667 μs | 306.255,066 μs | 99,95% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 1,238.5250 μs | 1,159,975.3000 μs | 1.158.736,775 μs | 99,89% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 136.2506 μs | 293,618.6000 μs | 293.482,349 μs | 99,95% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 36.9131 μs | 43,166.0750 μs | 43.129,162 us | 99,91% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 37.7463 μs | 58,318.7333 μs | 58.280,987 us | 99,94% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 48.7728 μs | 50,587.1967 μs | 50.538,424 us | 99,9% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.2587 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 37.9075 μs | 81,184.8762 μs | 81.146,969 μs | 99,95% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 44.2889 μs | 65,900.8267 μs | 65.856,538 μs | 99,93% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 39.3359 μs | 99,279.9556 μs | 99.240,620 μs | 99,96% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.4858 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 30.7893 μs | 121,220.7067 μs | 121.189,917 us | 99,97% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 21.6258 μs | 180,584.3444 μs | 180.562,719 μs | 99,99% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 16.2032 μs | 83,671.2528 μs | 83.655,050 us | 99,98% | :white_check_mark: | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 22.1674 μs | 58,794.7600 μs | 58.772,593 us | 99,96% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 26.4419 μs | 60,690.0625 μs | 60.663,621 us | 99,96% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 94.8937 μs | 176,692.3667 μs | 176.597,473 us | 99,95% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 87.4595 μs | 171,540.7556 μs | 171.453,296 us | 99,95% | :white_check_mark: | Predicate evaluation with current time function. |
+| Date scalar | 24.2844 μs | 77,656.9000 μs | 77.632,616 μs | 99,97% | :white_check_mark: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 29.6739 μs | 64,054.2056 μs | 64.024,532 μs | 99,95% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 55.4818 μs | 66,680.6143 μs | 66.625,133 μs | 99,92% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 146.0791 μs | 228,046.4000 μs | 227.900,321 μs | 99,94% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 71.9773 μs | 308,097.5667 μs | 308.025,589 μs | 99,98% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 126.6602 μs | 187,713.1222 μs | 187.586,462 us | 99,93% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 7.8659 μs | 59,866.4037 μs | 59.858,538 us | 99,99% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 74.2304 μs | 177,765.1000 μs | 177.690,870 us | 99,96% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 8.8964 μs | 55,127.7481 μs | 55.118,852 us | 99,98% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 56.5537 μs | 181,021.3444 μs | 180.964,791 us | 99,97% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 75.3595 μs | 190,742.5556 μs | 190.667,196 us | 99,96% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 145.0375 μs | 296,259.6667 μs | 296.114,629 μs | 99,95% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 7.8363 μs | 75,805.9000 μs | 75.798,064 μs | 99,99% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 116.4119 μs | 299,969.4667 μs | 299.853,055 μs | 99,96% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 7.3775 μs | 64,123.3056 μs | 64.115,928 μs | 99,99% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 90.8024 μs | 285,171.5167 μs | 285.080,714 μs | 99,97% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 75.7608 μs | 277,402.3000 μs | 277.326,539 μs | 99,97% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Oracle_DbSqlLikeMem_Benchmarks-report.html
@@ -348,80 +348,80 @@ Source files:
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | pending | pending | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 89.5519 μs | 34,026.6244 μs | 33.937,073 us | 99,74% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| CTE simple | 68.0813 μs | 27,866.6750 μs | 27.798,594 μs | 99,76% | :white_check_mark: | Backlog benchmark for common table expressions. |
 | Distinct projection | pending | pending | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | pending | pending | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
-| Merge basic | 108.3505 μs | 38,232.6738 μs | 38.124,323 us | 99,72% | :white_check_mark: | Backlog benchmark for MERGE-based upsert flows. |
+| Merge basic | 56.2824 μs | 23,741.9922 μs | 23.685,710 μs | 99,76% | :white_check_mark: | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | pending | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | pending | pending | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.5052 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 0.6762 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.5523 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.5109 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.3306 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 486.8492 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.4024 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 1.2344 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.6835 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.5155 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.3932 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 279.1297 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
 | Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 48.5947 μs | 63,778.8933 μs | 63.730,299 us | 99,92% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
-| Returning update | 85.5488 μs | 41,790.1312 μs | 41.704,582 us | 99,8% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
+| Returning insert | 88.2856 μs | 21,332.7687 μs | 21.244,483 μs | 99,59% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
+| Returning update | 69.0289 μs | 24,626.9396 μs | 24.557,911 μs | 99,72% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
 | Select correlated count | pending | pending | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
 | Select EXISTS predicate | pending | pending | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
 | Select IN subquery | pending | pending | - | - | - | Complex query benchmark using an IN sub-select predicate. |
 | Select scalar subquery | pending | pending | - | - | - | Complex query benchmark using a scalar sub-select. |
 | UNION ALL projection | pending | pending | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| Window LAG | 115.2928 μs | 47,007.9111 μs | 46.892,618 us | 99,75% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window ROW_NUMBER | 121.2068 μs | 44,410.0833 μs | 44.288,877 us | 99,73% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Window LAG | 138.9564 μs | 33,236.7271 μs | 33.097,771 μs | 99,58% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window ROW_NUMBER | 271.0543 μs | 32,206.9906 μs | 31.935,936 μs | 99,16% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 220.9198 μs | 41,803.5167 μs | 41.582,597 us | 99,47% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 961.9998 μs | 36,480.5000 μs | 35.518,500 us | 97,36% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 165.1247 μs | 38,894.4952 μs | 38.729,371 us | 99,58% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 170.9941 μs | 38,108.2795 μs | 37.937,285 us | 99,55% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 88.0920 μs | 46,574.5333 μs | 46.486,441 us | 99,81% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 87.0718 μs | 36,679.5205 μs | 36.592,449 us | 99,76% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 67.8869 μs | 36,678.5333 μs | 36.610,646 us | 99,81% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 215.0577 μs | 60,346.9190 μs | 60.131,861 us | 99,64% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 2,137.6042 μs | 505,522.3000 μs | 503.384,696 us | 99,58% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 4,868.9051 μs | 1,587,890.0333 μs | 1.583.021,128 us | 99,69% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 1.0235 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 75.4881 μs | 90,821.2792 μs | 90.745,791 us | 99,92% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | 105.4374 μs | 22,978.5219 μs | 22.873,085 μs | 99,54% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 819.8473 μs | 24,051.6594 μs | 23.231,812 μs | 96,59% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 141.6226 μs | 26,372.4802 μs | 26.230,858 μs | 99,46% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 123.4528 μs | 26,729.3781 μs | 26.605,925 μs | 99,54% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 76.5870 μs | 37,364.0083 μs | 37.287,421 μs | 99,8% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 119.8665 μs | 118,221.2146 μs | 118.101,348 μs | 99,9% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 33.8227 μs | 23,076.1813 μs | 23.042,359 μs | 99,85% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 143.6401 μs | 50,582.4212 μs | 50.438,781 μs | 99,72% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 1,271.2642 μs | 371,184.8667 μs | 369.913,603 μs | 99,66% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 1,551.1921 μs | 173,608.1778 μs | 172.056,986 μs | 99,11% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 0.4722 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 52.2327 μs | 31,394.1333 μs | 31.341,901 μs | 99,83% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 3.5636 μs | 29,782.3948 μs | 29.778,831 us | 99,99% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 119.7977 μs | 75,461.0625 μs | 75.341,265 us | 99,84% | :white_check_mark: | Measures deleting one row identified by primary key. |
-| Insert single row | 93.6149 μs | 68,500.4128 μs | 68.406,798 us | 99,86% | :white_check_mark: | Measures a single-row insert path end-to-end. |
-| Row count after insert | 43.2504 μs | 54,049.7212 μs | 54.006,471 us | 99,92% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 106.9771 μs | 70,095.0917 μs | 69.988,115 us | 99,85% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 67.3764 μs | 60,682.3167 μs | 60.614,940 us | 99,89% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 63.9309 μs | 46,208.3639 μs | 46.144,433 us | 99,86% | :white_check_mark: | Measures point lookup by primary key. |
-| Select join | 155.0991 μs | 76,041.4286 μs | 75.886,330 us | 99,8% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
-| Sequence next value | 28.1308 μs | 31,376.1771 μs | 31.348,046 us | 99,91% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 171.5646 μs | 59,581.2333 μs | 59.409,669 us | 99,71% | :white_check_mark: | Measures updating one row identified by primary key. |
-| Upsert | 130.5727 μs | 40,054.1361 μs | 39.923,563 us | 99,67% | :white_check_mark: | Measures the provider-specific upsert path. |
+| Connection open | 2.1548 μs | 8,452.5534 μs | 8.450,399 μs | 99,97% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 70.2747 μs | 33,660.8128 μs | 33.590,538 μs | 99,79% | :white_check_mark: | Measures deleting one row identified by primary key. |
+| Insert single row | 39.1993 μs | 31,120.6354 μs | 31.081,436 μs | 99,87% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Row count after insert | 21.4925 μs | 28,997.5238 μs | 28.976,031 μs | 99,93% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 41.9449 μs | 613,845.3333 μs | 613.803,388 μs | 99,99% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 43.2006 μs | 837,437.0000 μs | 837.393,799 μs | 99,99% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 34.8355 μs | 25,703.0865 μs | 25.668,251 μs | 99,86% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 96.2051 μs | 39,447.0111 μs | 39.350,806 μs | 99,76% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
+| Sequence next value | 18.8053 μs | 23,233.8719 μs | 23.215,067 μs | 99,92% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
+| Update by PK | 61.4365 μs | 31,664.3583 μs | 31.602,922 μs | 99,81% | :white_check_mark: | Measures updating one row identified by primary key. |
+| Upsert | 50.1342 μs | 26,870.6771 μs | 26.820,543 μs | 99,81% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.4789 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 97.2053 μs | 47,848.9500 μs | 47.751,745 us | 99,8% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 517.2600 μs | 70,405.3833 μs | 69.888,123 us | 99,27% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 415.1326 μs | 89,426.0611 μs | 89.010,929 us | 99,54% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 1,974.3143 μs | 424,363.5667 μs | 422.389,252 us | 99,53% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 651.9045 μs | 64,077.8067 μs | 63.425,902 us | 98,98% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.2540 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 68.6783 μs | 36,297.2958 μs | 36.228,618 μs | 99,81% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 58.9589 μs | 29,444.8521 μs | 29.385,893 μs | 99,8% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 78.9203 μs | 37,767.5000 μs | 37.688,580 μs | 99,79% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 617.2281 μs | 205,792.9111 μs | 205.175,683 μs | 99,7% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 71.8540 μs | 34,785.0476 μs | 34.713,194 μs | 99,79% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 40.9255 μs | 27,665.0047 μs | 27.624,079 us | 99,85% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 38.8020 μs | 19,396.2177 μs | 19.357,416 us | 99,8% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 22.8154 μs | 18,164.5646 μs | 18.141,749 us | 99,87% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.2884 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 33.1863 μs | 11,892.5234 μs | 11.859,337 μs | 99,72% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 45.3105 μs | 10,097.0492 μs | 10.051,739 μs | 99,55% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 31.2008 μs | 11,610.7648 μs | 11.579,564 μs | 99,73% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.1781 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 18.4224 μs | 85,934.4800 μs | 85.916,058 us | 99,98% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 13.6669 μs | 37,944.7103 μs | 37.931,043 μs | 99,96% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 17.3866 μs | 19,910.0573 μs | 19.892,671 us | 99,91% | :white_check_mark: | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 14.7421 μs | 21,124.7799 μs | 21.110,038 us | 99,93% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 365.8822 μs | 18,441.8156 μs | 18.075,933 us | 98,02% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 86.6540 μs | 50,005.0833 μs | 49.918,429 us | 99,83% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 69.3819 μs | 66,113.5000 μs | 66.044,118 us | 99,9% | :white_check_mark: | Predicate evaluation with current time function. |
+| Date scalar | 12.0313 μs | 8,938.0104 μs | 8.925,979 μs | 99,87% | :white_check_mark: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 18.3910 μs | 10,420.2344 μs | 10.401,843 μs | 99,82% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 105.1630 μs | 11,393.5844 μs | 11.288,421 μs | 99,08% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 72.9102 μs | 62,674.2762 μs | 62.601,366 μs | 99,88% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 67.8873 μs | 49,964.6000 μs | 49.896,713 μs | 99,86% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 89.3657 μs | 56,668.7604 μs | 56.579,395 us | 99,84% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 10.0761 μs | 31,153.3224 μs | 31.143,246 us | 99,97% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 70.3348 μs | 61,387.5375 μs | 61.317,203 us | 99,89% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 8.2461 μs | 18,266.9828 μs | 18.258,737 us | 99,95% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 76.4235 μs | 54,177.4933 μs | 54.101,070 us | 99,86% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 47.9144 μs | 39,296.4802 μs | 39.248,566 us | 99,88% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 105.4715 μs | 92,726.8333 μs | 92.621,362 μs | 99,89% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 4.4823 μs | 13,518.2625 μs | 13.513,780 μs | 99,97% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 88.4362 μs | 63,970.3857 μs | 63.881,950 μs | 99,86% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 3.7487 μs | 12,074.8359 μs | 12.071,087 μs | 99,97% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 66.7236 μs | 44,097.8367 μs | 44.031,113 μs | 99,85% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 51.2942 μs | 36,307.5974 μs | 36.256,303 μs | 99,86% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Npgsql_DbSqlLikeMem_Benchmarks-report.html
@@ -433,80 +433,80 @@ Source files:
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | N/A | N/A | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 70.3015 μs | 49.3571 μs | -20,944 us | -42,43% | :x: | Backlog benchmark for common table expressions. |
+| CTE simple | 115.7568 μs | 110.8384 μs | -4,918 μs | -4,44% | :x: | Backlog benchmark for common table expressions. |
 | Distinct projection | pending | pending | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | pending | pending | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
 | Merge basic | N/A | N/A | - | - | - | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | pending | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | N/A | N/A | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.3288 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 0.6765 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.4953 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.8828 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.2131 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 610.8297 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.5128 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 1.1457 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.5438 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.7364 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.2375 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 465.7249 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
 | Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 63.5885 μs | 47.3438 μs | -16,245 us | -34,31% | :x: | INSERT ... RETURNING / OUTPUT benchmark. |
-| Returning update | 79.7265 μs | 51.4131 μs | -28,313 us | -55,07% | :x: | UPDATE ... RETURNING / OUTPUT benchmark. |
+| Returning insert | 66.0634 μs | 92.2722 μs | 26,209 μs | 28,4% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
+| Returning update | 197.3918 μs | 102.7148 μs | -94,677 μs | -92,17% | :x: | UPDATE ... RETURNING / OUTPUT benchmark. |
 | Select correlated count | pending | pending | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
 | Select EXISTS predicate | pending | pending | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
 | Select IN subquery | pending | pending | - | - | - | Complex query benchmark using an IN sub-select predicate. |
 | Select scalar subquery | pending | pending | - | - | - | Complex query benchmark using a scalar sub-select. |
 | UNION ALL projection | pending | pending | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| Window LAG | 207.1115 μs | 60.5888 μs | -146,523 us | -241,83% | :x: | Backlog benchmark for LAG/analytic window processing. |
-| Window ROW_NUMBER | 118.5487 μs | 64.0510 μs | -54,498 us | -85,08% | :x: | Backlog benchmark for ROW_NUMBER window function. |
+| Window LAG | 192.3001 μs | 129.0771 μs | -63,223 μs | -48,98% | :x: | Backlog benchmark for LAG/analytic window processing. |
+| Window ROW_NUMBER | 184.6442 μs | 122.1889 μs | -62,455 μs | -51,11% | :x: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 108.0590 μs | 57.1430 μs | -50,916 us | -89,1% | :x: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 714.2419 μs | 119.3705 μs | -594,871 us | -498,34% | :x: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 72.5694 μs | 57.4259 μs | -15,144 us | -26,37% | :x: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 89.3192 μs | 70.4078 μs | -18,911 us | -26,86% | :x: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 61.0995 μs | 54.5488 μs | -6,551 us | -12,01% | :x: | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 56.9789 μs | 61.2482 μs | 4,269 us | 6,97% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 29.6355 μs | 51.1841 μs | 21,549 us | 42,1% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 256.8201 μs | 70.7997 μs | -186,020 us | -262,74% | :x: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 1,418.2189 μs | 264.6360 μs | -1.153,583 us | -435,91% | :x: | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 1,562.8775 μs | 19,288.8542 μs | 17.725,977 us | 91,9% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 0.4233 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 43.3890 μs | 56.7467 μs | 13,358 us | 23,54% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | 219.1633 μs | 118.7513 μs | -100,412 μs | -84,56% | :x: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 1,494.5255 μs | 225.6161 μs | -1.268,909 μs | -562,42% | :x: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 167.8551 μs | 115.5034 μs | -52,352 μs | -45,32% | :x: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 281.0911 μs | 123.7639 μs | -157,327 μs | -127,12% | :x: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 141.9742 μs | 124.4743 μs | -17,500 μs | -14,06% | :x: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 166.7553 μs | 117.5717 μs | -49,184 μs | -41,83% | :x: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 67.0359 μs | 122.3751 μs | 55,339 μs | 45,22% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 323.4239 μs | 148.8798 μs | -174,544 μs | -117,24% | :x: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 2,975.3076 μs | 677.8277 μs | -2.297,480 μs | -338,95% | :x: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 4,447.5593 μs | 37,632.1357 μs | 33.184,576 μs | 88,18% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 1.1508 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 81.9844 μs | 148.1487 μs | 66,164 μs | 44,66% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 2.1979 μs | 8.8877 μs | 6,690 us | 75,27% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 74.0147 μs | 53.1860 μs | -20,829 us | -39,16% | :x: | Measures deleting one row identified by primary key. |
-| Insert single row | 35.9028 μs | 48.8158 μs | 12,913 us | 26,45% | :white_check_mark: | Measures a single-row insert path end-to-end. |
-| Row count after insert | 20.1679 μs | 46.8291 μs | 26,661 us | 56,93% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 44.5490 μs | 53.1110 μs | 8,562 us | 16,12% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 47.0829 μs | 48.3842 μs | 1,301 us | 2,69% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 36.7464 μs | 48.7972 μs | 12,051 us | 24,7% | :white_check_mark: | Measures point lookup by primary key. |
-| Select join | 98.7403 μs | 80.1259 μs | -18,614 us | -23,23% | :x: | Measures a representative joined read query across benchmark tables. |
+| Connection open | 5.2892 μs | 15.1138 μs | 9,825 μs | 65% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 157.6376 μs | 121.6056 μs | -36,032 μs | -29,63% | :x: | Measures deleting one row identified by primary key. |
+| Insert single row | 106.1352 μs | 95.0463 μs | -11,089 μs | -11,67% | :x: | Measures a single-row insert path end-to-end. |
+| Row count after insert | 64.1085 μs | 108.5233 μs | 44,415 μs | 40,93% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 97.5210 μs | 104.9138 μs | 7,393 μs | 7,05% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 95.2119 μs | 110.2575 μs | 15,046 μs | 13,65% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 79.8468 μs | 97.9713 μs | 18,124 μs | 18,5% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 220.8225 μs | 209.0028 μs | -11,820 μs | -5,66% | :x: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | N/A | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 67.9542 μs | 55.3573 μs | -12,597 us | -22,76% | :x: | Measures updating one row identified by primary key. |
-| Upsert | 48.4826 μs | 53.3882 μs | 4,906 us | 9,19% | :white_check_mark: | Measures the provider-specific upsert path. |
+| Update by PK | 143.4780 μs | 109.7953 μs | -33,683 μs | -30,68% | :x: | Measures updating one row identified by primary key. |
+| Upsert | 124.7363 μs | 126.2270 μs | 1,491 μs | 1,18% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.2580 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 65.9362 μs | 55.5800 μs | -10,356 us | -18,63% | :x: | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 59.1175 μs | 55.6911 μs | -3,426 us | -6,15% | :x: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 69.4699 μs | 57.9202 μs | -11,550 us | -19,94% | :x: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 635.1674 μs | 164.4496 μs | -470,718 us | -286,24% | :x: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 78.7971 μs | 59.1690 μs | -19,628 us | -33,17% | :x: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.5472 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 135.4918 μs | 101.9862 μs | -33,506 μs | -32,85% | :x: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 147.2537 μs | 133.5699 μs | -13,684 μs | -10,24% | :x: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 168.2051 μs | 130.6911 μs | -37,514 μs | -28,7% | :x: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 1,489.1318 μs | 272.2374 μs | -1.216,894 μs | -447% | :x: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 129.4628 μs | 146.9936 μs | 17,531 μs | 11,93% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 16.0518 μs | 11.1269 μs | -4,925 us | -44,26% | :x: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 16.2349 μs | 10.7329 μs | -5,502 us | -51,26% | :x: | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 15.8375 μs | 11.0498 μs | -4,788 us | -43,33% | :x: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.1747 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 35.6219 μs | 22.3086 μs | -13,313 μs | -59,68% | :x: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 48.0699 μs | 21.9416 μs | -26,128 μs | -119,08% | :x: | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 36.2091 μs | 18.3000 μs | -17,909 μs | -97,86% | :x: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.3891 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 14.4271 μs | 64.4608 μs | 50,034 us | 77,62% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 35.9358 μs | 139.9813 μs | 104,046 μs | 74,33% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 10.5352 μs | 10.0601 μs | -0,475 us | -4,72% | :x: | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 11.0310 μs | 10.7212 μs | -0,310 us | -2,89% | :x: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 15.6843 μs | 10.8165 μs | -4,868 us | -45% | :x: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 47.6487 μs | 56.4921 μs | 8,843 us | 15,65% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 35.3941 μs | 51.3167 μs | 15,923 us | 31,03% | :white_check_mark: | Predicate evaluation with current time function. |
+| Date scalar | 29.0485 μs | 19.0622 μs | -9,986 μs | -52,39% | :x: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 23.0070 μs | 20.1947 μs | -2,812 μs | -13,93% | :x: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 48.4240 μs | 21.7569 μs | -26,667 μs | -122,57% | :x: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 116.1418 μs | 114.0636 μs | -2,078 μs | -1,82% | :x: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 70.4613 μs | 110.3970 μs | 39,936 μs | 36,17% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 60.5749 μs | 64.1478 μs | 3,573 us | 5,57% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 3.6157 μs | 14.0635 μs | 10,448 us | 74,29% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 45.6820 μs | 59.1490 μs | 13,467 us | 22,77% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 3.0866 μs | 12.6226 μs | 9,536 us | 75,55% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 34.2142 μs | 52.0355 μs | 17,821 us | 34,25% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 34.5359 μs | 54.1832 μs | 19,647 us | 36,26% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 129.6346 μs | 129.4344 μs | -0,200 μs | -0,15% | :x: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 7.4962 μs | 30.0343 μs | 22,538 μs | 75,04% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 110.3203 μs | 132.1472 μs | 21,827 μs | 16,52% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 6.2344 μs | 27.5395 μs | 21,305 μs | 77,36% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 71.6532 μs | 90.9296 μs | 19,276 μs | 21,2% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 69.9534 μs | 147.0909 μs | 77,138 μs | 52,44% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Sqlite_DbSqlLikeMem_Benchmarks-report.html
@@ -518,80 +518,80 @@ Source files:
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | pending | pending | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 148.9513 μs | 367,728.3000 μs | 367.579,349 us | 99,96% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| CTE simple | 150.0041 μs | 640,185.1667 μs | 640.035,163 μs | 99,98% | :white_check_mark: | Backlog benchmark for common table expressions. |
 | Distinct projection | pending | pending | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | pending | pending | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
-| Merge basic | 244.4633 μs | 336,096.5667 μs | 335.852,103 us | 99,93% | :white_check_mark: | Backlog benchmark for MERGE-based upsert flows. |
+| Merge basic | 142.0103 μs | 466,082.5667 μs | 465.940,556 μs | 99,97% | :white_check_mark: | Backlog benchmark for MERGE-based upsert flows. |
 | Multi-join aggregate | pending | pending | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | pending | pending | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 0.2083 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 0.4293 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 0.2257 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 0.3279 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 0.1248 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 283.0799 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 0.2039 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 0.3960 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 0.2335 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 0.3765 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 0.1173 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 265.5459 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
 | Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 33.9167 μs | 411,276.3833 μs | 411.242,467 us | 99,99% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
-| Returning update | 56.6980 μs | 330,030.6500 μs | 329.973,952 us | 99,98% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
+| Returning insert | 34.9839 μs | 440,228.6667 μs | 440.193,683 μs | 99,99% | :white_check_mark: | INSERT ... RETURNING / OUTPUT benchmark. |
+| Returning update | 57.5645 μs | 406,440.6333 μs | 406.383,069 μs | 99,99% | :white_check_mark: | UPDATE ... RETURNING / OUTPUT benchmark. |
 | Select correlated count | pending | pending | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
 | Select EXISTS predicate | pending | pending | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
 | Select IN subquery | pending | pending | - | - | - | Complex query benchmark using an IN sub-select predicate. |
 | Select scalar subquery | pending | pending | - | - | - | Complex query benchmark using a scalar sub-select. |
 | UNION ALL projection | pending | pending | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| Window LAG | 75.6915 μs | 384,649.2667 μs | 384.573,575 us | 99,98% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window ROW_NUMBER | 78.4336 μs | 349,280.1000 μs | 349.201,666 us | 99,98% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Window LAG | 84.9633 μs | 754,787.6667 μs | 754.702,703 μs | 99,99% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window ROW_NUMBER | 78.9677 μs | 668,880.9667 μs | 668.801,999 μs | 99,99% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 90.7486 μs | 362,500.8333 μs | 362.410,085 us | 99,97% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 761.4554 μs | 600,656.1333 μs | 599.894,678 us | 99,87% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 69.4601 μs | 358,407.1000 μs | 358.337,640 us | 99,98% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 92.7571 μs | 368,937.1000 μs | 368.844,343 us | 99,97% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 57.9210 μs | 557,333.3333 μs | 557.275,412 us | 99,99% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 56.7561 μs | 394,464.9333 μs | 394.408,177 us | 99,99% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 27.6485 μs | 380,590.0000 μs | 380.562,352 us | 99,99% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 126.3739 μs | 366,988.2667 μs | 366.861,893 us | 99,97% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 1,168.8420 μs | 1,079,836.4667 μs | 1.078.667,625 us | 99,89% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 1,462.1504 μs | 843,687.2000 μs | 842.225,050 us | 99,83% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 0.4380 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 42.4458 μs | 396,202.6000 μs | 396.160,154 us | 99,99% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | 97.0355 μs | 513,951.0000 μs | 513.853,965 μs | 99,98% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 767.8137 μs | 547,370.8333 μs | 546.603,020 μs | 99,86% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 72.5663 μs | 570,718.1667 μs | 570.645,600 μs | 99,99% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 95.1294 μs | 505,140.4667 μs | 505.045,337 μs | 99,98% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 61.2605 μs | 523,020.4333 μs | 522.959,173 μs | 99,99% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 62.2416 μs | 491,315.6667 μs | 491.253,425 μs | 99,99% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 28.8063 μs | 355,916.5333 μs | 355.887,727 μs | 99,99% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 139.8479 μs | 535,663.2000 μs | 535.523,352 μs | 99,97% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 1,194.8340 μs | 835,382.4667 μs | 834.187,633 μs | 99,86% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 1,470.9454 μs | 641,188.6000 μs | 639.717,655 μs | 99,77% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 0.4164 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 48.6978 μs | 530,517.3333 μs | 530.468,636 μs | 99,99% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 2.0250 μs | 5,668.3674 μs | 5.666,342 us | 99,96% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 60.1059 μs | 438,365.4000 μs | 438.305,294 us | 99,99% | :white_check_mark: | Measures deleting one row identified by primary key. |
-| Insert single row | 34.2750 μs | 371,933.0667 μs | 371.898,792 us | 99,99% | :white_check_mark: | Measures a single-row insert path end-to-end. |
-| Row count after insert | 18.3759 μs | 384,462.9333 μs | 384.444,557 us | 100% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 38.2571 μs | 377,658.6333 μs | 377.620,376 us | 99,99% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 39.4576 μs | 385,905.5333 μs | 385.866,076 us | 99,99% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 32.3014 μs | 400,585.6667 μs | 400.553,365 us | 99,99% | :white_check_mark: | Measures point lookup by primary key. |
-| Select join | 90.9704 μs | 1,037,723.3000 μs | 1.037.632,330 us | 99,99% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
-| Sequence next value | 6.4416 μs | 33,705.2178 μs | 33.698,776 us | 99,98% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
-| Update by PK | 62.2565 μs | 440,221.9333 μs | 440.159,677 us | 99,99% | :white_check_mark: | Measures updating one row identified by primary key. |
-| Upsert | 146.9093 μs | 362,464.6000 μs | 362.317,691 us | 99,96% | :white_check_mark: | Measures the provider-specific upsert path. |
+| Connection open | 2.0331 μs | 5,211.7385 μs | 5.209,705 μs | 99,96% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 68.2998 μs | 707,416.5167 μs | 707.348,217 μs | 99,99% | :white_check_mark: | Measures deleting one row identified by primary key. |
+| Insert single row | 38.7489 μs | 332,444.9000 μs | 332.406,151 μs | 99,99% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Row count after insert | 18.3347 μs | 499,660.2000 μs | 499.641,865 μs | 100% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 39.8699 μs | 420,891.1333 μs | 420.851,263 μs | 99,99% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 41.4332 μs | 666,563.4000 μs | 666.521,967 μs | 99,99% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 33.8184 μs | 344,591.6333 μs | 344.557,815 μs | 99,99% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 87.3009 μs | 700,301.9333 μs | 700.214,632 μs | 99,99% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
+| Sequence next value | 6.1178 μs | 47,475.0222 μs | 47.468,904 μs | 99,99% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
+| Update by PK | 59.0426 μs | 332,390.9333 μs | 332.331,891 μs | 99,98% | :white_check_mark: | Measures updating one row identified by primary key. |
+| Upsert | 157.0074 μs | 579,699.4667 μs | 579.542,459 μs | 99,97% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 0.2595 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 87.2883 μs | 359,846.8667 μs | 359.759,578 us | 99,98% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 75.7746 μs | 343,488.8167 μs | 343.413,042 us | 99,98% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 92.5871 μs | 347,626.4667 μs | 347.533,880 us | 99,97% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 645.4036 μs | 555,893.4333 μs | 555.248,030 us | 99,88% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 98.8499 μs | 398,665.6667 μs | 398.566,817 us | 99,98% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 0.2803 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 108.3029 μs | 488,622.2333 μs | 488.513,930 μs | 99,98% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 93.3558 μs | 542,506.9000 μs | 542.413,544 μs | 99,98% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 117.8618 μs | 705,921.7667 μs | 705.803,905 μs | 99,98% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 727.8031 μs | 787,607.8333 μs | 786.880,030 μs | 99,91% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 108.4759 μs | 665,251.3000 μs | 665.142,824 μs | 99,98% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
-| JSON insert cast | 68.4774 μs | 7,125.0336 μs | 7.056,556 us | 99,04% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON path read | 66.9157 μs | 8,961.6365 μs | 8.894,721 us | 99,25% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON scalar read | 67.3407 μs | 7,349.9333 μs | 7.282,593 us | 99,08% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 0.1823 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON insert cast | 80.3473 μs | 7,027.5431 μs | 6.947,196 μs | 98,86% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON path read | 83.1529 μs | 7,805.8932 μs | 7.722,740 μs | 98,93% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON scalar read | 77.0482 μs | 8,761.6667 μs | 8.684,619 μs | 99,12% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| Parse JSON extract | 0.2024 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 13.2378 μs | 703,074.5667 μs | 703.061,329 us | 100% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create schema | 12.8857 μs | 676,004.2333 μs | 675.991,348 μs | 100% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 62.1302 μs | 7,459.2430 μs | 7.397,113 us | 99,17% | :white_check_mark: | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 61.1590 μs | 6,173.3482 μs | 6.112,189 us | 99,01% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 71.9341 μs | 5,888.6335 μs | 5.816,699 us | 98,78% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 140.4972 μs | 342,079.0167 μs | 341.938,520 us | 99,96% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 109.3137 μs | 320,597.3000 μs | 320.487,986 us | 99,97% | :white_check_mark: | Predicate evaluation with current time function. |
+| Date scalar | 86.0062 μs | 7,331.0203 μs | 7.245,014 μs | 98,83% | :white_check_mark: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 73.2166 μs | 6,299.0245 μs | 6.225,808 μs | 98,84% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 76.1966 μs | 6,857.7427 μs | 6.781,546 μs | 98,89% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 50.5391 μs | 362,751.7333 μs | 362.701,194 μs | 99,99% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 38.4177 μs | 354,007.7667 μs | 353.969,349 μs | 99,99% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 120.2295 μs | 305,696.8000 μs | 305.576,571 us | 99,96% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 71.0806 μs | 7,047.2281 μs | 6.976,148 us | 98,99% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 133.1926 μs | 293,015.8333 μs | 292.882,641 us | 99,95% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 3.0200 μs | 6,295.9387 μs | 6.292,919 us | 99,95% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 36.3788 μs | 306,936.0000 μs | 306.899,621 us | 99,99% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 32.7075 μs | 273,592.4500 μs | 273.559,743 us | 99,99% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 138.8589 μs | 363,894.3667 μs | 363.755,508 μs | 99,96% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 76.0438 μs | 8,110.9995 μs | 8.034,956 μs | 99,06% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 127.2221 μs | 374,353.7333 μs | 374.226,511 μs | 99,97% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 3.3014 μs | 6,754.0223 μs | 6.750,721 μs | 99,95% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 38.1913 μs | 364,172.2667 μs | 364.134,075 μs | 99,99% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 35.7428 μs | 353,205.1500 μs | 353.169,407 μs | 99,99% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Db2_DbSqlLikeMem_Benchmarks-report.html
