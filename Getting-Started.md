@@ -52,6 +52,7 @@ var (db, connection) = DbMockConnectionFactory.CreateWithTables(
 ```
 
 Use [Provider Selection](Provider-Selection) when you need help choosing the right package or simulated version family.
+For maintainer-specific release steps, see `docs/publishing.md`.
 
 ## Understand the target frameworks
 

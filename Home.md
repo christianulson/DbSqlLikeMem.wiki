@@ -108,6 +108,9 @@ This wiki is organized for developers who need to install the library, choose th
 
 - [Main README](https://github.com/christianulson/DbSqlLikeMem/blob/main/README.md)
 - [Repository docs index](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/README.md)
+- [Getting started guide](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/getting-started.md)
+- [Providers and features archive](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/old/providers-and-features.md)
+- [Publishing guide](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/publishing.md)
 - [Feature backlog](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/features-backlog/index.md)
 - [Maintainer resources](Maintainer-Resources)
 
