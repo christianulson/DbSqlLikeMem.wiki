@@ -6,33 +6,33 @@
 | Feature | MySQL | SQL Server | SQL Azure | Oracle | PostgreSQL / Npgsql | SQLite | DB2 | Description |
 |---|---:|---:|---:|---:|---:|---:|---:|:---:|
 | **Diagnostics** |  |  |  |  |  |  |
-| Debug trace batch | 33,28 μs | 59,62 μs | 72,07 μs | 32,20 μs | 40,95 μs | 44,02 μs | 34,78 μs | Overhead of DebugSqlBatch and multi-statement trace generation. |
-| Debug trace JSON | 0,27 μs | 0,65 μs | 0,42 μs | 0,28 μs | 0,38 μs | 0,38 μs | 0,29 μs | Overhead to emit structured JSON debug/trace payloads. |
-| Debug trace select | 33,91 μs | 142,06 μs | 97,34 μs | 36,40 μs | 52,19 μs | 59,96 μs | 46,13 μs | Overhead of DebugSql / query trace generation on SELECT. |
-| Execution plan / LastExecutionPlan | 34,92 μs | 114,82 μs | 145,14 μs | 36,26 μs | 53,12 μs | 41,39 μs | 44,38 μs | Mock-only backlog seed for the wiki matrix. |
-| Execution plan DML | 20,16 μs | 31,70 μs | 41,16 μs | 21,26 μs | 26,47 μs | 34,05 μs | 23,17 μs | Cost to generate LastExecutionPlan for INSERT/UPDATE/DELETE. |
-| Execution plan join | 72,99 μs | 269,63 μs | 134,83 μs | 77,53 μs | 114,26 μs | 102,49 μs | 81,54 μs | Cost to generate LastExecutionPlan for join-heavy queries. |
-| Execution plan select | 34,61 μs | 93,86 μs | 98,93 μs | 36,60 μs | 52,99 μs | 39,93 μs | 47,21 μs | Cost to generate LastExecutionPlan for SELECT. |
-| Last execution plans history | 93,28 μs | 155,71 μs | 241,59 μs | 55,45 μs | 86,45 μs | 90,04 μs | 62,45 μs | Cost of retaining and querying LastExecutionPlans history. |
+| Debug trace batch | 60,80 μs | 97,13 μs | 67,35 μs | 70,81 μs | 44,35 μs | 98,82 μs | 38,75 μs | Overhead of DebugSqlBatch and multi-statement trace generation. |
+| Debug trace JSON | 0,46 μs | 0,53 μs | 0,61 μs | 0,50 μs | 0,27 μs | 0,56 μs | 0,29 μs | Overhead to emit structured JSON debug/trace payloads. |
+| Debug trace select | 66,72 μs | 175,19 μs | 158,46 μs | 72,59 μs | 46,25 μs | 132,25 μs | 46,91 μs | Overhead of DebugSql / query trace generation on SELECT. |
+| Execution plan / LastExecutionPlan | 84,13 μs | 197,25 μs | 137,54 μs | 78,39 μs | 69,66 μs | 122,35 μs | 46,98 μs | Mock-only backlog seed for the wiki matrix. |
+| Execution plan DML | 44,02 μs | 79,76 μs | 45,05 μs | 48,22 μs | 25,69 μs | 78,90 μs | 25,85 μs | Cost to generate LastExecutionPlan for INSERT/UPDATE/DELETE. |
+| Execution plan join | 167,47 μs | 315,05 μs | 235,36 μs | 150,58 μs | 86,59 μs | 235,79 μs | 93,40 μs | Cost to generate LastExecutionPlan for join-heavy queries. |
+| Execution plan select | 83,24 μs | 168,23 μs | 157,77 μs | 73,82 μs | 43,78 μs | 131,43 μs | 46,86 μs | Cost to generate LastExecutionPlan for SELECT. |
+| Last execution plans history | 68,39 μs | 272,14 μs | 238,94 μs | 112,08 μs | 65,92 μs | 163,01 μs | 70,74 μs | Cost of retaining and querying LastExecutionPlans history. |
 | **Setup** |  |  |  |  |  |  |
-| Connection reopen after close | 2,66 μs | 9,25 μs | 6,67 μs | 2,16 μs | 2,58 μs | 2,87 μs | 3,45 μs | Close -> Open session reinitialization cost. |
-| Fluent scenario compose | 0,76 μs | 1,64 μs | 1,47 μs | 0,61 μs | 0,75 μs | 0,77 μs | 1,10 μs | Compose a complete fluent scenario with schema + seed + execution. |
-| Fluent schema build | 0,02 μs | 0,04 μs | 0,03 μs | 0,02 μs | 0,03 μs | 0,03 μs | 0,03 μs | Build schema through fluent API. |
-| Fluent seed 100 | 3,27 μs | 9,92 μs | 4,80 μs | 2,55 μs | 3,26 μs | 3,36 μs | 3,63 μs | Seed 100 rows via fluent API. |
-| Fluent seed 1000 | 32,63 μs | 49,94 μs | 44,97 μs | 27,67 μs | 32,96 μs | 33,15 μs | 40,57 μs | Seed 1000 rows via fluent API. |
-| Reset all volatile data | 2,72 μs | 3,86 μs | 3,33 μs | 2,21 μs | 2,58 μs | 3,28 μs | 3,63 μs | Benchmark ResetAllVolatileData across broader volatile state. |
-| Reset volatile data | 2,62 μs | 4,38 μs | 4,96 μs | 2,18 μs | 2,84 μs | 2,96 μs | 3,67 μs | Benchmark ResetVolatileData lifecycle operation. |
-| Temp table create and use | 50,85 μs | 135,07 μs | 103,57 μs | 31,38 μs | 51,09 μs | 42,84 μs | 36,19 μs | Create temp table, write rows and read them back in same session. |
-| Temp table cross-connection isolation | 22,31 μs | 34,27 μs | 26,11 μs | 19,00 μs | 21,75 μs | 25,09 μs | 39,34 μs | Isolation of temp table state across logical connections. |
+| Connection reopen after close | 3,38 μs | 4,87 μs | 5,02 μs | 4,75 μs | 2,37 μs | 5,02 μs | 2,53 μs | Close -> Open session reinitialization cost. |
+| Fluent scenario compose | 0,78 μs | 1,15 μs | 1,18 μs | 1,27 μs | 0,71 μs | 1,37 μs | 0,67 μs | Compose a complete fluent scenario with schema + seed + execution. |
+| Fluent schema build | 0,03 μs | 0,05 μs | 0,05 μs | 0,04 μs | 0,02 μs | 0,05 μs | 0,02 μs | Build schema through fluent API. |
+| Fluent seed 100 | 3,45 μs | 5,12 μs | 4,73 μs | 4,72 μs | 2,60 μs | 4,83 μs | 4,38 μs | Seed 100 rows via fluent API. |
+| Fluent seed 1000 | 34,63 μs | 50,44 μs | 51,98 μs | 56,10 μs | 30,30 μs | 50,57 μs | 33,81 μs | Seed 1000 rows via fluent API. |
+| Reset all volatile data | 3,43 μs | 5,71 μs | 4,70 μs | 4,32 μs | 2,50 μs | 4,65 μs | 2,66 μs | Benchmark ResetAllVolatileData across broader volatile state. |
+| Reset volatile data | 3,84 μs | 4,55 μs | 4,75 μs | 4,46 μs | 2,37 μs | 4,61 μs | 2,47 μs | Benchmark ResetVolatileData lifecycle operation. |
+| Temp table create and use | 55,86 μs | 118,77 μs | 135,88 μs | 66,17 μs | 36,29 μs | 59,71 μs | 36,18 μs | Create temp table, write rows and read them back in same session. |
+| Temp table cross-connection isolation | 27,16 μs | 34,83 μs | 38,60 μs | 35,82 μs | 19,29 μs | 37,66 μs | 20,54 μs | Isolation of temp table state across logical connections. |
 | **Snapshot** |  |  |  |  |  |  |
-| Schema snapshot apply | 5,07 μs | 4,92 μs | 11,69 μs | 3,72 μs | 4,47 μs | 5,45 μs | 4,60 μs | Apply snapshot into DbMock/runtime state. |
-| Schema snapshot compare | 5,59 μs | 8,95 μs | 13,13 μs | 4,26 μs | 5,89 μs | 7,56 μs | 5,32 μs | Compare snapshots / fingerprint / drift detection cost. |
-| Schema snapshot export | 3,17 μs | 7,01 μs | 6,74 μs | 2,57 μs | 3,29 μs | 3,60 μs | 4,28 μs | Export schema snapshot from runtime state. |
-| Schema snapshot load JSON | 0,18 μs | 1,51 μs | 0,84 μs | 0,56 μs | 0,55 μs | 0,21 μs | 0,18 μs | Load schema snapshot from JSON. |
-| Schema snapshot round-trip | 5,41 μs | 8,18 μs | 8,86 μs | 4,26 μs | 5,56 μs | 6,04 μs | 5,18 μs | Export + serialize + load + apply round-trip cost. |
-| Schema snapshot to JSON | 4,68 μs | 5,14 μs | 6,38 μs | 3,32 μs | 4,28 μs | 4,97 μs | 4,58 μs | Serialize schema snapshot to JSON. |
+| Schema snapshot apply | 5,52 μs | 8,10 μs | 9,18 μs | 8,55 μs | 4,11 μs | 9,19 μs | 4,66 μs | Apply snapshot into DbMock/runtime state. |
+| Schema snapshot compare | 7,07 μs | 10,47 μs | 9,57 μs | 9,22 μs | 5,11 μs | 9,52 μs | 6,71 μs | Compare snapshots / fingerprint / drift detection cost. |
+| Schema snapshot export | 3,76 μs | 6,12 μs | 6,07 μs | 5,65 μs | 2,94 μs | 6,26 μs | 3,23 μs | Export schema snapshot from runtime state. |
+| Schema snapshot load JSON | 0,21 μs | 1,23 μs | 1,20 μs | 1,21 μs | 0,67 μs | 1,21 μs | 0,16 μs | Load schema snapshot from JSON. |
+| Schema snapshot round-trip | 5,95 μs | 11,12 μs | 9,03 μs | 8,58 μs | 4,66 μs | 8,80 μs | 4,67 μs | Export + serialize + load + apply round-trip cost. |
+| Schema snapshot to JSON | 5,45 μs | 7,63 μs | 7,08 μs | 7,03 μs | 4,15 μs | 8,86 μs | 4,68 μs | Serialize schema snapshot to JSON. |
 | **Transactions** |  |  |  |  |  |  |
-| Temp table rollback | 55,04 μs | 346,25 μs | 356,92 μs | 40,45 μs | 54,22 μs | 61,92 μs | 44,76 μs | Rollback behavior with temp tables and volatile state. |
+| Temp table rollback | 68,77 μs | 1.414,11 μs | 1.589,70 μs | 87,77 μs | 44,81 μs | 79,60 μs | 56,65 μs | Rollback behavior with temp tables and volatile state. |
 
 ## Source files
 
