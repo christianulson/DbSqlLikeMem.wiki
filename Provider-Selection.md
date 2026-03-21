@@ -7,6 +7,7 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 | Provider | Package | Choose this when |
 | --- | --- | --- |
 | MySQL | `DbSqlLikeMem.MySql` | Your production SQL depends on MySQL-specific write and dialect behavior |
+| MariaDB | `DbSqlLikeMem.MariaDb` | Your production SQL depends on the MySQL family with MariaDB-specific syntax and version gates |
 | SQL Server | `DbSqlLikeMem.SqlServer` | Your application ships T-SQL and SQL Server-specific test flows |
 | SQL Azure | `DbSqlLikeMem.SqlAzure` | Your target is Azure SQL and you want Azure-oriented compatibility checks |
 | PostgreSQL | `DbSqlLikeMem.Npgsql` | Your application depends on PostgreSQL or Npgsql-specific syntax such as `ON CONFLICT` |
@@ -42,6 +43,7 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 - [Compatibility Matrix Summary](Compatibility-Matrix-Summary)
 - [Troubleshooting by Provider](Troubleshooting-by-Provider)
 - [MySQL](Provider-MySQL)
+- [MariaDB](Provider-MariaDB)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)

@@ -6,6 +6,11 @@ DbSqlLikeMem is an in-memory SQL testing ecosystem for .NET teams that want fast
 
 This wiki is organized for developers who need to install the library, choose the right provider, write tests, understand dialect behavior, and discover the broader ecosystem around the core package.
 
+## Last Bechmarch
+
+- [Bechmarch cross DB](performance-matrix)
+- [Bechmarch App Specific Features](performance-matrix-app-specific)
+
 ## Typical customer journey
 
 1. Start with [Getting Started](Getting-Started) for the first SQL-facing test.
@@ -84,6 +89,7 @@ This wiki is organized for developers who need to install the library, choose th
 ## Providers
 
 - [MySQL](Provider-MySQL)
+- [MariaDB](Provider-MariaDB)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)
@@ -113,8 +119,3 @@ This wiki is organized for developers who need to install the library, choose th
 - [Publishing guide](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/publishing.md)
 - [Feature backlog](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/features-backlog/index.md)
 - [Maintainer resources](Maintainer-Resources)
-
-## Last Bechmarch
-
-- [Bechmarch cross DB](performance-matrix)
-- [Bechmarch App Specific Features](performance-matrix-app-specific)

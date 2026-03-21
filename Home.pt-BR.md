@@ -6,6 +6,11 @@ DbSqlLikeMem é um ecossistema de testes SQL em memória para times .NET que que
 
 Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca, escolher o provider correto, escrever testes, entender o comportamento por dialeto e descobrir o ecossistema complementar ao pacote core.
 
+## Último Comparativo
+
+- [Comparativo contra Bancos](performance-matrix)
+- [Comparativo Features Especificas do App](performance-matrix-app-specific)
+
 ## Jornada típica do cliente
 
 1. Comece por [Começando](Getting-Started.pt-BR) para o primeiro teste orientado a SQL.
@@ -84,6 +89,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 ## Providers
 
 - [MySQL](Provider-MySQL.pt-BR)
+- [MariaDB](Provider-MariaDB.pt-BR)
 - [SQL Server](Provider-SQL-Server.pt-BR)
 - [SQL Azure](Provider-SQL-Azure.pt-BR)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql.pt-BR)
@@ -110,8 +116,3 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 - [Índice da documentação](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/README.md)
 - [Backlog funcional](https://github.com/christianulson/DbSqlLikeMem/blob/main/docs/features-backlog/index.md)
 - [Recursos para mantenedores](Maintainer-Resources.pt-BR)
-
-## Último Comparativo
-
-- [Comparativo contra Bancos](performance-matrix)
-- [Comparativo Features Especificas do App](performance-matrix-app-specific)

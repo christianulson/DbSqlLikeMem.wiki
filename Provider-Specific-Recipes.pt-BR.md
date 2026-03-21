@@ -9,6 +9,7 @@ Use esta página quando o comportamento do teste depender de detalhes do dialeto
 | Provider | Primeira receita útil | Hotspot comum |
 | --- | --- | --- |
 | MySQL | `ON DUPLICATE KEY UPDATE` | Forma de upsert específica do MySQL |
+| MariaDB | `ON DUPLICATE KEY UPDATE ... RETURNING` | Fluxos de escrita da familia MySQL com gates de versão do MariaDB |
 | SQL Server | `OUTPUT inserted...` | Diferenças de release de savepoint e sintaxe SQL Server |
 | SQL Azure | Sintaxe no estilo SQL Server | Expectativas de compatibilidade com sabor Azure |
 | PostgreSQL / Npgsql | `ON CONFLICT ... RETURNING` | Upsert e returning no estilo PostgreSQL |
@@ -21,6 +22,7 @@ Use esta página quando o comportamento do teste depender de detalhes do dialeto
 ### Padrões de upsert e returning
 
 - MySQL: prefira `ON DUPLICATE KEY UPDATE`.
+- MariaDB: prefira `ON DUPLICATE KEY UPDATE` e use `RETURNING` apenas nas versões suportadas.
 - PostgreSQL / Npgsql: prefira `ON CONFLICT ... DO UPDATE` e `RETURNING`.
 - SQL Server / SQL Azure: prefira fluxos de escrita no estilo SQL Server, como `OUTPUT inserted...`, quando o cenário depender de valores retornados.
 
@@ -50,6 +52,7 @@ Use esta página quando o comportamento do teste depender de detalhes do dialeto
 - [Escolha do Provider](Provider-Selection.pt-BR)
 - [Receitas e Cenários Comuns](Recipes-and-Common-Scenarios.pt-BR)
 - [MySQL](Provider-MySQL.pt-BR)
+- [MariaDB](Provider-MariaDB.pt-BR)
 - [SQL Server](Provider-SQL-Server.pt-BR)
 - [SQL Azure](Provider-SQL-Azure.pt-BR)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql.pt-BR)

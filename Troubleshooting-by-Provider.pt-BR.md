@@ -10,6 +10,7 @@ Use esta página quando um teste se comporta diferente após trocar de dialeto o
 | --- | --- | --- |
 | `ON CONFLICT` falha | PostgreSQL / Npgsql | Pacote de provider errado ou sintaxe de upsert errada |
 | `ON DUPLICATE KEY UPDATE` falha | MySQL | Caminho de escrita específico do MySQL |
+| `RETURNING` em escrita da familia MySQL se comporta diferente | MariaDB | Sintaxe de escrita do MariaDB com gates de versão |
 | Valores retornados após insert diferem | SQL Server / SQL Azure / PostgreSQL | Expectativas de `OUTPUT` versus `RETURNING` |
 | Sintaxe de sequence falha | Oracle / SQL Server / DB2 / PostgreSQL | Forma errada de sequence para o dialeto escolhido |
 | Comportamento de savepoint difere | SQL Server primeiro | Semântica de savepoint específica do provider |

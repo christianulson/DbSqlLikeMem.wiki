@@ -7,6 +7,7 @@ Idioma: [English](Provider-Selection) | Português (Brasil)
 | Provider | Pacote | Escolha quando |
 | --- | --- | --- |
 | MySQL | `DbSqlLikeMem.MySql` | O SQL de produção depende de comportamento de escrita e dialeto específicos de MySQL |
+| MariaDB | `DbSqlLikeMem.MariaDb` | O SQL de produção depende da familia MySQL com sintaxe e gates de versao específicos do MariaDB |
 | SQL Server | `DbSqlLikeMem.SqlServer` | A aplicação entrega T-SQL e fluxos de teste específicos de SQL Server |
 | SQL Azure | `DbSqlLikeMem.SqlAzure` | O alvo é Azure SQL e você quer checks orientados a compatibilidade Azure |
 | PostgreSQL | `DbSqlLikeMem.Npgsql` | A aplicação depende de sintaxe específica de PostgreSQL ou Npgsql, como `ON CONFLICT` |
@@ -42,6 +43,7 @@ Idioma: [English](Provider-Selection) | Português (Brasil)
 - [Resumo da Matriz de Compatibilidade](Compatibility-Matrix-Summary.pt-BR)
 - [Troubleshooting por Provider](Troubleshooting-by-Provider.pt-BR)
 - [MySQL](Provider-MySQL.pt-BR)
+- [MariaDB](Provider-MariaDB.pt-BR)
 - [SQL Server](Provider-SQL-Server.pt-BR)
 - [SQL Azure](Provider-SQL-Azure.pt-BR)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql.pt-BR)

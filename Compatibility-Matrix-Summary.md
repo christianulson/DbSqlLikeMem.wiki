@@ -8,6 +8,7 @@ This page is a quick compatibility map for teams that want the main provider hot
 
 - If your SQL uses `ON CONFLICT` or `RETURNING`, check PostgreSQL / Npgsql first.
 - If your SQL uses `ON DUPLICATE KEY UPDATE`, check MySQL first.
+- If your SQL uses `ON DUPLICATE KEY UPDATE` with MariaDB version gates, check MariaDB first.
 - If your SQL uses `OUTPUT` or SQL Server-style write flows, check SQL Server or SQL Azure first.
 - If your SQL uses `NEXT VALUE FOR`, check SQL Server, SQL Azure, or DB2.
 - If your SQL uses Oracle-style `NEXTVAL`, check Oracle.
@@ -17,6 +18,7 @@ This page is a quick compatibility map for teams that want the main provider hot
 | Provider | Main hotspot | Best first follow-up | Details |
 | --- | --- | --- | --- |
 | MySQL | `ON DUPLICATE KEY UPDATE` and MySQL-specific write shape | [Provider-Specific Recipes](Provider-Specific-Recipes) | [MySQL](Provider-MySQL) |
+| MariaDB | MySQL-family SQL with MariaDB-specific version gates | [Provider-Specific Recipes](Provider-Specific-Recipes) | [MariaDB](Provider-MariaDB) |
 | SQL Server | T-SQL write flows, `OUTPUT`, and savepoint-release expectations | [Troubleshooting by Provider](Troubleshooting-by-Provider) | [SQL Server](Provider-SQL-Server) |
 | SQL Azure | Azure-oriented compatibility on top of SQL Server-style syntax | [Provider-Specific Recipes](Provider-Specific-Recipes) | [SQL Azure](Provider-SQL-Azure) |
 | PostgreSQL / Npgsql | `ON CONFLICT`, `RETURNING`, and PostgreSQL sequence usage | [Provider-Specific Recipes](Provider-Specific-Recipes) | [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql) |
@@ -41,6 +43,7 @@ This is a summary for test design, not a complete feature contract. Use the prov
 - [Provider Selection](Provider-Selection)
 - [Troubleshooting by Provider](Troubleshooting-by-Provider)
 - [MySQL](Provider-MySQL)
+- [MariaDB](Provider-MariaDB)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)

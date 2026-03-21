@@ -8,7 +8,7 @@ The in-memory database state used by the mock provider connections.
 
 ## `DbConnection` mock
 
-A provider-specific mock connection such as `SqliteConnectionMock`, `SqlServerConnectionMock`, or `MySqlConnectionMock`.
+A provider-specific mock connection such as `SqliteConnectionMock`, `SqlServerConnectionMock`, `MySqlConnectionMock`, or `MariaDbConnectionMock`.
 
 ## `Volatile data`
 

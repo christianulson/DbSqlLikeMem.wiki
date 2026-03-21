@@ -5,6 +5,7 @@ Language: English | [Português (Brasil)](Providers-and-Compatibility.pt-BR)
 ## Supported providers
 
 - MySQL
+- MariaDB
 - SQL Server
 - SQL Azure
 - Oracle
@@ -38,6 +39,7 @@ Language: English | [Português (Brasil)](Providers-and-Compatibility.pt-BR)
 ## Reference pages
 
 - [MySQL](Provider-MySQL)
+- [MariaDB](Provider-MariaDB)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)

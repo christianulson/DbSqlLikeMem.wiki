@@ -8,7 +8,7 @@ O estado do banco em memória usado pelas conexões mockadas de provider.
 
 ## `DbConnection` mockada
 
-Uma conexão mockada específica de provider, como `SqliteConnectionMock`, `SqlServerConnectionMock` ou `MySqlConnectionMock`.
+Uma conexão mockada específica de provider, como `SqliteConnectionMock`, `SqlServerConnectionMock`, `MySqlConnectionMock` ou `MariaDbConnectionMock`.
 
 ## `Dados voláteis`
 

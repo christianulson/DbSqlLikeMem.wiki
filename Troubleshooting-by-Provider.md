@@ -10,6 +10,7 @@ Use this page when a test behaves differently after switching dialects or when a
 | --- | --- | --- |
 | `ON CONFLICT` fails | PostgreSQL / Npgsql | Wrong provider package or wrong upsert syntax |
 | `ON DUPLICATE KEY UPDATE` fails | MySQL | MySQL-specific write path |
+| `RETURNING` on MySQL-family writes behaves differently | MariaDB | Version-gated MariaDB write syntax |
 | Returned values after insert differ | SQL Server / SQL Azure / PostgreSQL | `OUTPUT` versus `RETURNING` expectations |
 | Sequence syntax fails | Oracle / SQL Server / DB2 / PostgreSQL | Wrong sequence form for the selected dialect |
 | Savepoint behavior differs | SQL Server first | Provider-specific savepoint semantics |
