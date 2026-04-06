@@ -90,6 +90,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 
 - [MySQL](Provider-MySQL.pt-BR)
 - [MariaDB](Provider-MariaDB.pt-BR)
+- [Firebird](Provider-Firebird.pt-BR)
 - [SQL Server](Provider-SQL-Server.pt-BR)
 - [SQL Azure](Provider-SQL-Azure.pt-BR)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql.pt-BR)

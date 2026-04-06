@@ -90,6 +90,7 @@ This wiki is organized for developers who need to install the library, choose th
 
 - [MySQL](Provider-MySQL)
 - [MariaDB](Provider-MariaDB)
+- [Firebird](Provider-Firebird)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)

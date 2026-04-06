@@ -8,6 +8,7 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 | --- | --- | --- |
 | MySQL | `DbSqlLikeMem.MySql` | Your production SQL depends on MySQL-specific write and dialect behavior |
 | MariaDB | `DbSqlLikeMem.MariaDb` | Your production SQL depends on the MySQL family with MariaDB-specific syntax and version gates |
+| Firebird | `DbSqlLikeMem.Firebird` | Your production SQL depends on Firebird-specific syntax such as `FIRST`, `ROWS`, `EXECUTE BLOCK`, or Firebird sequence behavior |
 | SQL Server | `DbSqlLikeMem.SqlServer` | Your application ships T-SQL and SQL Server-specific test flows |
 | SQL Azure | `DbSqlLikeMem.SqlAzure` | Your target is Azure SQL and you want Azure-oriented compatibility checks |
 | PostgreSQL | `DbSqlLikeMem.Npgsql` | Your application depends on PostgreSQL or Npgsql-specific syntax such as `ON CONFLICT` |
@@ -19,6 +20,7 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 
 - If the code depends on `ON CONFLICT` or `RETURNING`, start with PostgreSQL / Npgsql.
 - If the code depends on `ON DUPLICATE KEY UPDATE`, start with MySQL.
+- If the code depends on `FIRST`, `ROWS`, `EXECUTE BLOCK`, or Firebird sequences, start with Firebird.
 - If the code depends on `OUTPUT` or SQL Server-style write flows, start with SQL Server or SQL Azure.
 - If the code depends on `NEXTVAL` in Oracle form, start with Oracle.
 - If you only want a fast local loop, do not automatically default to SQLite unless production also ships SQLite-flavored SQL.
@@ -44,6 +46,7 @@ Language: English | [Português (Brasil)](Provider-Selection.pt-BR)
 - [Troubleshooting by Provider](Troubleshooting-by-Provider)
 - [MySQL](Provider-MySQL)
 - [MariaDB](Provider-MariaDB)
+- [Firebird](Provider-Firebird)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)

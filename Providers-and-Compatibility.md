@@ -6,6 +6,7 @@ Language: English | [Português (Brasil)](Providers-and-Compatibility.pt-BR)
 
 - MySQL
 - MariaDB
+- Firebird
 - SQL Server
 - SQL Azure
 - Oracle
@@ -40,6 +41,7 @@ Language: English | [Português (Brasil)](Providers-and-Compatibility.pt-BR)
 
 - [MySQL](Provider-MySQL)
 - [MariaDB](Provider-MariaDB)
+- [Firebird](Provider-Firebird)
 - [SQL Server](Provider-SQL-Server)
 - [SQL Azure](Provider-SQL-Azure)
 - [PostgreSQL / Npgsql](Provider-PostgreSQL-Npgsql)
