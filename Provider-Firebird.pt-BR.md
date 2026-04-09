@@ -27,7 +27,7 @@ Pacote: `DbSqlLikeMem.Firebird`
 - `AS CURSOR` em loops `FOR SELECT` e `FOR EXECUTE STATEMENT` no subset suportado de `EXECUTE BLOCK`
 - `WITH AUTONOMOUS TRANSACTION` em `EXECUTE STATEMENT` no subset suportado de `EXECUTE BLOCK`
 - `WITH COMMON TRANSACTION` em statements `ON EXTERNAL` mantém a operacao presa à transacao externa no mock
-- Tratamento básico de `WHEN ANY DO` / `WHEN SQLCODE [<codigo>] DO` / `WHEN GDSCODE [<nome>] DO` / `WHEN EXCEPTION <nome> DO` em `EXECUTE BLOCK`, com preservação do primeiro handler quando ha varios blocos `WHEN ... DO`, `WHEN EXCEPTION` comparando o nome lógico da excecao simulada (`E_FAIL`), `WHEN SQLCODE` comparando o código de erro simulado do Firebird e também cobrindo a forma Firebird `-803` de violação de constraint, e `WHEN GDSCODE` reconhecendo um pequeno mapa de aliases específico do provider para falhas simuladas no estilo Firebird, como `no_dup`, `unique_key_violation`, `primary_key`, `primary_key_notnull`, `not_valid`, `foreign_key`, `referenced_row` e `not_null_violation`, incluindo listas separadas por virgula nos seletores de `WHEN SQLCODE` e `WHEN GDSCODE`
+- Tratamento básico de `WHEN ANY DO` / `WHEN SQLCODE [<codigo>] DO` / `WHEN SQLSTATE <codigo> DO` / `WHEN GDSCODE [<nome>] DO` / `WHEN EXCEPTION <nome> DO` em `EXECUTE BLOCK`, com preservação do primeiro handler quando ha varios blocos `WHEN ... DO`, `WHEN EXCEPTION` comparando o nome lógico da excecao simulada (`E_FAIL`), `WHEN SQLCODE` comparando o código de erro simulado do Firebird e também cobrindo a forma Firebird `-803` de violação de constraint, `WHEN SQLSTATE` cobrindo `23000` para as falhas de integridade simuladas, e `WHEN GDSCODE` reconhecendo um pequeno mapa de aliases específico do provider para falhas simuladas no estilo Firebird, como `no_dup`, `unique_key_violation`, `primary_key`, `primary_key_violation`, `primary_key_exists`, `primary_key_notnull`, `not_valid`, `foreign_key`, `foreign_key_violation`, `referenced_row` e `not_null_violation`, incluindo listas separadas por virgula nos seletores de `WHEN SQLCODE` e `WHEN GDSCODE`
 - Sintaxe de `ON EXTERNAL [DATA SOURCE]`, `AS USER`, `PASSWORD` e `ROLE` no `EXECUTE STATEMENT` do subset suportado, com ordem das clausulas opcionais coberta por testes, `AS USER`/`ROLE` refletidos em `CURRENT_USER`/`CURRENT_ROLE` durante a execucao, e a ConnectionString da conexao externa clonada preservando valores observaveis de `DATA SOURCE`, `USER`, `ROLE` e `PASSWORD` tanto na instrucao simples quanto em `FOR EXECUTE STATEMENT`, com `DataSource` derivado da mesma string
 
 ## Pontos de dialeto para observar
@@ -42,7 +42,7 @@ Pacote: `DbSqlLikeMem.Firebird`
 - O comportamento exato do optimizer e do engine continua pertencendo à validação com Firebird real
 - Use a página de compatibilidade antes de depender de PSQL avançado ou SQL dinâmico do Firebird em asserts de teste
 - O suporte a `EXECUTE STATEMENT` externo ainda é uma aproximacao do mock para roteamento de fonte de dados e isolamento
-- O catálogo de benchmark já inclui Firebird, mas o lado externo da comparação ainda está sendo concluído
+- O catálogo de benchmark já inclui Firebird, e a suíte em memória agora também cobre o slice `ExecuteBlockSqlState23000` de `EXECUTE BLOCK` com `WHEN SQLSTATE`, mas o lado externo da comparação ainda está sendo concluído
 
 ## Páginas relacionadas
 
