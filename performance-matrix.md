@@ -62,8 +62,12 @@
 | Delete by PK | 580,33 μs | 135.793,65 μs | 135.213,32 μs | 99,57% | :white_check_mark: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 787,73 μs | 130.706,55 μs | 129.918,82 μs | 99,4% | :white_check_mark: | Measures inserting rows starting from a custom id. |
 | Insert single row | 583,32 μs | 112.044,98 μs | 111.461,67 μs | 99,48% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 817,65 μs | 99.703,90 μs | 98.886,25 μs | 99,18% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 933,23 μs | 95.710,07 μs | 94.776,83 μs | 99,02% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 380,42 μs | 90.445,23 μs | 90.064,82 μs | 99,58% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 273,43 μs | 945,13 μs | 671,70 μs | 71,07% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 433,37 μs | 112.320,43 μs | 111.887,07 μs | 99,61% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -71,9 +75,19 @@
 | Select join | 381,57 μs | 835,30 μs | 453,73 μs | 54,32% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | N/A | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 408,03 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 785,23 μs | 119.713,63 μs | 118.928,40 μs | 99,34% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 779,03 μs | 111.719,27 μs | 110.940,23 μs | 99,3% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 17,03 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 267,73 μs | 688,50 μs | 420,77 μs | 61,11% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 464,80 μs | 784,10 μs | 319,30 μs | 40,72% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
@@ -117,7 +131,7 @@ Source files:
 | CTE simple | 430,73 μs | 1.052,83 μs | 622,10 μs | 59,09% | :white_check_mark: | Backlog benchmark for common table expressions. |
 | Distinct projection | 482,13 μs | 974,80 μs | 492,67 μs | 50,54% | :white_check_mark: | Complex comparison benchmark for DISTINCT projection and deduplication. |
 | Group by HAVING | 456,43 μs | 836,93 μs | 380,50 μs | 45,46% | :white_check_mark: | Complex comparison benchmark for grouped aggregates with HAVING. |
-| Merge basic | N/A | N/A | - | - | - | Provider-specific alias for the upsert path. |
+| Merge basic | 698,90 μs | N/A | - | - | - | Provider-specific alias for the upsert path. |
 | Multi-join aggregate | 811,00 μs | 1.623,07 μs | 812,07 μs | 50,03% | :white_check_mark: | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | 439,42 μs | 1.079,47 μs | 640,05 μs | 59,29% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
 | Paged name projection | 300,43 μs | 1.068,17 μs | 767,73 μs | 71,87% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
@@ -167,8 +181,12 @@ Source files:
 | Delete by PK | 539,63 μs | 60.128,73 μs | 59.589,10 μs | 99,1% | :white_check_mark: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 947,88 μs | 62.281,47 μs | 61.333,58 μs | 98,48% | :white_check_mark: | Measures inserting rows starting from a custom id. |
 | Insert single row | 955,17 μs | 47.769,97 μs | 46.814,80 μs | 98% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 828,98 μs | 54.289,00 μs | 53.460,02 μs | 98,47% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 979,50 μs | 48.021,30 μs | 47.041,80 μs | 97,96% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 479,40 μs | 53.374,77 μs | 52.895,37 μs | 99,1% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 190,23 μs | 880,47 μs | 690,23 μs | 78,39% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 602,40 μs | 64.835,70 μs | 64.233,30 μs | 99,07% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -176,9 +194,19 @@ Source files:
 | Select join | 352,10 μs | 1.269,57 μs | 917,47 μs | 72,27% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | pending | pending | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 300,17 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 808,88 μs | 62.174,83 μs | 61.365,95 μs | 98,7% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 694,57 μs | 62.452,97 μs | 61.758,40 μs | 98,89% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 387,33 μs | 850,93 μs | 463,60 μs | 54,48% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 427,82 μs | 1.202,97 μs | 775,15 μs | 64,44% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
@@ -272,8 +300,12 @@ Source files:
 | Delete by PK | 1.084,82 μs | 66.722,80 μs | 65.637,98 μs | 98,37% | :white_check_mark: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 888,57 μs | 81.380,87 μs | 80.492,30 μs | 98,91% | :white_check_mark: | Measures inserting rows starting from a custom id. |
 | Insert single row | 928,63 μs | 41.697,27 μs | 40.768,63 μs | 97,77% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 928,53 μs | 45.837,70 μs | 44.909,17 μs | 97,97% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 1.123,12 μs | 34.296,40 μs | 33.173,28 μs | 96,73% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 537,00 μs | 39.852,17 μs | 39.315,17 μs | 98,65% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 321,50 μs | 1.733,57 μs | 1.412,07 μs | 81,45% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 710,47 μs | 62.226,77 μs | 61.516,30 μs | 98,86% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -281,9 +313,19 @@ Source files:
 | Select join | 440,53 μs | 1.457,80 μs | 1.017,27 μs | 69,78% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | 412,63 μs | 2.805,23 μs | 2.392,60 μs | 85,29% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 423,20 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 916,63 μs | 64.611,58 μs | 63.694,95 μs | 98,58% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 1.098,90 μs | 70.742,60 μs | 69.643,70 μs | 98,45% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 14,52 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 351,43 μs | 1.959,53 μs | 1.608,10 μs | 82,07% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 559,77 μs | 1.870,37 μs | 1.310,60 μs | 70,07% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
@@ -377,8 +419,12 @@ Source files:
 | Delete by PK | 1.020,95 μs | N/A | - | - | - | Measures deleting one row identified by primary key. |
 | Insert custom start id | 896,40 μs | N/A | - | - | - | Measures inserting rows starting from a custom id. |
 | Insert single row | 786,95 μs | N/A | - | - | - | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 999,37 μs | pending | - | - | - | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 1.194,00 μs | pending | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 614,30 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 387,28 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 777,70 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -386,9 +432,19 @@ Source files:
 | Select join | 500,17 μs | N/A | - | - | - | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | 386,60 μs | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 245,00 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 995,68 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
 | Upsert | 1.231,83 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 17,40 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 378,23 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 565,17 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
@@ -481,8 +537,12 @@ Source files:
 | Delete by PK | 755,48 μs | 128.582,22 μs | 127.826,73 μs | 99,41% | :white_check_mark: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 776,47 μs | 215.698,53 μs | 214.922,07 μs | 99,64% | :white_check_mark: | Measures inserting rows starting from a custom id. |
 | Insert single row | 773,98 μs | 143.954,37 μs | 143.180,38 μs | 99,46% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 1.014,78 μs | 153.976,03 μs | 152.961,25 μs | 99,34% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 835,05 μs | 43.247,43 μs | 42.412,38 μs | 98,07% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 399,05 μs | 167.331,37 μs | 166.932,32 μs | 99,76% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 301,37 μs | 2.332,20 μs | 2.030,83 μs | 87,08% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 773,83 μs | 187.943,42 μs | 187.169,58 μs | 99,59% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -490,9 +550,19 @@ Source files:
 | Select join | 625,32 μs | 2.173,13 μs | 1.547,82 μs | 71,23% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | 204,10 μs | 2.828,70 μs | 2.624,60 μs | 92,78% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 437,22 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 774,27 μs | 183.836,68 μs | 183.062,42 μs | 99,58% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 1.192,93 μs | 200.576,37 μs | 199.383,43 μs | 99,41% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 10,10 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 647,33 μs | 1.399,93 μs | 752,60 μs | 53,76% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 672,52 μs | 1.765,03 μs | 1.092,52 μs | 61,9% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
@@ -586,8 +656,12 @@ Source files:
 | Delete by PK | 624,90 μs | 19.071,47 μs | 18.446,57 μs | 96,72% | :white_check_mark: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 827,77 μs | 23.056,97 μs | 22.229,20 μs | 96,41% | :white_check_mark: | Measures inserting rows starting from a custom id. |
 | Insert single row | 567,15 μs | 12.968,00 μs | 12.400,85 μs | 95,63% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 888,45 μs | 18.106,50 μs | 17.218,05 μs | 95,09% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 976,05 μs | 13.661,67 μs | 12.685,62 μs | 92,86% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 374,77 μs | 22.881,70 μs | 22.506,93 μs | 98,36% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 284,50 μs | 2.169,75 μs | 1.885,25 μs | 86,89% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 520,77 μs | 30.939,97 μs | 30.419,20 μs | 98,32% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -595,9 +669,19 @@ Source files:
 | Select join | 487,47 μs | 1.034,43 μs | 546,97 μs | 52,88% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | 153,92 μs | 1.898,87 μs | 1.744,95 μs | 91,89% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 403,03 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 903,00 μs | 19.237,70 μs | 18.334,70 μs | 95,31% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 868,00 μs | 24.818,18 μs | 23.950,18 μs | 96,5% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 19,08 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 458,73 μs | 1.460,37 μs | 1.001,63 μs | 68,59% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 493,07 μs | 1.037,50 μs | 544,43 μs | 52,48% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
@@ -691,8 +775,12 @@ Source files:
 | Delete by PK | 721,30 μs | 237,17 μs | -484,13 μs | -204,13% | :x: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 681,10 μs | 213,07 μs | -468,03 μs | -219,67% | :x: | Measures inserting rows starting from a custom id. |
 | Insert single row | 546,77 μs | 221,00 μs | -325,77 μs | -147,41% | :x: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 714,85 μs | 323,90 μs | -390,95 μs | -120,7% | :x: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 979,03 μs | 381,10 μs | -597,93 μs | -156,9% | :x: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 319,20 μs | 174,43 μs | -144,77 μs | -82,99% | :x: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 180,45 μs | 52,63 μs | -127,82 μs | -242,84% | :x: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 626,48 μs | 200,43 μs | -426,05 μs | -212,56% | :x: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -700,9 +788,19 @@ Source files:
 | Select join | 322,13 μs | 80,00 μs | -242,13 μs | -302,67% | :x: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | N/A | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 404,08 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 751,65 μs | 241,23 μs | -510,42 μs | -211,59% | :x: | Measures updating one row identified by primary key. |
 | Upsert | 764,27 μs | 224,20 μs | -540,07 μs | -240,89% | :x: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 9,65 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 374,70 μs | 56,53 μs | -318,17 μs | -562,8% | :x: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 413,77 μs | 96,82 μs | -316,95 μs | -327,37% | :x: | Aggregate concatenation with custom separator benchmark. |
@@ -742,101 +840,115 @@ Source files:
 | Feature | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
-| Cross apply projection | N/A | N/A | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 229,17 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
-| Distinct projection | 276,83 μs | N/A | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
-| Group by HAVING | 386,17 μs | N/A | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
-| Merge basic | N/A | N/A | - | - | - | Provider-specific alias for the upsert path. |
-| Multi-join aggregate | 561,47 μs | N/A | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
-| Outer apply projection | N/A | N/A | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | 252,80 μs | N/A | - | - | - | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 7,07 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 5,57 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 5,83 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 4,70 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 4,77 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 411,73 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 941,45 μs | N/A | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | 1.036,03 μs | N/A | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Select BETWEEN LIKE ORDER BY | 334,80 μs | N/A | - | - | - | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | 695,17 μs | N/A | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
-| Select EXISTS predicate | 386,23 μs | N/A | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
-| Select IN subquery | 385,47 μs | N/A | - | - | - | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | 352,30 μs | N/A | - | - | - | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | 465,30 μs | N/A | - | - | - | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | 446,63 μs | N/A | - | - | - | Complex query benchmark using a NOT IN sub-select predicate. |
-| Select scalar CASE matrix | 808,13 μs | N/A | - | - | - | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | 211,23 μs | N/A | - | - | - | Complex query benchmark using a scalar sub-select. |
-| UNION ALL projection | 401,53 μs | N/A | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| UNION projection | 424,43 μs | N/A | - | - | - | Complex query benchmark for UNION over compatible projections. |
-| Window FIRST_VALUE and LAST_VALUE | 542,00 μs | N/A | - | - | - | Backlog benchmark for first/last value window functions. |
-| Window LAG | 365,77 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | 548,03 μs | N/A | - | - | - | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | 440,50 μs | N/A | - | - | - | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | 342,67 μs | N/A | - | - | - | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | 1.409,47 μs | N/A | - | - | - | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | 845,27 μs | N/A | - | - | - | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | 322,80 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
+| Cross apply projection | 545,07 μs | 8.553,97 μs | 8.008,90 μs | 93,63% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE simple | 350,53 μs | 6.392,43 μs | 6.041,90 μs | 94,52% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct projection | 276,07 μs | 7.096,12 μs | 6.820,05 μs | 96,11% | :white_check_mark: | Complex comparison benchmark for DISTINCT projection and deduplication. |
+| Group by HAVING | 578,57 μs | 11.402,15 μs | 10.823,58 μs | 94,93% | :white_check_mark: | Complex comparison benchmark for grouped aggregates with HAVING. |
+| Merge basic | N/A | 301.698,43 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Multi-join aggregate | 669,13 μs | 7.676,00 μs | 7.006,87 μs | 91,28% | :white_check_mark: | Complex comparison benchmark for multi-join aggregate workloads. |
+| Outer apply projection | 472,90 μs | 6.547,90 μs | 6.075,00 μs | 92,78% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | 301,73 μs | 5.498,70 μs | 5.196,97 μs | 94,51% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 2,77 μs | 4,38 μs | 1,62 μs | 36,88% | :white_check_mark: | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 6,80 μs | 6,10 μs | -0,70 μs | -11,48% | :x: | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 5,57 μs | 4,53 μs | -1,03 μs | -22,8% | :x: | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 3,33 μs | 7,77 μs | 4,43 μs | 57,08% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 5,87 μs | 5,15 μs | -0,72 μs | -13,92% | :x: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 365,43 μs | 6.041,53 μs | 5.676,10 μs | 93,95% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | 307,90 μs | 6.134,67 μs | 5.826,77 μs | 94,98% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Returning insert | 892,77 μs | 284.339,70 μs | 283.446,93 μs | 99,69% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | 1.123,53 μs | 297.958,80 μs | 296.835,27 μs | 99,62% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Select BETWEEN LIKE ORDER BY | 401,20 μs | 8.187,63 μs | 7.786,43 μs | 95,1% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | 640,47 μs | 6.610,13 μs | 5.969,67 μs | 90,31% | :white_check_mark: | Complex comparison benchmark for correlated subquery aggregation. |
+| Select EXISTS predicate | 465,57 μs | 6.674,30 μs | 6.208,73 μs | 93,02% | :white_check_mark: | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
+| Select IN subquery | 441,60 μs | 7.148,90 μs | 6.707,30 μs | 93,82% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | 518,10 μs | 7.060,30 μs | 6.542,20 μs | 92,66% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | 479,60 μs | 8.091,97 μs | 7.612,37 μs | 94,07% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | 446,93 μs | 5.755,97 μs | 5.309,03 μs | 92,24% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Select scalar CASE matrix | 1.062,03 μs | 8.225,80 μs | 7.163,77 μs | 87,09% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | 214,27 μs | 5.525,73 μs | 5.311,47 μs | 96,12% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| UNION ALL projection | 455,73 μs | 6.459,23 μs | 6.003,50 μs | 92,94% | :white_check_mark: | Complex comparison benchmark for UNION ALL projections. |
+| UNION projection | 524,23 μs | 7.588,43 μs | 7.064,20 μs | 93,09% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Window FIRST_VALUE and LAST_VALUE | 628,27 μs | 164,30 μs | -463,97 μs | -282,39% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | 421,07 μs | 8.937,07 μs | 8.516,00 μs | 95,29% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | 462,77 μs | 6.060,80 μs | 5.598,03 μs | 92,36% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | 435,57 μs | 413,83 μs | -21,73 μs | -5,25% | :x: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | 451,07 μs | 146,10 μs | -304,97 μs | -208,74% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | 1.674,47 μs | 544,90 μs | -1.129,57 μs | -207,3% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | 1.045,03 μs | 299,20 μs | -745,83 μs | -249,28% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | 375,53 μs | 6.685,00 μs | 6.309,47 μs | 94,38% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 1.813,33 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 4.160,37 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 1.188,20 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 1.158,00 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 1.088,00 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 1.057,17 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 903,33 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 1.715,27 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 8.088,87 μs | N/A | - | - | - | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 10.965,67 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 4,20 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 913,17 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
+| Batch insert 10 | 1.792,83 μs | 432.265,50 μs | 430.472,67 μs | 99,59% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 3.961,57 μs | 400.868,73 μs | 396.907,17 μs | 99,01% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 1.127,43 μs | 413.609,60 μs | 412.482,17 μs | 99,73% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 1.122,77 μs | 455.923,13 μs | 454.800,37 μs | 99,75% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 1.057,87 μs | 489.143,23 μs | 488.085,37 μs | 99,78% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 1.076,57 μs | 444.151,32 μs | 443.074,75 μs | 99,76% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 859,23 μs | 508.117,67 μs | 507.258,43 μs | 99,83% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 1.718,23 μs | 478.902,00 μs | 477.183,77 μs | 99,64% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 7.731,37 μs | 2.028.077,73 μs | 2.020.346,37 μs | 99,62% | :white_check_mark: | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 9.739,47 μs | 8.598.128,07 μs | 8.588.388,60 μs | 99,89% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 5,07 μs | 5,20 μs | 0,13 μs | 2,56% | :white_check_mark: | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 915,80 μs | 485.122,30 μs | 484.206,50 μs | 99,81% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 37,03 μs | N/A | - | - | - | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 1.014,70 μs | N/A | - | - | - | Measures deleting one row identified by primary key. |
-| Insert custom start id | 1.170,20 μs | N/A | - | - | - | Measures inserting rows starting from a custom id. |
-| Insert single row | 920,30 μs | N/A | - | - | - | Measures a single-row insert path end-to-end. |
-| Parameter insert single | 905,53 μs | N/A | - | - | - | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | 0,17 μs | N/A | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Row count after insert | 734,50 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 181,87 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 832,33 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 319,90 μs | N/A | - | - | - | Measures point lookup by primary key. |
-| Select join | 372,48 μs | N/A | - | - | - | Measures a representative joined read query across benchmark tables. |
-| Sequence next value | pending | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
-| Stored procedure call | 264,27 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Update by PK | 1.082,77 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
-| Upsert | 1.102,50 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
+| Connection open | 42,73 μs | 110.001,07 μs | 109.958,33 μs | 99,96% | :white_check_mark: | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 1.248,80 μs | 454.772,75 μs | 453.523,95 μs | 99,73% | :white_check_mark: | Measures deleting one row identified by primary key. |
+| Insert custom start id | 1.168,57 μs | 521.614,28 μs | 520.445,72 μs | 99,78% | :white_check_mark: | Measures inserting rows starting from a custom id. |
+| Insert single row | 866,63 μs | 603.684,47 μs | 602.817,83 μs | 99,86% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | 1.058,20 μs | 441.227,53 μs | 440.169,33 μs | 99,76% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert single | 899,18 μs | 450.383,67 μs | 449.484,48 μs | 99,8% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | N/A | N/A | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | 1.394,70 μs | 465.316,03 μs | 463.921,33 μs | 99,7% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | 263,82 μs | 6.474,23 μs | 6.210,42 μs | 95,93% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | 357,13 μs | 6.088,43 μs | 5.731,30 μs | 94,13% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Row count after insert | 770,30 μs | 453.396,90 μs | 452.626,60 μs | 99,83% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 163,47 μs | 6.193,40 μs | 6.029,93 μs | 97,36% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 938,17 μs | 470.888,77 μs | 469.950,60 μs | 99,8% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 192,63 μs | 8.589,43 μs | 8.396,80 μs | 97,76% | :white_check_mark: | Measures point lookup by primary key. |
+| Select join | 340,53 μs | 7.826,10 μs | 7.485,57 μs | 95,65% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
+| Sequence next value | 345,50 μs | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
+| Stored procedure call | 236,23 μs | 0,73 μs | -235,50 μs | -32115,1% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | 2.918,17 μs | 481.530,38 μs | 478.612,22 μs | 99,39% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | 2.488,87 μs | 438.083,90 μs | 435.595,03 μs | 99,43% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | 2.629,40 μs | 415.909,70 μs | 413.280,30 μs | 99,37% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | 1.142,77 μs | 434.947,03 μs | 433.804,27 μs | 99,74% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | 2.202,78 μs | 477.396,07 μs | 475.193,28 μs | 99,54% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | 2.415,37 μs | 474.459,55 μs | 472.044,18 μs | 99,49% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | 1.898,03 μs | 610.587,30 μs | 608.689,27 μs | 99,69% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | 2.311,27 μs | 546.756,53 μs | 544.445,27 μs | 99,58% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | 2.915,70 μs | 664.068,53 μs | 661.152,83 μs | 99,56% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | 1.065,57 μs | 469.046,13 μs | 467.980,57 μs | 99,77% | :white_check_mark: | Measures updating one row identified by primary key. |
+| Upsert | 1.292,53 μs | 588.842,17 μs | 587.549,63 μs | 99,78% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 4,47 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 258,57 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 277,77 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 347,43 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 443,88 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 330,63 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Execute block SQLSTATE 23000 | 969,07 μs | 581.223,77 μs | 580.254,70 μs | 99,83% | :white_check_mark: | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
+| Parse string aggregate within group | 4,33 μs | 3,93 μs | -0,40 μs | -10,17% | :x: | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 285,27 μs | 9.690,97 μs | 9.405,70 μs | 97,06% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 283,90 μs | 9.157,50 μs | 8.873,60 μs | 96,9% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 321,83 μs | 8.481,50 μs | 8.159,67 μs | 96,21% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 365,82 μs | 9.420,07 μs | 9.054,25 μs | 96,12% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 331,57 μs | 8.155,03 μs | 7.823,47 μs | 95,93% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
 | JSON insert cast | N/A | N/A | - | - | - | JSON insert/extract flow including type coercion and cast overhead. |
 | JSON path read | N/A | N/A | - | - | - | Path-oriented JSON extraction with nested traversal. |
 | JSON scalar read | N/A | N/A | - | - | - | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 4,00 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| Parse JSON extract | 6,40 μs | 4,33 μs | -2,07 μs | -47,69% | :x: | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 523,07 μs | N/A | - | - | - | Measures the cost to create the base benchmark schema and required objects. |
-| Create table with FK | 831,03 μs | N/A | - | - | - | Measures the cost to create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | 848,98 μs | N/A | - | - | - | Measures the cost to create the foreign-key tables and insert a referenced row. |
-| Drop table | 556,93 μs | N/A | - | - | - | Measures the cost to drop the benchmark users table created by the DDL workflow. |
+| Create schema | 524,47 μs | 438.351,43 μs | 437.826,97 μs | 99,88% | :white_check_mark: | Measures the cost to create the base benchmark schema and required objects. |
+| Create table with FK | 948,07 μs | 944.091,40 μs | 943.143,33 μs | 99,9% | :white_check_mark: | Measures the cost to create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | 954,77 μs | 994.309,53 μs | 993.354,77 μs | 99,9% | :white_check_mark: | Measures the cost to create the foreign-key tables and insert a referenced row. |
+| Drop table | 518,57 μs | 479.623,28 μs | 479.104,72 μs | 99,89% | :white_check_mark: | Measures the cost to drop the benchmark users table created by the DDL workflow. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 154,23 μs | N/A | - | - | - | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 164,70 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 199,87 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 211,90 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 121,68 μs | N/A | - | - | - | Predicate evaluation with current time function. |
+| Date scalar | 174,63 μs | 10.283,37 μs | 10.108,73 μs | 98,3% | :white_check_mark: | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 154,50 μs | 6.781,00 μs | 6.626,50 μs | 97,72% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 233,37 μs | 6.052,80 μs | 5.819,43 μs | 96,14% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 187,93 μs | 5.663,27 μs | 5.475,33 μs | 96,68% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 96,70 μs | 6.234,73 μs | 6.138,03 μs | 98,45% | :white_check_mark: | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 1.077,47 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 57,07 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 1.132,27 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 56,83 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 992,43 μs | N/A | - | - | - | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 1.092,02 μs | N/A | - | - | - | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 1.168,87 μs | 518.415,13 μs | 517.246,27 μs | 99,77% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 76,90 μs | 5.656,83 μs | 5.579,93 μs | 98,64% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 1.046,50 μs | 615.943,43 μs | 614.896,93 μs | 99,83% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 35,90 μs | 5.781,07 μs | 5.745,17 μs | 99,38% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 931,90 μs | 498.882,98 μs | 497.951,08 μs | 99,81% | :white_check_mark: | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 1.052,57 μs | 474.654,67 μs | 473.602,10 μs | 99,78% | :white_check_mark: | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Firebird_DbSqlLikeMem_Benchmarks-report.html
@@ -901,8 +1013,12 @@ Source files:
 | Delete by PK | 648,23 μs | 539.764,32 μs | 539.116,08 μs | 99,88% | :white_check_mark: | Measures deleting one row identified by primary key. |
 | Insert custom start id | 797,63 μs | 532.863,97 μs | 532.066,33 μs | 99,85% | :white_check_mark: | Measures inserting rows starting from a custom id. |
 | Insert single row | 949,53 μs | 444.264,13 μs | 443.314,60 μs | 99,79% | :white_check_mark: | Measures a single-row insert path end-to-end. |
+| Parameter date and currency matrix | N/A | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
 | Parameter insert single | 856,27 μs | 537.064,23 μs | 536.207,97 μs | 99,84% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
 | Parameter projection | 1.607,73 μs | 534.831,17 μs | 533.223,43 μs | 99,7% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | N/A | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | N/A | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
 | Row count after insert | 543,47 μs | 559.506,10 μs | 558.962,63 μs | 99,9% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
 | Row count after select | 194,83 μs | 2.377,87 μs | 2.183,03 μs | 91,81% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
 | Row count after update | 483,83 μs | 574.202,15 μs | 573.718,32 μs | 99,92% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
@@ -910,9 +1026,19 @@ Source files:
 | Select join | 341,30 μs | 1.431,20 μs | 1.089,90 μs | 76,15% | :white_check_mark: | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | 109,47 μs | 2.713,27 μs | 2.603,80 μs | 95,97% | :white_check_mark: | Measures obtaining the next value from a database sequence or equivalent. |
 | Stored procedure call | 317,02 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | N/A | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | N/A | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | N/A | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | N/A | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | N/A | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | N/A | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field text case matrix | N/A | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | N/A | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
 | Update by PK | 921,40 μs | 558.224,83 μs | 557.303,43 μs | 99,83% | :white_check_mark: | Measures updating one row identified by primary key. |
 | Upsert | 1.074,32 μs | 572.176,10 μs | 571.101,78 μs | 99,81% | :white_check_mark: | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
+| Execute block SQLSTATE 23000 | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
 | Parse string aggregate within group | 8,32 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
 | String aggregate | 472,90 μs | 1.234,77 μs | 761,87 μs | 61,7% | :white_check_mark: | Measures provider string aggregation with default ordering/shape. |
 | String aggregate custom separator | 451,07 μs | 1.370,60 μs | 919,53 μs | 67,09% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
