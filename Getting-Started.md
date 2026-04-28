@@ -56,7 +56,7 @@ For maintainer-specific release steps, see `docs/publishing.md`.
 
 ## Understand the target frameworks
 
-Production packages follow the central production targets from `src/Directory.Build.props`:
+Production packages follow the central production targets from `src/code/Directory.Build.props`:
 
 - `net462`
 - `netstandard2.0`

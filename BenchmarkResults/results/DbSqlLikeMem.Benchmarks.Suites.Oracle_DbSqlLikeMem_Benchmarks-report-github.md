@@ -1,148 +1,149 @@
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8117/25H2/2025Update/HudsonValley2)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8246/25H2/2025Update/HudsonValley2)
 Intel Core Ultra 9 285H 2.90GHz, 1 CPU, 16 logical and 16 physical cores
-.NET SDK 10.0.201
-  [Host] : .NET 8.0.25 (8.0.25, 8.0.2526.11203), X64 RyuJIT x86-64-v3
+.NET SDK 10.0.202
+  [Host] : .NET 8.0.26 (8.0.26, 8.0.2626.16921), X64 RyuJIT x86-64-v3
 
-Job=InProcess-PreProvisioned  Toolchain=InProcessNoEmitToolchain  IterationCount=3  
-LaunchCount=1  RunStrategy=Throughput  WarmupCount=1  
+Job=InProcess-PreProvisioned  Toolchain=InProcessNoEmitToolchain  InvocationCount=1  
+IterationCount=3  LaunchCount=1  RunStrategy=Throughput  
+UnrollFactor=1  WarmupCount=1  
 
 ```
-| Method                            | Mean [μs]      | Error [μs]     | StdDev [μs]   | Median [μs]    | Gen0     | Gen1     | Allocated [B] |
-|---------------------------------- |---------------:|---------------:|--------------:|---------------:|---------:|---------:|--------------:|
-| CteSimple                         |     10.8186 μs |     74.6096 μs |     4.0896 μs |     12.5698 μs |   0.5875 |        - |        7416 B |
-| WindowRowNumber                   |    180.8523 μs |    497.3833 μs |    27.2633 μs |    173.2165 μs |   6.2256 |   0.9766 |       83160 B |
-| WindowLag                         |    187.7547 μs |  1,009.2108 μs |    55.3182 μs |    171.5741 μs |   6.2256 |   0.9766 |       82256 B |
-| WindowLead                        |    188.0388 μs |    572.1987 μs |    31.3641 μs |    180.9131 μs |   6.5918 |   1.0986 |       87336 B |
-| WindowRankDenseRank               |    355.0791 μs |  3,960.3996 μs |   217.0829 μs |    243.8265 μs |  11.2305 |   0.7324 |      143827 B |
-| WindowFirstLastValue              |    208.6794 μs |    574.0414 μs |    31.4651 μs |    195.5894 μs |  11.7188 |   0.7324 |      149926 B |
-| WindowNtile                       |    267.0783 μs |  1,689.4428 μs |    92.6041 μs |    262.4347 μs |   8.5449 |   0.4883 |      110178 B |
-| WindowPercentRankCumeDist         |    304.4835 μs |    690.3997 μs |    37.8431 μs |    325.0848 μs |  12.6953 |   0.9766 |      162060 B |
-| WindowNthValue                    |    145.0175 μs |    263.3534 μs |    14.4353 μs |    141.7575 μs |   9.7656 |   0.4883 |      122620 B |
-| SelectExistsPredicate             |    151.6765 μs |    509.5840 μs |    27.9320 μs |    139.3172 μs |   8.6670 |   1.2207 |      115616 B |
-| SelectNotExistsPredicate          |    159.6301 μs |    816.7031 μs |    44.7663 μs |    151.8395 μs |   8.7891 |   1.2207 |      117120 B |
-| SelectLeftJoinAntiJoin            |    334.9184 μs |  1,578.9474 μs |    86.5474 μs |    346.9818 μs |  16.6016 |   1.4648 |      219498 B |
-| SelectCorrelatedCount             |    177.2057 μs |    678.3686 μs |    37.1837 μs |    177.8539 μs |   9.6436 |   1.2207 |      123554 B |
-| SelectScalarCaseMatrix            |    407.2673 μs |  2,969.2392 μs |   162.7540 μs |    325.8804 μs |  21.4844 |   1.9531 |      272594 B |
-| GroupByHaving                     |    314.8325 μs |  1,330.6271 μs |    72.9362 μs |    288.5419 μs |  17.8223 |   1.2207 |      225928 B |
-| UnionAllProjection                |     91.6171 μs |     32.0415 μs |     1.7563 μs |     90.8087 μs |   5.2490 |   1.0986 |       67296 B |
-| UnionDistinctProjection           |    323.6328 μs |  1,357.6562 μs |    74.4177 μs |    302.0893 μs |  10.0098 |   2.1973 |      130792 B |
-| DistinctProjection                |    113.0062 μs |  1,338.5810 μs |    73.3721 μs |     74.4392 μs |   5.2490 |   1.0986 |       69464 B |
-| MultiJoinAggregate                |    218.3875 μs |     20.0054 μs |     1.0966 μs |    218.4096 μs |  15.6250 |   1.4648 |      207657 B |
-| SelectScalarSubquery              |     79.6958 μs |    383.1967 μs |    21.0043 μs |     83.7583 μs |   2.8687 |   0.7324 |       44416 B |
-| SelectInSubquery                  |    143.9217 μs |    215.3923 μs |    11.8064 μs |    141.1009 μs |  10.7422 |   1.2207 |      138181 B |
-| SelectNotInSubquery               |    185.5617 μs |    240.5141 μs |    13.1834 μs |    190.5320 μs |  10.7422 |   1.2207 |      139333 B |
-| SelectBetweenLikeOrderByMatrix    |    120.0847 μs |    341.8150 μs |    18.7360 μs |    118.8337 μs |   7.2021 |   0.4883 |       90946 B |
-| CrossApplyProjection              |    257.9813 μs |    124.0037 μs |     6.7971 μs |    256.9765 μs |  22.9492 |   1.4648 |      291462 B |
-| OuterApplyProjection              |    296.5594 μs |    562.1519 μs |    30.8134 μs |    283.7449 μs |  23.4375 |   1.4648 |      296534 B |
-| PagedNameProjection               |     75.0655 μs |     25.0497 μs |     1.3731 μs |     75.5111 μs |   5.9814 |   0.4883 |       76466 B |
-| ParseSimpleSelect                 |      0.2447 μs |      0.0987 μs |     0.0054 μs |      0.2478 μs |   0.0286 |        - |         360 B |
-| ParseComplexJoin                  |      1.0190 μs |      0.8758 μs |     0.0480 μs |      1.0325 μs |   0.1736 |        - |        2184 B |
-| ParseInsertReturning              |      0.5803 μs |      0.4195 μs |     0.0230 μs |      0.5795 μs |   0.0820 |        - |        1040 B |
-| ParseOnConflictDoUpdate           |      1.1269 μs |     10.3596 μs |     0.5678 μs |      0.8096 μs |   0.1287 |        - |        1616 B |
-| ParseAutoDialectTopLimitFetch     |      0.4112 μs |      0.3862 μs |     0.0212 μs |      0.4096 μs |   0.0515 |        - |         648 B |
-| PivotCount                        |    109.7070 μs |    995.7661 μs |    54.5813 μs |     78.7400 μs |   4.6387 |   0.9766 |       62864 B |
-| ReturningInsert                   |     96.8375 μs |    486.0651 μs |    26.6429 μs |     86.9043 μs |   2.5024 |   0.4883 |       37257 B |
-| ReturningUpdate                   |    374.0729 μs |  2,114.2315 μs |   115.8882 μs |    375.4047 μs |  10.2539 |   0.2441 |      129264 B |
-| MergeBasic                        |    483.8845 μs |  5,866.3789 μs |   321.5560 μs |    333.5095 μs |  18.5547 |   0.4883 |      234161 B |
-| PartitionPruningSelect            |    142.7944 μs |    100.3294 μs |     5.4994 μs |    144.5922 μs |  12.6953 |   1.2207 |      163720 B |
-| InsertBatch10                     |    668.2242 μs |  4,845.7837 μs |   265.6138 μs |    659.8774 μs |  13.6719 |   3.4180 |      288833 B |
-| BatchInsert10                     |    369.3830 μs |  1,970.3239 μs |   108.0001 μs |    342.7267 μs |   9.2773 |   0.2441 |      119256 B |
-| BatchInsert100                    |  1,898.6142 μs |    406.9951 μs |    22.3088 μs |  1,898.6835 μs |  76.1719 |  23.4375 |      965809 B |
-| BatchMixedReadWrite               |    308.9045 μs |    896.2631 μs |    49.1272 μs |    337.1102 μs |  10.7422 |   0.4883 |      140017 B |
-| BatchScalar                       |    204.2100 μs |  1,012.5473 μs |    55.5011 μs |    200.6101 μs |   8.0566 |   0.2441 |      103512 B |
-| BatchNonQuery                     |    384.1433 μs |    922.0571 μs |    50.5411 μs |    395.4130 μs |  11.2305 |   0.2441 |      141392 B |
-| BatchReaderMultiResult            |    195.2612 μs |    458.3859 μs |    25.1257 μs |    192.9560 μs |   8.1787 |   0.2441 |      103512 B |
-| BatchTransactionControl           |    149.9883 μs |    229.3928 μs |    12.5738 μs |    154.6597 μs |   9.5215 |   0.2441 |      121688 B |
-| ParseMultiStatementBatch          |      1.0478 μs |      2.6553 μs |     0.1455 μs |      0.9773 μs |   0.1965 |        - |        2488 B |
-| RowCountInBatch                   |    140.2890 μs |    196.7442 μs |    10.7842 μs |    143.5228 μs |   4.6387 |        - |       58320 B |
-| ConnectionOpen                    |     41.7595 μs |     35.4751 μs |     1.9445 μs |     41.9685 μs |   7.3242 |   1.0986 |       92074 B |
-| CreateSchema                      |    118.7142 μs |    160.7521 μs |     8.8114 μs |    121.4168 μs |   6.7139 |   0.2441 |       84824 B |
-| InsertSingle                      |     58.0824 μs |    112.9627 μs |     6.1919 μs |     58.4268 μs |   2.4414 |   0.4883 |       37200 B |
-| InsertCustomStartId               |    525.6308 μs |  2,073.6177 μs |   113.6620 μs |    535.1691 μs |  22.9492 |   0.9766 |      288057 B |
-| InsertBatch100                    |  7,006.9726 μs | 45,590.2336 μs | 2,498.9546 μs |  5,888.2322 μs | 117.1875 |  31.2500 |     2865137 B |
-| InsertBatch100Parallel            | 19,263.2083 μs | 42,509.4078 μs | 2,330.0841 μs | 18,642.2313 μs | 265.6250 | 187.5000 |    11950419 B |
-| SelectByPk                        |     54.0910 μs |     54.4283 μs |     2.9834 μs |     54.7839 μs |   2.7466 |   0.6714 |       45512 B |
-| SelectJoin                        |    320.4588 μs |  1,467.6401 μs |    80.4463 μs |    354.7250 μs |   7.0801 |   1.2207 |      107492 B |
-| UpdateByPk                        |    192.8707 μs |    256.8782 μs |    14.0804 μs |    185.4539 μs |  10.2539 |   0.2441 |      129264 B |
-| UpdateDeleteRoundTrip             |    488.7676 μs |  5,226.8812 μs |   286.5030 μs |    333.3454 μs |  15.6250 |   0.4883 |      199345 B |
-| DeleteByPk                        |     93.3647 μs |    178.3613 μs |     9.7766 μs |     89.0628 μs |   5.6152 |   0.1221 |       70448 B |
-| ParameterProjection               |    308.3212 μs |  2,247.3211 μs |   123.1833 μs |    290.2563 μs |  12.2070 |   0.7324 |      155910 B |
-| ParameterInsertSingle             |     52.8996 μs |    421.8478 μs |    23.1229 μs |     40.8073 μs |   1.3428 |   0.3357 |       23536 B |
-| ParameterSelectByNameMatrix       |  1,876.8827 μs |  7,628.3200 μs |   418.1340 μs |  1,747.5455 μs |   3.9063 |        - |       57598 B |
-| ParameterSelectByIdMatrix         |  1,950.6851 μs |  1,871.9867 μs |   102.6099 μs |  1,986.6159 μs |   3.9063 |        - |       57499 B |
-| ParameterRoundTripMatrix          |    623.0465 μs |    675.8812 μs |    37.0473 μs |    628.8651 μs |  21.4844 |   0.9766 |      271892 B |
-| ParameterTypeMatrix               |    166.8411 μs |    279.4858 μs |    15.3196 μs |    161.8191 μs |   9.7656 |   0.4883 |      125525 B |
-| ParameterDateCurrencyMatrix       |     38.8827 μs |     27.0102 μs |     1.4805 μs |     38.6504 μs |   3.1738 |   0.0610 |       39834 B |
-| TypedFieldStorageMatrix           |  1,523.6686 μs |  2,495.9549 μs |   136.8117 μs |  1,521.5422 μs |  54.6875 |   3.9063 |      690110 B |
-| TypedFieldFunctionMatrix          |  1,182.5956 μs |  3,444.3620 μs |   188.7971 μs |  1,156.7012 μs |  41.0156 |   1.9531 |      521653 B |
-| TypedFieldCalculationMatrix       |  1,248.1132 μs |  2,481.8569 μs |   136.0389 μs |  1,202.4668 μs |  42.9688 |   1.9531 |      553477 B |
-| TypedFieldAndFunctionBlend        |  2,084.6829 μs |  2,041.6719 μs |   111.9109 μs |  2,026.7418 μs |  74.2188 |   3.9063 |      947228 B |
-| TypedFieldCompoundPredicateMatrix |  1,652.3709 μs | 10,367.8277 μs |   568.2956 μs |  1,355.0947 μs |  28.3203 |   0.9766 |      362305 B |
-| TypedFieldCastCalculationMatrix   |  2,887.1137 μs |  8,208.3113 μs |   449.9252 μs |  3,059.3877 μs |  44.9219 |   1.9531 |      579132 B |
-| TypedFieldNullComparisonMatrix    |  2,100.6476 μs | 24,973.2283 μs | 1,368.8669 μs |  1,408.0623 μs |  46.8750 |   1.9531 |      590126 B |
-| TypedFieldTextLengthMatrix        |  1,096.2516 μs |    463.4265 μs |    25.4020 μs |  1,090.1686 μs |  46.8750 |   1.9531 |      602406 B |
-| TypedFieldTextCaseMatrix          |  2,011.7190 μs | 12,701.9985 μs |   696.2394 μs |  1,977.9976 μs |  44.9219 |   1.9531 |      576293 B |
-| TypedFieldPredicateMatrix         |  1,774.0418 μs | 11,404.6324 μs |   625.1264 μs |  1,699.2916 μs |  38.0859 |   1.9531 |      488362 B |
-| StoredProcedureCall               |     14.9351 μs |    160.1320 μs |     8.7774 μs |     10.4547 μs |   0.2747 |        - |        3488 B |
-| RowCountAfterInsert               |     78.1901 μs |    790.2511 μs |    43.3163 μs |     65.7131 μs |   1.2207 |   0.3052 |       27617 B |
-| RowCountAfterUpdate               |    219.6127 μs |  1,667.9840 μs |    91.4278 μs |    170.5027 μs |   6.5918 |   0.1221 |       84072 B |
-| RowCountAfterSelect               |     47.1403 μs |    237.9024 μs |    13.0402 μs |     41.9455 μs |   3.6926 |   0.2441 |       46681 B |
-| ExecutionPlan                     |     77.9826 μs |    436.3394 μs |    23.9172 μs |     84.8951 μs |   2.7466 |   0.6714 |       45536 B |
-| ExecutionPlanSelect               |     62.9674 μs |     35.0452 μs |     1.9209 μs |     62.2912 μs |   2.7466 |   0.6714 |       45536 B |
-| ExecutionPlanJoin                 |    111.0293 μs |    135.9903 μs |     7.4541 μs |    107.7089 μs |   6.1035 |   0.9766 |       83748 B |
-| ExecutionPlanDml                  |     44.8630 μs |     22.2311 μs |     1.2186 μs |     45.3338 μs |   1.2207 |   0.3052 |       27585 B |
-| DebugTraceSelect                  |    124.1534 μs |    333.3690 μs |    18.2731 μs |    130.2939 μs |   2.8076 |   0.7324 |       45768 B |
-| DebugTraceBatch                   |    136.7951 μs |    674.8321 μs |    36.9898 μs |    124.6877 μs |   2.5635 |   0.6104 |       55993 B |
-| DebugTraceJson                    |      0.7608 μs |      2.7785 μs |     0.1523 μs |      0.7332 μs |   0.0367 |        - |         464 B |
-| LastExecutionPlansHistory         |     85.8792 μs |    241.0255 μs |    13.2114 μs |     83.0881 μs |   3.9063 |   0.8545 |       55288 B |
-| Upsert                            |    275.0696 μs |    350.7407 μs |    19.2253 μs |    268.4413 μs |  18.5547 |   0.4883 |      234160 B |
-| StringAggregate                   |    391.4627 μs |  2,550.1295 μs |   139.7812 μs |    353.9896 μs |   8.3008 |   1.2207 |      109408 B |
-| DateScalar                        |     10.9105 μs |     57.7320 μs |     3.1645 μs |     10.0230 μs |   0.6561 |        - |        8240 B |
-| StringAggregateOrdered            |    275.5594 μs |  3,094.3592 μs |   169.6123 μs |    191.1364 μs |   8.5449 |   1.2207 |      109408 B |
-| StringAggregateDistinct           |    181.7456 μs |    276.7331 μs |    15.1687 μs |    174.3731 μs |   9.2773 |   1.2207 |      120352 B |
-| StringAggregateCustomSeparator    |    235.2319 μs |  2,017.6312 μs |   110.5932 μs |    172.0645 μs |   7.8125 |   1.2207 |      102952 B |
-| StringAggregateLargeGroup         |    399.8659 μs |    407.5021 μs |    22.3366 μs |    411.9212 μs |  27.3438 |   1.9531 |      349457 B |
-| ParseStringAggregateWithinGroup   |      0.4827 μs |      0.4116 μs |     0.0226 μs |      0.4819 μs |   0.0906 |        - |        1144 B |
-| SequenceNextValue                 |     43.1667 μs |    140.7585 μs |     7.7155 μs |     41.4926 μs |   0.9460 |        - |       12032 B |
-| JsonScalarRead                    |     19.4957 μs |     12.2964 μs |     0.6740 μs |     19.8697 μs |   1.0986 |        - |       13920 B |
-| JsonPathRead                      |     31.0345 μs |      2.7097 μs |     0.1485 μs |     30.9503 μs |   1.1597 |        - |       14616 B |
-| JsonTypedFieldMatrix              |  1,023.7889 μs |    705.9153 μs |    38.6936 μs |  1,008.0033 μs |  41.0156 |   1.9531 |      527045 B |
-| ParseJsonExtract                  |      0.5072 μs |      1.4786 μs |     0.0810 μs |      0.5275 μs |   0.0634 |        - |         800 B |
-| JsonInsertCast                    |     20.2349 μs |      4.8782 μs |     0.2674 μs |     20.0912 μs |   1.1292 |        - |       14304 B |
-| CreateTableWithFK                 |    196.7008 μs |    264.6855 μs |    14.5083 μs |    199.8829 μs |  11.4746 |   0.4883 |      146936 B |
-| CreateTableWithFKInsert           |    692.7191 μs |  2,871.4739 μs |   157.3952 μs |    630.9003 μs |  23.4375 |   2.4414 |      298710 B |
-| DropTable                         |    803.7057 μs |  1,769.3680 μs |    96.9850 μs |    760.4570 μs |   6.8359 |        - |       90577 B |
-| TempTableCreateAndUse             |    662.0424 μs |    183.2109 μs |    10.0424 μs |    665.9213 μs |  24.4141 |  11.7188 |      318041 B |
-| TempTableCrossConnectionIsolation |    309.8701 μs |    701.3074 μs |    38.4410 μs |    288.8873 μs |  18.5547 |   6.3477 |      238107 B |
-| ResetVolatileData                 |     55.2289 μs |     56.6778 μs |     3.1067 μs |     54.5376 μs |   7.3242 |   1.0376 |       92153 B |
-| ResetAllVolatileData              |     50.6064 μs |     63.1475 μs |     3.4613 μs |     49.0527 μs |   7.3242 |   1.0986 |       92235 B |
-| ConnectionReopenAfterClose        |     76.7652 μs |    586.9051 μs |    32.1703 μs |     69.4930 μs |   7.3242 |   1.2207 |       92228 B |
-| FluentSchemaBuild                 |      0.0430 μs |      0.1345 μs |     0.0074 μs |      0.0416 μs |   0.0172 |        - |         216 B |
-| FluentSeed100                     |      7.1784 μs |     63.5167 μs |     3.4816 μs |      5.2136 μs |   0.6332 |   0.0153 |        8040 B |
-| FluentSeed1000                    |     51.2723 μs |     31.9875 μs |     1.7533 μs |     51.5031 μs |   6.3477 |   1.1597 |       80040 B |
-| FluentScenarioCompose             |      1.2916 μs |      2.8215 μs |     0.1547 μs |      1.2126 μs |   0.1049 |        - |        1320 B |
-| SchemaSnapshotExport              |      1.0266 μs |      0.5924 μs |     0.0325 μs |      1.0111 μs |   0.1488 |        - |        1872 B |
-| SchemaSnapshotToJson              |      0.2875 μs |      0.4708 μs |     0.0258 μs |      0.2789 μs |   0.0153 |        - |         192 B |
-| SchemaSnapshotLoadJson            |      1.0944 μs |      7.9784 μs |     0.4373 μs |      0.8566 μs |   0.0315 |        - |         400 B |
-| SchemaSnapshotApply               |      1.2234 μs |      2.1867 μs |     0.1199 μs |      1.2198 μs |   0.1488 |        - |        1872 B |
-| SchemaSnapshotRoundTrip           |      3.8734 μs |      7.7380 μs |     0.4241 μs |      4.0132 μs |   0.2823 |        - |        3600 B |
-| SchemaSnapshotCompare             |     10.6118 μs |     24.8322 μs |     1.3611 μs |     11.0354 μs |   0.5798 |        - |        7296 B |
-| TemporalCurrentTimestamp          |     10.7951 μs |     46.4788 μs |     2.5477 μs |      9.8614 μs |   0.6561 |        - |        8240 B |
-| TemporalDateAdd                   |     94.5253 μs |    364.4834 μs |    19.9786 μs |     86.7576 μs |   2.3804 |   0.4272 |       36632 B |
-| TemporalNowWhere                  |     26.1229 μs |    224.4350 μs |    12.3020 μs |     19.4012 μs |   1.1292 |        - |       14496 B |
-| TemporalNowOrderBy                |     88.6918 μs |    398.1709 μs |    21.8251 μs |     79.5834 μs |   3.9673 |   0.9155 |       56880 B |
-| TemporalFieldMatrix               |    920.2111 μs |    997.3569 μs |    54.6685 μs |    929.8148 μs |  41.0156 |   1.9531 |      527628 B |
-| TemporalComparisonMatrix          |  1,725.5402 μs | 13,650.8157 μs |   748.2473 μs |  1,471.3198 μs |  38.0859 |   1.9531 |      484322 B |
-| TemporalArithmeticMatrix          |  1,408.1873 μs |  7,835.5907 μs |   429.4952 μs |  1,509.4639 μs |  42.9688 |   2.9297 |      543771 B |
-| TransactionCommit                 |    182.0355 μs |  2,040.9360 μs |   111.8706 μs |    137.0575 μs |   5.6152 |   0.1221 |       71544 B |
-| TransactionRollback               |     76.7758 μs |    861.1984 μs |    47.2052 μs |     52.4943 μs |   2.7466 |        - |       35168 B |
-| TransactionalUpdateDeleteCommit   |    259.9604 μs |    178.6334 μs |     9.7915 μs |    259.1682 μs |  16.1133 |   0.4883 |      203305 B |
-| ParameterTransactionCommit        |    840.0922 μs |  1,342.9973 μs |    73.6142 μs |    812.4407 μs |  28.3203 |   0.9766 |      356072 B |
-| ParameterTransactionRollback      |    258.3460 μs |    191.6410 μs |    10.5045 μs |    259.7843 μs |   8.7891 |        - |      113299 B |
-| SavepointCreate                   |      2.6890 μs |      2.7866 μs |     0.1527 μs |      2.6304 μs |   0.1984 |        - |        2528 B |
-| RollbackToSavepoint               |    160.6850 μs |     92.7033 μs |     5.0814 μs |    158.7641 μs |   8.0566 |        - |      101928 B |
-| ReleaseSavepoint                  |      0.0096 μs |      0.0160 μs |     0.0009 μs |      0.0094 μs |        - |        - |             - |
-| NestedSavepointFlow               |    338.0749 μs |  3,481.0714 μs |   190.8093 μs |    235.6525 μs |  13.1836 |   0.2441 |      165880 B |
-| TempTableRollback                 |    313.0906 μs |  2,221.2206 μs |   121.7526 μs |    330.0604 μs |  12.4512 |   4.8828 |      159085 B |
+| Method                            | Mean [μs]    | Error [μs]   | StdDev [μs] | Median [μs]  | Allocated [B] |
+|---------------------------------- |-------------:|-------------:|------------:|-------------:|--------------:|
+| CteSimple                         |   349.733 μs |   413.647 μs |  22.6734 μs |   337.400 μs |       59352 B |
+| WindowRowNumber                   |   557.700 μs |   500.942 μs |  27.4583 μs |   565.100 μs |       75512 B |
+| WindowLag                         |   425.967 μs |   946.187 μs |  51.8637 μs |   413.900 μs |       87064 B |
+| WindowLead                        |   501.533 μs |   344.967 μs |  18.9088 μs |   512.300 μs |       85752 B |
+| WindowRankDenseRank               | 1,218.817 μs | 1,154.867 μs |  63.3022 μs | 1,251.550 μs |      211456 B |
+| WindowFirstLastValue              |   461.917 μs |   574.061 μs |  31.4662 μs |   450.250 μs |      147800 B |
+| WindowNtile                       |   541.983 μs | 2,815.248 μs | 154.3133 μs |   602.150 μs |      109976 B |
+| WindowPercentRankCumeDist         |   580.800 μs | 1,499.595 μs |  82.1979 μs |   552.100 μs |      161440 B |
+| WindowNthValue                    |   549.467 μs | 1,276.979 μs |  69.9955 μs |   517.000 μs |      121856 B |
+| SelectExistsPredicate             |   556.500 μs |   274.099 μs |  15.0243 μs |   553.200 μs |      152392 B |
+| SelectNotExistsPredicate          |   473.800 μs | 1,625.348 μs |  89.0908 μs |   487.900 μs |      144488 B |
+| SelectLeftJoinAntiJoin            |   638.600 μs |   889.199 μs |  48.7400 μs |   613.100 μs |      224128 B |
+| SelectCorrelatedCount             |   614.183 μs | 1,720.201 μs |  94.2900 μs |   657.250 μs |      204384 B |
+| SelectScalarCaseMatrix            |   691.333 μs | 2,043.313 μs | 112.0009 μs |   748.300 μs |      398624 B |
+| GroupByHaving                     |   661.883 μs | 1,649.834 μs |  90.4330 μs |   641.250 μs |      223440 B |
+| UnionAllProjection                |   394.533 μs | 1,301.245 μs |  71.3256 μs |   387.300 μs |       99456 B |
+| UnionDistinctProjection           |   498.000 μs | 1,443.286 μs |  79.1114 μs |   525.100 μs |      124648 B |
+| DistinctProjection                |   448.500 μs |   502.455 μs |  27.5412 μs |   456.300 μs |       64080 B |
+| MultiJoinAggregate                |   793.867 μs | 3,023.296 μs | 165.7171 μs |   748.300 μs |      286456 B |
+| SelectScalarSubquery              |   308.833 μs |   540.289 μs |  29.6151 μs |   301.900 μs |       52016 B |
+| SelectInSubquery                  |   547.333 μs | 1,985.372 μs | 108.8249 μs |   607.900 μs |      128024 B |
+| SelectNotInSubquery               |   463.067 μs |   743.888 μs |  40.7750 μs |   446.600 μs |      130168 B |
+| SelectBetweenLikeOrderByMatrix    |   551.733 μs | 1,300.295 μs |  71.2736 μs |   514.700 μs |       92472 B |
+| CrossApplyProjection              |   628.533 μs |   797.535 μs |  43.7156 μs |   607.400 μs |      312944 B |
+| OuterApplyProjection              |   580.983 μs | 1,415.779 μs |  77.6036 μs |   581.850 μs |      338368 B |
+| PagedNameProjection               |   398.283 μs |   562.210 μs |  30.8166 μs |   383.050 μs |       81096 B |
+| ParseSimpleSelect                 |     9.717 μs |    44.997 μs |   2.4664 μs |     8.550 μs |         360 B |
+| ParseComplexJoin                  |    11.233 μs |   110.074 μs |   6.0335 μs |     7.800 μs |        2184 B |
+| ParseInsertReturning              |    15.783 μs |    13.448 μs |   0.7371 μs |    16.050 μs |        2336 B |
+| ParseOnConflictDoUpdate           |    14.133 μs |    75.339 μs |   4.1296 μs |    16.000 μs |        2912 B |
+| ParseAutoDialectTopLimitFetch     |     9.100 μs |    31.121 μs |   1.7059 μs |     8.600 μs |         648 B |
+| PivotCount                        |   426.967 μs |   231.604 μs |  12.6950 μs |   420.400 μs |       61544 B |
+| ReturningInsert                   |   698.183 μs | 2,210.326 μs | 121.1555 μs |   727.850 μs |      261216 B |
+| ReturningUpdate                   |   654.900 μs | 1,713.282 μs |  93.9108 μs |   628.800 μs |      304256 B |
+| MergeBasic                        | 1,278.500 μs | 2,679.382 μs | 146.8660 μs | 1,281.000 μs |      440224 B |
+| PartitionPruningSelect            |   369.833 μs | 1,302.957 μs |  71.4195 μs |   350.600 μs |      139128 B |
+| InsertBatch10                     |   860.100 μs |   963.773 μs |  52.8276 μs |   829.700 μs |      504944 B |
+| BatchInsert10                     |   680.333 μs |   757.333 μs |  41.5120 μs |   704.100 μs |      285408 B |
+| BatchInsert100                    |   845.267 μs | 1,528.609 μs |  83.7882 μs |   868.900 μs |      915320 B |
+| BatchMixedReadWrite               |   887.933 μs | 1,454.226 μs |  79.7111 μs |   910.400 μs |      307528 B |
+| BatchScalar                       |   784.483 μs | 2,416.258 μs | 132.4432 μs |   833.350 μs |      294048 B |
+| BatchNonQuery                     |   666.917 μs |   612.300 μs |  33.5622 μs |   650.250 μs |      288920 B |
+| BatchReaderMultiResult            |   760.200 μs |   543.856 μs |  29.8106 μs |   769.300 μs |      291080 B |
+| BatchTransactionControl           |   482.667 μs |   818.817 μs |  44.8821 μs |   471.100 μs |      232664 B |
+| ParseMultiStatementBatch          |    17.400 μs |   113.243 μs |   6.2073 μs |    20.100 μs |        2488 B |
+| RowCountInBatch                   |   681.517 μs |   367.081 μs |  20.1210 μs |   685.650 μs |      242144 B |
+| ConnectionOpen                    |    58.500 μs |   308.092 μs |  16.8876 μs |    48.800 μs |       19688 B |
+| CreateSchema                      |   382.617 μs |   671.176 μs |  36.7894 μs |   370.850 μs |      159080 B |
+| InsertSingle                      |   773.983 μs | 1,287.676 μs |  70.5819 μs |   752.350 μs |      260544 B |
+| InsertCustomStartId               |   776.467 μs | 2,245.796 μs | 123.0996 μs |   834.300 μs |      355040 B |
+| InsertBatch100                    | 2,513.167 μs | 7,858.786 μs | 430.7666 μs | 2,295.900 μs |     2969072 B |
+| InsertBatch100Parallel            | 3,154.767 μs | 3,887.262 μs | 213.0739 μs | 3,058.400 μs |     4948736 B |
+| SelectByPk                        |   251.467 μs | 1,334.117 μs |  73.1274 μs |   238.800 μs |       47304 B |
+| SelectJoin                        |   625.317 μs |   372.531 μs |  20.4197 μs |   636.450 μs |      107688 B |
+| UpdateByPk                        |   774.267 μs |   362.276 μs |  19.8576 μs |   774.900 μs |      304256 B |
+| UpdateDeleteRoundTrip             |   920.200 μs | 1,723.271 μs |  94.4583 μs |   908.900 μs |      334072 B |
+| DeleteByPk                        |   755.483 μs |   984.954 μs |  53.9886 μs |   762.950 μs |      297696 B |
+| ParameterProjection               |   835.050 μs | 1,081.080 μs |  59.2577 μs |   833.950 μs |      306616 B |
+| ParameterInsertSingle             | 1,014.783 μs | 1,035.100 μs |  56.7373 μs | 1,007.650 μs |      271648 B |
+| ParameterSelectByNameMatrix       |   506.917 μs | 1,260.891 μs |  69.1137 μs |   517.950 μs |       79704 B |
+| ParameterSelectByIdMatrix         |   347.833 μs |   971.903 μs |  53.2733 μs |   354.600 μs |       54584 B |
+| ParameterRoundTripMatrix          | 1,294.783 μs | 1,411.938 μs |  77.3931 μs | 1,282.850 μs |      345376 B |
+| ParameterTypeMatrix               |   887.033 μs | 2,628.928 μs | 144.1004 μs |   846.000 μs |      333040 B |
+| ParameterDateCurrencyMatrix       |   973.000 μs | 1,176.335 μs |  64.4789 μs | 1,002.100 μs |      235632 B |
+| TypedFieldStorageMatrix           | 1,951.100 μs | 4,045.916 μs | 221.7703 μs | 2,057.300 μs |      734576 B |
+| TypedFieldFunctionMatrix          | 1,136.300 μs | 1,233.923 μs |  67.6355 μs | 1,100.700 μs |      612304 B |
+| TypedFieldCalculationMatrix       | 1,311.033 μs |   573.394 μs |  31.4297 μs | 1,303.000 μs |      651240 B |
+| TypedFieldAndFunctionBlend        | 1,900.000 μs | 2,585.137 μs | 141.7001 μs | 1,899.800 μs |     1019768 B |
+| TypedFieldCompoundPredicateMatrix |   763.517 μs | 1,250.317 μs |  68.5341 μs |   755.150 μs |      382752 B |
+| TypedFieldCastCalculationMatrix   | 1,648.817 μs |   776.528 μs |  42.5641 μs | 1,643.350 μs |      732672 B |
+| TypedFieldNullComparisonMatrix    | 1,343.600 μs | 1,480.486 μs |  81.1504 μs | 1,343.300 μs |      703920 B |
+| TypedFieldTextLengthMatrix        | 1,487.150 μs | 3,464.817 μs | 189.9183 μs | 1,383.250 μs |      772968 B |
+| TypedFieldTextCaseMatrix          | 1,360.217 μs | 1,115.034 μs |  61.1188 μs | 1,378.850 μs |      677816 B |
+| TypedFieldPredicateMatrix         | 1,115.367 μs | 1,252.228 μs |  68.6389 μs | 1,112.700 μs |      557712 B |
+| StoredProcedureCall               |   437.217 μs |   810.030 μs |  44.4005 μs |   432.350 μs |       12920 B |
+| RowCountAfterInsert               |   399.050 μs |   622.525 μs |  34.1227 μs |   418.450 μs |      209368 B |
+| RowCountAfterUpdate               |   773.833 μs |   750.228 μs |  41.1225 μs |   768.900 μs |      255152 B |
+| RowCountAfterSelect               |   301.367 μs |   138.752 μs |   7.6055 μs |   301.700 μs |       45768 B |
+| ExecutionPlan                     |   262.767 μs |   683.878 μs |  37.4856 μs |   268.100 μs |       45808 B |
+| ExecutionPlanSelect               |   383.083 μs |   480.549 μs |  26.3405 μs |   389.750 μs |       47104 B |
+| ExecutionPlanJoin                 |   520.233 μs |   852.734 μs |  46.7412 μs |   543.800 μs |       83568 B |
+| ExecutionPlanDml                  |   126.200 μs |   586.895 μs |  32.1697 μs |   124.900 μs |       22648 B |
+| DebugTraceSelect                  |   379.600 μs |   288.591 μs |  15.8187 μs |   381.300 μs |       47504 B |
+| DebugTraceBatch                   |   241.533 μs |   805.781 μs |  44.1676 μs |   251.000 μs |       74640 B |
+| DebugTraceJson                    |    67.483 μs |   275.609 μs |  15.1071 μs |    66.950 μs |       17368 B |
+| LastExecutionPlansHistory         |   369.867 μs |    66.642 μs |   3.6529 μs |   369.700 μs |       54696 B |
+| Upsert                            | 1,192.933 μs |   384.966 μs |  21.1013 μs | 1,193.200 μs |      440272 B |
+| StringAggregate                   |   647.333 μs |   611.762 μs |  33.5327 μs |   633.900 μs |      124496 B |
+| DateScalar                        |   157.333 μs |   576.809 μs |  31.6168 μs |   169.200 μs |        9688 B |
+| StringAggregateOrdered            |   763.200 μs | 1,738.163 μs |  95.2746 μs |   816.700 μs |      124448 B |
+| StringAggregateDistinct           |   726.467 μs |   430.391 μs |  23.5912 μs |   722.200 μs |      137424 B |
+| StringAggregateCustomSeparator    |   672.517 μs |   306.285 μs |  16.7885 μs |   665.650 μs |      118000 B |
+| StringAggregateLargeGroup         |   745.533 μs |   529.575 μs |  29.0278 μs |   739.800 μs |      338184 B |
+| ParseStringAggregateWithinGroup   |    10.100 μs |    44.239 μs |   2.4249 μs |     9.700 μs |        1816 B |
+| SequenceNextValue                 |   204.100 μs |   698.970 μs |  38.3129 μs |   213.700 μs |       26160 B |
+| JsonScalarRead                    |   237.533 μs |    91.371 μs |   5.0083 μs |   237.200 μs |       13800 B |
+| JsonPathRead                      |   170.000 μs |   790.143 μs |  43.3104 μs |   155.500 μs |       15080 B |
+| JsonTypedFieldMatrix              | 1,674.800 μs | 3,372.474 μs | 184.8567 μs | 1,592.600 μs |      636144 B |
+| ParseJsonExtract                  |    12.700 μs |    87.017 μs |   4.7697 μs |    15.200 μs |         800 B |
+| JsonInsertCast                    |   225.800 μs |   314.046 μs |  17.2139 μs |   226.600 μs |       14280 B |
+| CreateTableWithFK                 |   448.583 μs |   501.013 μs |  27.4622 μs |   446.450 μs |      281776 B |
+| CreateTableWithFKInsert           |   375.950 μs | 1,262.557 μs |  69.2050 μs |   371.550 μs |      283184 B |
+| DropTable                         |   254.117 μs |   257.620 μs |  14.1210 μs |   255.750 μs |      159080 B |
+| TempTableCreateAndUse             | 1,150.767 μs |   402.523 μs |  22.0636 μs | 1,158.400 μs |      286264 B |
+| TempTableCrossConnectionIsolation |   578.633 μs | 1,315.025 μs |  72.0809 μs |   542.900 μs |      158168 B |
+| ResetVolatileData                 |   133.233 μs |   471.361 μs |  25.8369 μs |   148.000 μs |       20576 B |
+| ResetAllVolatileData              |   156.533 μs |   334.837 μs |  18.3536 μs |   148.000 μs |       21904 B |
+| ConnectionReopenAfterClose        |    70.833 μs |   155.075 μs |   8.5002 μs |    70.900 μs |       20584 B |
+| FluentSchemaBuild                 |     7.500 μs |    29.866 μs |   1.6371 μs |     7.100 μs |         216 B |
+| FluentSeed100                     |    15.200 μs |    35.890 μs |   1.9672 μs |    14.900 μs |        8576 B |
+| FluentSeed1000                    |    55.033 μs |   387.181 μs |  21.2227 μs |    47.000 μs |       80576 B |
+| FluentScenarioCompose             |    21.667 μs |    81.022 μs |   4.4411 μs |    22.700 μs |        1856 B |
+| SchemaSnapshotExport              |    39.800 μs |   228.418 μs |  12.5204 μs |    37.800 μs |        2584 B |
+| SchemaSnapshotToJson              |    57.217 μs |   352.969 μs |  19.3474 μs |    62.250 μs |       17984 B |
+| SchemaSnapshotLoadJson            |    48.233 μs |    88.107 μs |   4.8294 μs |    50.400 μs |        1648 B |
+| SchemaSnapshotApply               |    43.583 μs |    76.370 μs |   4.1861 μs |    45.950 μs |        1960 B |
+| SchemaSnapshotRoundTrip           |   177.767 μs |   200.634 μs |  10.9974 μs |   180.700 μs |       22544 B |
+| SchemaSnapshotCompare             |   160.617 μs |   829.863 μs |  45.4876 μs |   146.650 μs |       25392 B |
+| TemporalCurrentTimestamp          |   112.233 μs |   827.723 μs |  45.3703 μs |   103.600 μs |        9688 B |
+| TemporalDateAdd                   |   541.133 μs |   293.799 μs |  16.1041 μs |   543.700 μs |       56768 B |
+| TemporalNowWhere                  |   205.433 μs |   574.849 μs |  31.5094 μs |   203.200 μs |       14744 B |
+| TemporalNowOrderBy                |   414.750 μs |   466.415 μs |  25.5658 μs |   408.850 μs |       56784 B |
+| TemporalFieldMatrix               | 1,483.700 μs | 1,147.330 μs |  62.8890 μs | 1,448.800 μs |      620808 B |
+| TemporalComparisonMatrix          | 1,389.783 μs |   536.856 μs |  29.4269 μs | 1,381.550 μs |      583816 B |
+| TemporalArithmeticMatrix          | 1,592.967 μs | 1,609.442 μs |  88.2190 μs | 1,629.800 μs |      671800 B |
+| TransactionCommit                 | 1,004.967 μs | 1,324.791 μs |  72.6163 μs | 1,042.000 μs |      224112 B |
+| TransactionRollback               |   763.200 μs |   749.444 μs |  41.0796 μs |   772.100 μs |      224112 B |
+| TransactionalUpdateDeleteCommit   |   999.517 μs |   730.165 μs |  40.0228 μs | 1,017.550 μs |      336832 B |
+| ParameterTransactionCommit        | 1,646.817 μs | 6,031.525 μs | 330.6082 μs | 1,459.350 μs |      529304 B |
+| ParameterTransactionRollback      |   881.900 μs |   601.963 μs |  32.9956 μs |   900.900 μs |      308872 B |
+| SavepointCreate                   |   112.417 μs |   856.419 μs |  46.9432 μs |    94.650 μs |        4632 B |
+| RollbackToSavepoint               |   844.617 μs | 2,258.653 μs | 123.8044 μs |   911.650 μs |      254152 B |
+| ReleaseSavepoint                  |    11.667 μs |    18.989 μs |   1.0408 μs |    12.000 μs |             - |
+| NestedSavepointFlow               | 1,070.167 μs | 1,078.120 μs |  59.0954 μs | 1,092.800 μs |      279352 B |
+| TempTableRollback                 |   533.017 μs |   868.011 μs |  47.5786 μs |   552.150 μs |      146552 B |

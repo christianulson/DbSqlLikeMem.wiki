@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DbSqlLikeMem.Benchmarks.Suites.Sqlite_Native_Benchmarks-20260411-192034</title>
+<title>DbSqlLikeMem.Benchmarks.Suites.Sqlite_Native_Benchmarks-20260427-175229</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,152 +13,153 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8117/25H2/2025Update/HudsonValley2)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8246/25H2/2025Update/HudsonValley2)
 Intel Core Ultra 9 285H 2.90GHz, 1 CPU, 16 logical and 16 physical cores
-.NET SDK 10.0.201
-  [Host] : .NET 8.0.25 (8.0.25, 8.0.2526.11203), X64 RyuJIT x86-64-v3
+.NET SDK 10.0.202
+  [Host] : .NET 8.0.26 (8.0.26, 8.0.2626.16921), X64 RyuJIT x86-64-v3
 </code></pre>
-<pre><code>Job=InProcess-PreProvisioned  Toolchain=InProcessNoEmitToolchain  IterationCount=3  
-LaunchCount=1  RunStrategy=Throughput  WarmupCount=1  
+<pre><code>Job=InProcess-PreProvisioned  Toolchain=InProcessNoEmitToolchain  InvocationCount=1  
+IterationCount=3  LaunchCount=1  RunStrategy=Throughput  
+UnrollFactor=1  WarmupCount=1  
 </code></pre>
 
 <table>
-<thead><tr><th>Method                     </th><th>Mean [&mu;s]</th><th>Error [&mu;s]</th><th>StdDev [&mu;s]</th><th>Median [&mu;s]</th><th>Gen0</th><th>Gen1</th><th>Allocated [B]</th>
+<thead><tr><th>Method                     </th><th>Mean [&mu;s]</th><th>Error [&mu;s]</th><th>StdDev [&mu;s]</th><th>Median [&mu;s]</th><th>Allocated [B]</th>
 </tr>
-</thead><tbody><tr><td>CteSimple</td><td>6.9637 &mu;s</td><td>19.4300 &mu;s</td><td>1.0650 &mu;s</td><td>6.9819 &mu;s</td><td>0.0916</td><td>-</td><td>1320 B</td>
-</tr><tr><td>WindowRowNumber</td><td>18.0345 &mu;s</td><td>65.2396 &mu;s</td><td>3.5760 &mu;s</td><td>17.1794 &mu;s</td><td>0.1068</td><td>-</td><td>1400 B</td>
-</tr><tr><td>WindowLag</td><td>23.1133 &mu;s</td><td>378.9160 &mu;s</td><td>20.7697 &mu;s</td><td>11.8859 &mu;s</td><td>0.1068</td><td>-</td><td>1400 B</td>
-</tr><tr><td>WindowLead</td><td>18.8361 &mu;s</td><td>158.7478 &mu;s</td><td>8.7015 &mu;s</td><td>13.9632 &mu;s</td><td>0.1068</td><td>-</td><td>1488 B</td>
-</tr><tr><td>WindowRankDenseRank</td><td>73.3396 &mu;s</td><td>389.5332 &mu;s</td><td>21.3516 &mu;s</td><td>81.5131 &mu;s</td><td>2.3193</td><td>-</td><td>29200 B</td>
-</tr><tr><td>WindowFirstLastValue</td><td>29.6612 &mu;s</td><td>15.2405 &mu;s</td><td>0.8354 &mu;s</td><td>29.3817 &mu;s</td><td>2.7466</td><td>-</td><td>34768 B</td>
-</tr><tr><td>WindowNtile</td><td>50.6672 &mu;s</td><td>359.2356 &mu;s</td><td>19.6909 &mu;s</td><td>43.1057 &mu;s</td><td>1.5564</td><td>-</td><td>19904 B</td>
-</tr><tr><td>WindowPercentRankCumeDist</td><td>59.1479 &mu;s</td><td>498.2469 &mu;s</td><td>27.3106 &mu;s</td><td>47.9514 &mu;s</td><td>1.9531</td><td>-</td><td>24856 B</td>
-</tr><tr><td>WindowNthValue</td><td>22.2763 &mu;s</td><td>27.0706 &mu;s</td><td>1.4838 &mu;s</td><td>22.7267 &mu;s</td><td>1.9531</td><td>-</td><td>24800 B</td>
-</tr><tr><td>SelectExistsPredicate</td><td>8.2785 &mu;s</td><td>10.8232 &mu;s</td><td>0.5933 &mu;s</td><td>8.1479 &mu;s</td><td>0.1373</td><td>-</td><td>1872 B</td>
-</tr><tr><td>SelectNotExistsPredicate</td><td>9.6134 &mu;s</td><td>3.7952 &mu;s</td><td>0.2080 &mu;s</td><td>9.6512 &mu;s</td><td>0.1373</td><td>-</td><td>1880 B</td>
-</tr><tr><td>SelectLeftJoinAntiJoin</td><td>8.8734 &mu;s</td><td>9.5527 &mu;s</td><td>0.5236 &mu;s</td><td>8.9030 &mu;s</td><td>0.1221</td><td>-</td><td>1632 B</td>
-</tr><tr><td>SelectCorrelatedCount</td><td>7.0110 &mu;s</td><td>7.0266 &mu;s</td><td>0.3852 &mu;s</td><td>6.9980 &mu;s</td><td>0.1373</td><td>-</td><td>1880 B</td>
-</tr><tr><td>SelectScalarCaseMatrix</td><td>31.5318 &mu;s</td><td>22.7022 &mu;s</td><td>1.2444 &mu;s</td><td>30.8575 &mu;s</td><td>2.1362</td><td>-</td><td>27144 B</td>
-</tr><tr><td>GroupByHaving</td><td>11.2875 &mu;s</td><td>10.5681 &mu;s</td><td>0.5793 &mu;s</td><td>11.3134 &mu;s</td><td>0.1526</td><td>-</td><td>1976 B</td>
-</tr><tr><td>UnionAllProjection</td><td>7.5552 &mu;s</td><td>14.2951 &mu;s</td><td>0.7836 &mu;s</td><td>7.6869 &mu;s</td><td>0.1144</td><td>-</td><td>1528 B</td>
-</tr><tr><td>UnionDistinctProjection</td><td>18.1309 &mu;s</td><td>13.5684 &mu;s</td><td>0.7437 &mu;s</td><td>18.3363 &mu;s</td><td>0.1221</td><td>-</td><td>1568 B</td>
-</tr><tr><td>DistinctProjection</td><td>10.2009 &mu;s</td><td>13.8498 &mu;s</td><td>0.7592 &mu;s</td><td>10.4136 &mu;s</td><td>0.0916</td><td>-</td><td>1320 B</td>
-</tr><tr><td>MultiJoinAggregate</td><td>11.0000 &mu;s</td><td>2.8082 &mu;s</td><td>0.1539 &mu;s</td><td>10.9566 &mu;s</td><td>0.1678</td><td>-</td><td>2136 B</td>
-</tr><tr><td>SelectScalarSubquery</td><td>7.1171 &mu;s</td><td>5.1349 &mu;s</td><td>0.2815 &mu;s</td><td>6.9669 &mu;s</td><td>0.1221</td><td>-</td><td>1680 B</td>
-</tr><tr><td>SelectInSubquery</td><td>18.4738 &mu;s</td><td>114.9250 &mu;s</td><td>6.2994 &mu;s</td><td>21.6381 &mu;s</td><td>0.1373</td><td>-</td><td>1800 B</td>
-</tr><tr><td>SelectNotInSubquery</td><td>9.2924 &mu;s</td><td>13.3721 &mu;s</td><td>0.7330 &mu;s</td><td>9.5739 &mu;s</td><td>0.1373</td><td>-</td><td>1816 B</td>
-</tr><tr><td>SelectBetweenLikeOrderByMatrix</td><td>11.9749 &mu;s</td><td>134.5585 &mu;s</td><td>7.3756 &mu;s</td><td>7.7401 &mu;s</td><td>0.0916</td><td>-</td><td>1232 B</td>
-</tr><tr><td>CrossApplyProjection</td><td>9.5682 &mu;s</td><td>21.9407 &mu;s</td><td>1.2026 &mu;s</td><td>9.0648 &mu;s</td><td>0.1450</td><td>-</td><td>1872 B</td>
-</tr><tr><td>OuterApplyProjection</td><td>4.4887 &mu;s</td><td>35.8190 &mu;s</td><td>1.9634 &mu;s</td><td>3.6630 &mu;s</td><td>0.1221</td><td>-</td><td>1536 B</td>
-</tr><tr><td>PagedNameProjection</td><td>8.5624 &mu;s</td><td>21.0136 &mu;s</td><td>1.1518 &mu;s</td><td>9.1824 &mu;s</td><td>0.0763</td><td>-</td><td>1136 B</td>
-</tr><tr><td>ParseSimpleSelect</td><td>0.3158 &mu;s</td><td>1.0197 &mu;s</td><td>0.0559 &mu;s</td><td>0.3310 &mu;s</td><td>0.0286</td><td>-</td><td>360 B</td>
-</tr><tr><td>ParseComplexJoin</td><td>0.7078 &mu;s</td><td>1.6603 &mu;s</td><td>0.0910 &mu;s</td><td>0.6973 &mu;s</td><td>0.1736</td><td>-</td><td>2184 B</td>
-</tr><tr><td>ParseInsertReturning</td><td>0.5393 &mu;s</td><td>0.4899 &mu;s</td><td>0.0269 &mu;s</td><td>0.5433 &mu;s</td><td>0.0825</td><td>-</td><td>1040 B</td>
-</tr><tr><td>ParseOnConflictDoUpdate</td><td>0.5210 &mu;s</td><td>0.3110 &mu;s</td><td>0.0170 &mu;s</td><td>0.5271 &mu;s</td><td>0.1287</td><td>-</td><td>1616 B</td>
-</tr><tr><td>ParseAutoDialectTopLimitFetch</td><td>0.7260 &mu;s</td><td>4.8517 &mu;s</td><td>0.2659 &mu;s</td><td>0.6568 &mu;s</td><td>0.0515</td><td>-</td><td>648 B</td>
-</tr><tr><td>PivotCount</td><td>7.6047 &mu;s</td><td>9.6304 &mu;s</td><td>0.5279 &mu;s</td><td>7.4936 &mu;s</td><td>0.0992</td><td>-</td><td>1336 B</td>
-</tr><tr><td>ReturningInsert</td><td>66.3678 &mu;s</td><td>641.9540 &mu;s</td><td>35.1877 &mu;s</td><td>51.2242 &mu;s</td><td>0.1831</td><td>-</td><td>2831 B</td>
-</tr><tr><td>ReturningUpdate</td><td>15.3200 &mu;s</td><td>12.5712 &mu;s</td><td>0.6891 &mu;s</td><td>15.2314 &mu;s</td><td>0.2441</td><td>-</td><td>3176 B</td>
-</tr><tr><td>MergeBasic</td><td>43.3545 &mu;s</td><td>305.2244 &mu;s</td><td>16.7304 &mu;s</td><td>46.0798 &mu;s</td><td>0.2747</td><td>-</td><td>3520 B</td>
-</tr><tr><td>PartitionPruningSelect</td><td>10.1101 &mu;s</td><td>32.8453 &mu;s</td><td>1.8004 &mu;s</td><td>9.5288 &mu;s</td><td>0.1831</td><td>-</td><td>2376 B</td>
-</tr><tr><td>InsertBatch10</td><td>420.1055 &mu;s</td><td>1,676.8347 &mu;s</td><td>91.9130 &mu;s</td><td>404.9802 &mu;s</td><td>1.4648</td><td>-</td><td>19344 B</td>
-</tr><tr><td>BatchInsert10</td><td>38.0959 &mu;s</td><td>26.4203 &mu;s</td><td>1.4482 &mu;s</td><td>37.8551 &mu;s</td><td>0.4883</td><td>0.0916</td><td>6376 B</td>
-</tr><tr><td>BatchInsert100</td><td>291.8847 &mu;s</td><td>605.0260 &mu;s</td><td>33.1635 &mu;s</td><td>283.1415 &mu;s</td><td>1.9531</td><td>-</td><td>29784 B</td>
-</tr><tr><td>BatchMixedReadWrite</td><td>33.3978 &mu;s</td><td>36.1446 &mu;s</td><td>1.9812 &mu;s</td><td>32.6910 &mu;s</td><td>0.3662</td><td>0.0610</td><td>4952 B</td>
-</tr><tr><td>BatchScalar</td><td>26.6617 &mu;s</td><td>46.2684 &mu;s</td><td>2.5361 &mu;s</td><td>25.3904 &mu;s</td><td>0.3662</td><td>0.0610</td><td>5072 B</td>
-</tr><tr><td>BatchNonQuery</td><td>33.3285 &mu;s</td><td>88.3224 &mu;s</td><td>4.8412 &mu;s</td><td>32.0057 &mu;s</td><td>0.4272</td><td>0.0916</td><td>5632 B</td>
-</tr><tr><td>BatchReaderMultiResult</td><td>30.3504 &mu;s</td><td>57.3475 &mu;s</td><td>3.1434 &mu;s</td><td>28.6240 &mu;s</td><td>0.3662</td><td>0.0610</td><td>5072 B</td>
-</tr><tr><td>BatchTransactionControl</td><td>31.5552 &mu;s</td><td>29.6401 &mu;s</td><td>1.6247 &mu;s</td><td>32.0597 &mu;s</td><td>0.3662</td><td>0.0610</td><td>4872 B</td>
-</tr><tr><td>ParseMultiStatementBatch</td><td>1.5413 &mu;s</td><td>9.9380 &mu;s</td><td>0.5447 &mu;s</td><td>1.3617 &mu;s</td><td>0.1974</td><td>-</td><td>2488 B</td>
-</tr><tr><td>RowCountInBatch</td><td>25.0424 &mu;s</td><td>106.9909 &mu;s</td><td>5.8645 &mu;s</td><td>22.9638 &mu;s</td><td>0.3052</td><td>0.0916</td><td>4160 B</td>
-</tr><tr><td>ConnectionOpen</td><td>19.5389 &mu;s</td><td>19.1109 &mu;s</td><td>1.0475 &mu;s</td><td>19.1178 &mu;s</td><td>0.0305</td><td>-</td><td>496 B</td>
-</tr><tr><td>CreateSchema</td><td>65.8761 &mu;s</td><td>155.6940 &mu;s</td><td>8.5341 &mu;s</td><td>67.5225 &mu;s</td><td>0.4883</td><td>-</td><td>7641 B</td>
-</tr><tr><td>InsertSingle</td><td>98.9456 &mu;s</td><td>364.8924 &mu;s</td><td>20.0010 &mu;s</td><td>95.5735 &mu;s</td><td>0.2136</td><td>-</td><td>2832 B</td>
-</tr><tr><td>InsertCustomStartId</td><td>45.8166 &mu;s</td><td>37.4143 &mu;s</td><td>2.0508 &mu;s</td><td>45.1030 &mu;s</td><td>0.7324</td><td>-</td><td>10392 B</td>
-</tr><tr><td>InsertBatch100</td><td>2,163.9968 &mu;s</td><td>15,888.9491 &mu;s</td><td>870.9269 &mu;s</td><td>1,718.0445 &mu;s</td><td>13.6719</td><td>-</td><td>183506 B</td>
-</tr><tr><td>InsertBatch100Parallel</td><td>20,343.0630 &mu;s</td><td>111,232.4030 &mu;s</td><td>6,097.0234 &mu;s</td><td>22,232.5234 &mu;s</td><td>-</td><td>-</td><td>164108 B</td>
-</tr><tr><td>SelectByPk</td><td>4.0206 &mu;s</td><td>10.9604 &mu;s</td><td>0.6008 &mu;s</td><td>3.7511 &mu;s</td><td>0.0839</td><td>-</td><td>1144 B</td>
-</tr><tr><td>SelectJoin</td><td>13.1991 &mu;s</td><td>104.9018 &mu;s</td><td>5.7500 &mu;s</td><td>10.7439 &mu;s</td><td>0.1297</td><td>-</td><td>1640 B</td>
-</tr><tr><td>UpdateByPk</td><td>21.0506 &mu;s</td><td>45.7084 &mu;s</td><td>2.5054 &mu;s</td><td>19.6806 &mu;s</td><td>0.2441</td><td>-</td><td>3176 B</td>
-</tr><tr><td>UpdateDeleteRoundTrip</td><td>30.5226 &mu;s</td><td>38.9942 &mu;s</td><td>2.1374 &mu;s</td><td>30.4665 &mu;s</td><td>0.4883</td><td>-</td><td>6152 B</td>
-</tr><tr><td>DeleteByPk</td><td>27.6346 &mu;s</td><td>299.5552 &mu;s</td><td>16.4196 &mu;s</td><td>19.5478 &mu;s</td><td>0.2441</td><td>-</td><td>3208 B</td>
-</tr><tr><td>ParameterProjection</td><td>27.7300 &mu;s</td><td>218.2816 &mu;s</td><td>11.9647 &mu;s</td><td>21.0412 &mu;s</td><td>1.1597</td><td>-</td><td>14800 B</td>
-</tr><tr><td>ParameterInsertSingle</td><td>7.5186 &mu;s</td><td>12.8552 &mu;s</td><td>0.7046 &mu;s</td><td>7.3789 &mu;s</td><td>0.1602</td><td>-</td><td>2080 B</td>
-</tr><tr><td>ParameterSelectByNameMatrix</td><td>7.7751 &mu;s</td><td>19.6057 &mu;s</td><td>1.0747 &mu;s</td><td>7.2886 &mu;s</td><td>0.3052</td><td>-</td><td>4000 B</td>
-</tr><tr><td>ParameterSelectByIdMatrix</td><td>6.6680 &mu;s</td><td>8.4897 &mu;s</td><td>0.4653 &mu;s</td><td>6.7328 &mu;s</td><td>0.3357</td><td>-</td><td>4248 B</td>
-</tr><tr><td>ParameterRoundTripMatrix</td><td>53.3301 &mu;s</td><td>41.7967 &mu;s</td><td>2.2910 &mu;s</td><td>52.4678 &mu;s</td><td>1.9531</td><td>-</td><td>25625 B</td>
-</tr><tr><td>ParameterTypeMatrix</td><td>80.8979 &mu;s</td><td>586.3605 &mu;s</td><td>32.1404 &mu;s</td><td>79.3954 &mu;s</td><td>3.3569</td><td>-</td><td>42618 B</td>
-</tr><tr><td>ParameterDateCurrencyMatrix</td><td>8.3750 &mu;s</td><td>4.2874 &mu;s</td><td>0.2350 &mu;s</td><td>8.4422 &mu;s</td><td>0.6561</td><td>-</td><td>8296 B</td>
-</tr><tr><td>TypedFieldStorageMatrix</td><td>452.9204 &mu;s</td><td>3,278.7030 &mu;s</td><td>179.7168 &mu;s</td><td>459.9254 &mu;s</td><td>14.6484</td><td>-</td><td>189263 B</td>
-</tr><tr><td>TypedFieldFunctionMatrix</td><td>162.2162 &mu;s</td><td>2,082.1360 &mu;s</td><td>114.1289 &mu;s</td><td>97.2839 &mu;s</td><td>6.2256</td><td>0.1221</td><td>78547 B</td>
-</tr><tr><td>TypedFieldCalculationMatrix</td><td>119.2794 &mu;s</td><td>114.7406 &mu;s</td><td>6.2893 &mu;s</td><td>118.5337 &mu;s</td><td>5.4932</td><td>-</td><td>69963 B</td>
-</tr><tr><td>TypedFieldAndFunctionBlend</td><td>97.6038 &mu;s</td><td>276.3444 &mu;s</td><td>15.1474 &mu;s</td><td>96.7034 &mu;s</td><td>1.5869</td><td>-</td><td>19952 B</td>
-</tr><tr><td>TypedFieldCompoundPredicateMatrix</td><td>131.1938 &mu;s</td><td>1,328.9724 &mu;s</td><td>72.8455 &mu;s</td><td>97.3850 &mu;s</td><td>0.7324</td><td>-</td><td>10664 B</td>
-</tr><tr><td>TypedFieldCastCalculationMatrix</td><td>121.4764 &mu;s</td><td>122.9112 &mu;s</td><td>6.7372 &mu;s</td><td>121.3235 &mu;s</td><td>6.1035</td><td>-</td><td>79474 B</td>
-</tr><tr><td>TypedFieldNullComparisonMatrix</td><td>139.1664 &mu;s</td><td>192.8959 &mu;s</td><td>10.5733 &mu;s</td><td>136.9305 &mu;s</td><td>5.0049</td><td>-</td><td>62929 B</td>
-</tr><tr><td>TypedFieldTextLengthMatrix</td><td>287.6040 &mu;s</td><td>2,198.1759 &mu;s</td><td>120.4894 &mu;s</td><td>317.6349 &mu;s</td><td>5.1270</td><td>-</td><td>67114 B</td>
-</tr><tr><td>TypedFieldTextCaseMatrix</td><td>183.7048 &mu;s</td><td>1,347.9247 &mu;s</td><td>73.8843 &mu;s</td><td>188.7570 &mu;s</td><td>6.7139</td><td>0.1221</td><td>84698 B</td>
-</tr><tr><td>TypedFieldPredicateMatrix</td><td>101.4419 &mu;s</td><td>452.9577 &mu;s</td><td>24.8281 &mu;s</td><td>96.1672 &mu;s</td><td>4.0283</td><td>-</td><td>51009 B</td>
-</tr><tr><td>StoredProcedureCall</td><td>0.0073 &mu;s</td><td>0.0110 &mu;s</td><td>0.0006 &mu;s</td><td>0.0074 &mu;s</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>RowCountAfterInsert</td><td>14.7882 &mu;s</td><td>127.8345 &mu;s</td><td>7.0070 &mu;s</td><td>13.6164 &mu;s</td><td>0.1526</td><td>-</td><td>1976 B</td>
-</tr><tr><td>RowCountAfterUpdate</td><td>19.4351 &mu;s</td><td>220.8174 &mu;s</td><td>12.1037 &mu;s</td><td>12.5344 &mu;s</td><td>0.1678</td><td>-</td><td>2256 B</td>
-</tr><tr><td>RowCountAfterSelect</td><td>13.2490 &mu;s</td><td>62.3819 &mu;s</td><td>3.4194 &mu;s</td><td>13.5984 &mu;s</td><td>0.0763</td><td>-</td><td>1080 B</td>
-</tr><tr><td>ExecutionPlan</td><td>5.9858 &mu;s</td><td>59.1153 &mu;s</td><td>3.2403 &mu;s</td><td>4.2151 &mu;s</td><td>0.0916</td><td>-</td><td>1168 B</td>
-</tr><tr><td>ExecutionPlanSelect</td><td>3.9263 &mu;s</td><td>0.6961 &mu;s</td><td>0.0382 &mu;s</td><td>3.9475 &mu;s</td><td>0.0916</td><td>-</td><td>1168 B</td>
-</tr><tr><td>ExecutionPlanJoin</td><td>8.8096 &mu;s</td><td>32.0087 &mu;s</td><td>1.7545 &mu;s</td><td>8.5077 &mu;s</td><td>0.1297</td><td>-</td><td>1680 B</td>
-</tr><tr><td>ExecutionPlanDml</td><td>9.3394 &mu;s</td><td>8.5047 &mu;s</td><td>0.4662 &mu;s</td><td>9.1807 &mu;s</td><td>0.1526</td><td>-</td><td>1944 B</td>
-</tr><tr><td>DebugTraceSelect</td><td>5.2275 &mu;s</td><td>4.8015 &mu;s</td><td>0.2632 &mu;s</td><td>5.0806 &mu;s</td><td>0.1030</td><td>-</td><td>1312 B</td>
-</tr><tr><td>DebugTraceBatch</td><td>15.4590 &mu;s</td><td>11.4919 &mu;s</td><td>0.6299 &mu;s</td><td>15.4410 &mu;s</td><td>0.3815</td><td>-</td><td>4856 B</td>
-</tr><tr><td>DebugTraceJson</td><td>1.1384 &mu;s</td><td>8.2856 &mu;s</td><td>0.4542 &mu;s</td><td>0.8902 &mu;s</td><td>0.0362</td><td>-</td><td>464 B</td>
-</tr><tr><td>LastExecutionPlansHistory</td><td>9.7243 &mu;s</td><td>14.8486 &mu;s</td><td>0.8139 &mu;s</td><td>9.3839 &mu;s</td><td>0.1602</td><td>-</td><td>2048 B</td>
-</tr><tr><td>Upsert</td><td>16.8836 &mu;s</td><td>8.3888 &mu;s</td><td>0.4598 &mu;s</td><td>16.7889 &mu;s</td><td>0.2747</td><td>-</td><td>3520 B</td>
-</tr><tr><td>StringAggregate</td><td>11.6647 &mu;s</td><td>114.2839 &mu;s</td><td>6.2643 &mu;s</td><td>8.9634 &mu;s</td><td>0.0992</td><td>-</td><td>1248 B</td>
-</tr><tr><td>DateScalar</td><td>3.6556 &mu;s</td><td>36.4748 &mu;s</td><td>1.9993 &mu;s</td><td>2.5296 &mu;s</td><td>0.0572</td><td>-</td><td>744 B</td>
-</tr><tr><td>StringAggregateOrdered</td><td>8.5909 &mu;s</td><td>6.7066 &mu;s</td><td>0.3676 &mu;s</td><td>8.4578 &mu;s</td><td>0.1068</td><td>-</td><td>1344 B</td>
-</tr><tr><td>StringAggregateDistinct</td><td>8.7167 &mu;s</td><td>7.5269 &mu;s</td><td>0.4126 &mu;s</td><td>8.7098 &mu;s</td><td>0.1068</td><td>-</td><td>1360 B</td>
-</tr><tr><td>StringAggregateCustomSeparator</td><td>7.9153 &mu;s</td><td>4.4582 &mu;s</td><td>0.2444 &mu;s</td><td>7.8313 &mu;s</td><td>0.0916</td><td>-</td><td>1312 B</td>
-</tr><tr><td>StringAggregateLargeGroup</td><td>38.4038 &mu;s</td><td>215.7210 &mu;s</td><td>11.8244 &mu;s</td><td>44.7091 &mu;s</td><td>0.3662</td><td>-</td><td>4848 B</td>
-</tr><tr><td>ParseStringAggregateWithinGroup</td><td>0.5893 &mu;s</td><td>1.2060 &mu;s</td><td>0.0661 &mu;s</td><td>0.5665 &mu;s</td><td>0.0911</td><td>-</td><td>1144 B</td>
-</tr><tr><td>JsonScalarRead</td><td>6.8316 &mu;s</td><td>78.6946 &mu;s</td><td>4.3135 &mu;s</td><td>4.8611 &mu;s</td><td>0.0648</td><td>-</td><td>856 B</td>
-</tr><tr><td>JsonPathRead</td><td>3.3886 &mu;s</td><td>4.2181 &mu;s</td><td>0.2312 &mu;s</td><td>3.3240 &mu;s</td><td>0.0687</td><td>-</td><td>896 B</td>
-</tr><tr><td>JsonTypedFieldMatrix</td><td>214.5612 &mu;s</td><td>1,836.1295 &mu;s</td><td>100.6445 &mu;s</td><td>201.9685 &mu;s</td><td>5.6152</td><td>-</td><td>71208 B</td>
-</tr><tr><td>ParseJsonExtract</td><td>0.2944 &mu;s</td><td>0.1213 &mu;s</td><td>0.0066 &mu;s</td><td>0.2906 &mu;s</td><td>0.0634</td><td>-</td><td>800 B</td>
-</tr><tr><td>JsonInsertCast</td><td>4.4681 &mu;s</td><td>1.6595 &mu;s</td><td>0.0910 &mu;s</td><td>4.4253 &mu;s</td><td>0.0610</td><td>-</td><td>856 B</td>
-</tr><tr><td>CreateTableWithFK</td><td>405.7381 &mu;s</td><td>3,115.8686 &mu;s</td><td>170.7913 &mu;s</td><td>308.5104 &mu;s</td><td>0.9766</td><td>-</td><td>18353 B</td>
-</tr><tr><td>CreateTableWithFKInsert</td><td>260.5347 &mu;s</td><td>200.5386 &mu;s</td><td>10.9922 &mu;s</td><td>263.6375 &mu;s</td><td>1.4648</td><td>-</td><td>21578 B</td>
-</tr><tr><td>DropTable</td><td>81.6508 &mu;s</td><td>143.7928 &mu;s</td><td>7.8818 &mu;s</td><td>79.0336 &mu;s</td><td>0.6104</td><td>-</td><td>8289 B</td>
-</tr><tr><td>TempTableCreateAndUse</td><td>62.7892 &mu;s</td><td>186.0763 &mu;s</td><td>10.1995 &mu;s</td><td>60.4173 &mu;s</td><td>0.3052</td><td>-</td><td>4000 B</td>
-</tr><tr><td>TempTableCrossConnectionIsolation</td><td>63.8561 &mu;s</td><td>159.6826 &mu;s</td><td>8.7527 &mu;s</td><td>64.8268 &mu;s</td><td>0.3662</td><td>0.1831</td><td>4760 B</td>
-</tr><tr><td>ResetVolatileData</td><td>15.6136 &mu;s</td><td>33.5126 &mu;s</td><td>1.8369 &mu;s</td><td>15.1624 &mu;s</td><td>0.0458</td><td>-</td><td>576 B</td>
-</tr><tr><td>ResetAllVolatileData</td><td>38.6138 &mu;s</td><td>239.1336 &mu;s</td><td>13.1077 &mu;s</td><td>45.6257 &mu;s</td><td>0.0305</td><td>-</td><td>576 B</td>
-</tr><tr><td>ConnectionReopenAfterClose</td><td>32.0026 &mu;s</td><td>18.9372 &mu;s</td><td>1.0380 &mu;s</td><td>31.8639 &mu;s</td><td>0.0610</td><td>-</td><td>880 B</td>
-</tr><tr><td>FluentSchemaBuild</td><td>0.0817 &mu;s</td><td>0.4607 &mu;s</td><td>0.0253 &mu;s</td><td>0.0774 &mu;s</td><td>0.0172</td><td>-</td><td>216 B</td>
-</tr><tr><td>FluentSeed100</td><td>4.8601 &mu;s</td><td>8.8884 &mu;s</td><td>0.4872 &mu;s</td><td>4.8251 &mu;s</td><td>0.6332</td><td>0.0153</td><td>8040 B</td>
-</tr><tr><td>FluentSeed1000</td><td>59.6828 &mu;s</td><td>70.2078 &mu;s</td><td>3.8483 &mu;s</td><td>59.0292 &mu;s</td><td>6.3477</td><td>1.0986</td><td>80040 B</td>
-</tr><tr><td>FluentScenarioCompose</td><td>1.6228 &mu;s</td><td>0.8480 &mu;s</td><td>0.0465 &mu;s</td><td>1.6155 &mu;s</td><td>0.1049</td><td>-</td><td>1320 B</td>
-</tr><tr><td>SchemaSnapshotExport</td><td>0.1676 &mu;s</td><td>0.7395 &mu;s</td><td>0.0405 &mu;s</td><td>0.1880 &mu;s</td><td>0.0114</td><td>-</td><td>144 B</td>
-</tr><tr><td>SchemaSnapshotToJson</td><td>0.3494 &mu;s</td><td>0.8624 &mu;s</td><td>0.0473 &mu;s</td><td>0.3351 &mu;s</td><td>0.0184</td><td>-</td><td>232 B</td>
-</tr><tr><td>SchemaSnapshotLoadJson</td><td>0.3054 &mu;s</td><td>0.0426 &mu;s</td><td>0.0023 &mu;s</td><td>0.3047 &mu;s</td><td>0.0315</td><td>-</td><td>400 B</td>
-</tr><tr><td>SchemaSnapshotApply</td><td>0.3091 &mu;s</td><td>2.2166 &mu;s</td><td>0.1215 &mu;s</td><td>0.3187 &mu;s</td><td>0.0114</td><td>-</td><td>144 B</td>
-</tr><tr><td>SchemaSnapshotRoundTrip</td><td>1.4182 &mu;s</td><td>9.5331 &mu;s</td><td>0.5225 &mu;s</td><td>1.4130 &mu;s</td><td>0.0782</td><td>-</td><td>992 B</td>
-</tr><tr><td>SchemaSnapshotCompare</td><td>4.5010 &mu;s</td><td>3.3340 &mu;s</td><td>0.1827 &mu;s</td><td>4.4081 &mu;s</td><td>0.3586</td><td>-</td><td>4512 B</td>
-</tr><tr><td>TemporalCurrentTimestamp</td><td>4.3132 &mu;s</td><td>20.7586 &mu;s</td><td>1.1379 &mu;s</td><td>4.3320 &mu;s</td><td>0.0572</td><td>-</td><td>744 B</td>
-</tr><tr><td>TemporalDateAdd</td><td>5.9256 &mu;s</td><td>25.6676 &mu;s</td><td>1.4069 &mu;s</td><td>5.6160 &mu;s</td><td>0.0572</td><td>-</td><td>760 B</td>
-</tr><tr><td>TemporalNowWhere</td><td>4.3283 &mu;s</td><td>7.3898 &mu;s</td><td>0.4051 &mu;s</td><td>4.2027 &mu;s</td><td>0.0992</td><td>-</td><td>1280 B</td>
-</tr><tr><td>TemporalNowOrderBy</td><td>11.7499 &mu;s</td><td>28.6383 &mu;s</td><td>1.5698 &mu;s</td><td>10.9875 &mu;s</td><td>0.0916</td><td>-</td><td>1312 B</td>
-</tr><tr><td>TemporalFieldMatrix</td><td>126.1925 &mu;s</td><td>185.0680 &mu;s</td><td>10.1442 &mu;s</td><td>121.8285 &mu;s</td><td>5.0049</td><td>-</td><td>63778 B</td>
-</tr><tr><td>TemporalComparisonMatrix</td><td>130.5866 &mu;s</td><td>1,046.8991 &mu;s</td><td>57.3841 &mu;s</td><td>104.4727 &mu;s</td><td>2.8076</td><td>-</td><td>36689 B</td>
-</tr><tr><td>TemporalArithmeticMatrix</td><td>77.1838 &mu;s</td><td>37.4646 &mu;s</td><td>2.0536 &mu;s</td><td>78.0303 &mu;s</td><td>3.5400</td><td>-</td><td>44609 B</td>
-</tr><tr><td>TransactionCommit</td><td>25.5678 &mu;s</td><td>31.5698 &mu;s</td><td>1.7304 &mu;s</td><td>25.3479 &mu;s</td><td>0.3662</td><td>0.0610</td><td>4768 B</td>
-</tr><tr><td>TransactionRollback</td><td>19.0474 &mu;s</td><td>7.3015 &mu;s</td><td>0.4002 &mu;s</td><td>19.2442 &mu;s</td><td>0.3052</td><td>0.0610</td><td>4088 B</td>
-</tr><tr><td>TransactionalUpdateDeleteCommit</td><td>54.2165 &mu;s</td><td>335.4243 &mu;s</td><td>18.3857 &mu;s</td><td>52.3871 &mu;s</td><td>0.5493</td><td>0.0610</td><td>7480 B</td>
-</tr><tr><td>ParameterTransactionCommit</td><td>139.6072 &mu;s</td><td>1,632.2779 &mu;s</td><td>89.4707 &mu;s</td><td>89.9218 &mu;s</td><td>4.7607</td><td>0.1221</td><td>60572 B</td>
-</tr><tr><td>ParameterTransactionRollback</td><td>38.3511 &mu;s</td><td>68.3913 &mu;s</td><td>3.7488 &mu;s</td><td>39.7390 &mu;s</td><td>1.2207</td><td>0.0610</td><td>15864 B</td>
-</tr><tr><td>SavepointCreate</td><td>8.4154 &mu;s</td><td>25.9286 &mu;s</td><td>1.4212 &mu;s</td><td>8.5449 &mu;s</td><td>0.1831</td><td>0.0610</td><td>2376 B</td>
-</tr><tr><td>RollbackToSavepoint</td><td>41.1523 &mu;s</td><td>175.9639 &mu;s</td><td>9.6452 &mu;s</td><td>42.2691 &mu;s</td><td>0.6714</td><td>0.0916</td><td>8520 B</td>
-</tr><tr><td>ReleaseSavepoint</td><td>7.4623 &mu;s</td><td>8.9311 &mu;s</td><td>0.4895 &mu;s</td><td>7.2495 &mu;s</td><td>0.2594</td><td>0.0610</td><td>3264 B</td>
-</tr><tr><td>NestedSavepointFlow</td><td>59.8315 &mu;s</td><td>73.0908 &mu;s</td><td>4.0064 &mu;s</td><td>59.9419 &mu;s</td><td>0.9766</td><td>0.0610</td><td>12976 B</td>
-</tr><tr><td>TempTableRollback</td><td>17.6776 &mu;s</td><td>17.3929 &mu;s</td><td>0.9534 &mu;s</td><td>17.9053 &mu;s</td><td>0.2747</td><td>0.0610</td><td>3472 B</td>
+</thead><tbody><tr><td>CteSimple</td><td>92.6333 &mu;s</td><td>732.6674 &mu;s</td><td>40.1600 &mu;s</td><td>91.6000 &mu;s</td><td>2032 B</td>
+</tr><tr><td>WindowRowNumber</td><td>81.5000 &mu;s</td><td>140.6897 &mu;s</td><td>7.7117 &mu;s</td><td>77.3000 &mu;s</td><td>3080 B</td>
+</tr><tr><td>WindowLag</td><td>97.2000 &mu;s</td><td>560.4625 &mu;s</td><td>30.7208 &mu;s</td><td>87.5000 &mu;s</td><td>3040 B</td>
+</tr><tr><td>WindowLead</td><td>100.0333 &mu;s</td><td>136.9778 &mu;s</td><td>7.5082 &mu;s</td><td>101.5000 &mu;s</td><td>2432 B</td>
+</tr><tr><td>WindowRankDenseRank</td><td>524.1000 &mu;s</td><td>868.1233 &mu;s</td><td>47.5848 &mu;s</td><td>526.2000 &mu;s</td><td>86128 B</td>
+</tr><tr><td>WindowFirstLastValue</td><td>125.4333 &mu;s</td><td>784.7692 &mu;s</td><td>43.0158 &mu;s</td><td>105.5000 &mu;s</td><td>36040 B</td>
+</tr><tr><td>WindowNtile</td><td>129.4333 &mu;s</td><td>344.0107 &mu;s</td><td>18.8564 &mu;s</td><td>130.0000 &mu;s</td><td>22536 B</td>
+</tr><tr><td>WindowPercentRankCumeDist</td><td>143.4000 &mu;s</td><td>85.1613 &mu;s</td><td>4.6680 &mu;s</td><td>141.6000 &mu;s</td><td>27104 B</td>
+</tr><tr><td>WindowNthValue</td><td>121.8000 &mu;s</td><td>717.4656 &mu;s</td><td>39.3267 &mu;s</td><td>112.0000 &mu;s</td><td>26840 B</td>
+</tr><tr><td>SelectExistsPredicate</td><td>73.0333 &mu;s</td><td>157.6191 &mu;s</td><td>8.6396 &mu;s</td><td>71.6000 &mu;s</td><td>4312 B</td>
+</tr><tr><td>SelectNotExistsPredicate</td><td>87.4667 &mu;s</td><td>293.8165 &mu;s</td><td>16.1051 &mu;s</td><td>87.0000 &mu;s</td><td>3224 B</td>
+</tr><tr><td>SelectLeftJoinAntiJoin</td><td>101.3000 &mu;s</td><td>365.7901 &mu;s</td><td>20.0502 &mu;s</td><td>109.8000 &mu;s</td><td>4224 B</td>
+</tr><tr><td>SelectCorrelatedCount</td><td>88.7667 &mu;s</td><td>97.7757 &mu;s</td><td>5.3594 &mu;s</td><td>91.4000 &mu;s</td><td>4952 B</td>
+</tr><tr><td>SelectScalarCaseMatrix</td><td>105.3000 &mu;s</td><td>131.3928 &mu;s</td><td>7.2021 &mu;s</td><td>105.1000 &mu;s</td><td>30160 B</td>
+</tr><tr><td>GroupByHaving</td><td>82.5667 &mu;s</td><td>253.2222 &mu;s</td><td>13.8800 &mu;s</td><td>76.1000 &mu;s</td><td>3144 B</td>
+</tr><tr><td>UnionAllProjection</td><td>89.1667 &mu;s</td><td>200.1606 &mu;s</td><td>10.9715 &mu;s</td><td>95.3000 &mu;s</td><td>3912 B</td>
+</tr><tr><td>UnionDistinctProjection</td><td>114.5333 &mu;s</td><td>691.6665 &mu;s</td><td>37.9126 &mu;s</td><td>93.5000 &mu;s</td><td>4096 B</td>
+</tr><tr><td>DistinctProjection</td><td>92.9333 &mu;s</td><td>760.5999 &mu;s</td><td>41.6910 &mu;s</td><td>83.6000 &mu;s</td><td>2088 B</td>
+</tr><tr><td>MultiJoinAggregate</td><td>106.5667 &mu;s</td><td>384.4638 &mu;s</td><td>21.0738 &mu;s</td><td>109.2000 &mu;s</td><td>5824 B</td>
+</tr><tr><td>SelectScalarSubquery</td><td>52.2667 &mu;s</td><td>300.1651 &mu;s</td><td>16.4531 &mu;s</td><td>60.8000 &mu;s</td><td>2712 B</td>
+</tr><tr><td>SelectInSubquery</td><td>76.9333 &mu;s</td><td>302.9905 &mu;s</td><td>16.6079 &mu;s</td><td>80.3000 &mu;s</td><td>4280 B</td>
+</tr><tr><td>SelectNotInSubquery</td><td>59.7333 &mu;s</td><td>223.8434 &mu;s</td><td>12.2696 &mu;s</td><td>52.8000 &mu;s</td><td>3808 B</td>
+</tr><tr><td>SelectBetweenLikeOrderByMatrix</td><td>87.1333 &mu;s</td><td>158.1672 &mu;s</td><td>8.6697 &mu;s</td><td>88.4000 &mu;s</td><td>9400 B</td>
+</tr><tr><td>CrossApplyProjection</td><td>104.8333 &mu;s</td><td>299.4213 &mu;s</td><td>16.4123 &mu;s</td><td>104.1000 &mu;s</td><td>4640 B</td>
+</tr><tr><td>OuterApplyProjection</td><td>0.8667 &mu;s</td><td>7.3731 &mu;s</td><td>0.4041 &mu;s</td><td>0.8000 &mu;s</td><td>-</td>
+</tr><tr><td>PagedNameProjection</td><td>84.7000 &mu;s</td><td>420.5445 &mu;s</td><td>23.0515 &mu;s</td><td>75.1000 &mu;s</td><td>9904 B</td>
+</tr><tr><td>ParseSimpleSelect</td><td>6.8833 &mu;s</td><td>33.1079 &mu;s</td><td>1.8148 &mu;s</td><td>7.1500 &mu;s</td><td>984 B</td>
+</tr><tr><td>ParseComplexJoin</td><td>3.7333 &mu;s</td><td>8.9994 &mu;s</td><td>0.4933 &mu;s</td><td>3.5000 &mu;s</td><td>2184 B</td>
+</tr><tr><td>ParseInsertReturning</td><td>6.7667 &mu;s</td><td>33.1581 &mu;s</td><td>1.8175 &mu;s</td><td>6.2000 &mu;s</td><td>1040 B</td>
+</tr><tr><td>ParseOnConflictDoUpdate</td><td>10.6333 &mu;s</td><td>16.4531 &mu;s</td><td>0.9018 &mu;s</td><td>10.7000 &mu;s</td><td>1616 B</td>
+</tr><tr><td>ParseAutoDialectTopLimitFetch</td><td>6.6667 &mu;s</td><td>40.0670 &mu;s</td><td>2.1962 &mu;s</td><td>5.5000 &mu;s</td><td>936 B</td>
+</tr><tr><td>PivotCount</td><td>72.3667 &mu;s</td><td>143.3768 &mu;s</td><td>7.8590 &mu;s</td><td>68.6000 &mu;s</td><td>2488 B</td>
+</tr><tr><td>ReturningInsert</td><td>286.9000 &mu;s</td><td>330.2718 &mu;s</td><td>18.1033 &mu;s</td><td>287.3000 &mu;s</td><td>9712 B</td>
+</tr><tr><td>ReturningUpdate</td><td>230.2667 &mu;s</td><td>586.9528 &mu;s</td><td>32.1729 &mu;s</td><td>221.2000 &mu;s</td><td>11528 B</td>
+</tr><tr><td>MergeBasic</td><td>291.8000 &mu;s</td><td>908.8890 &mu;s</td><td>49.8193 &mu;s</td><td>280.8000 &mu;s</td><td>11400 B</td>
+</tr><tr><td>PartitionPruningSelect</td><td>61.3000 &mu;s</td><td>26.8747 &mu;s</td><td>1.4731 &mu;s</td><td>61.0000 &mu;s</td><td>3056 B</td>
+</tr><tr><td>InsertBatch10</td><td>298.5333 &mu;s</td><td>421.4629 &mu;s</td><td>23.1018 &mu;s</td><td>285.8000 &mu;s</td><td>19560 B</td>
+</tr><tr><td>BatchInsert10</td><td>353.9000 &mu;s</td><td>962.6896 &mu;s</td><td>52.7683 &mu;s</td><td>363.2000 &mu;s</td><td>13920 B</td>
+</tr><tr><td>BatchInsert100</td><td>591.7667 &mu;s</td><td>869.9106 &mu;s</td><td>47.6827 &mu;s</td><td>597.2000 &mu;s</td><td>43280 B</td>
+</tr><tr><td>BatchMixedReadWrite</td><td>246.9000 &mu;s</td><td>475.8885 &mu;s</td><td>26.0851 &mu;s</td><td>235.1000 &mu;s</td><td>12360 B</td>
+</tr><tr><td>BatchScalar</td><td>231.1000 &mu;s</td><td>21.0397 &mu;s</td><td>1.1533 &mu;s</td><td>231.5000 &mu;s</td><td>12856 B</td>
+</tr><tr><td>BatchNonQuery</td><td>307.6000 &mu;s</td><td>1,213.8740 &mu;s</td><td>66.5365 &mu;s</td><td>296.2000 &mu;s</td><td>13120 B</td>
+</tr><tr><td>BatchReaderMultiResult</td><td>275.8333 &mu;s</td><td>266.5228 &mu;s</td><td>14.6090 &mu;s</td><td>281.2000 &mu;s</td><td>11512 B</td>
+</tr><tr><td>BatchTransactionControl</td><td>275.5333 &mu;s</td><td>474.8043 &mu;s</td><td>26.0256 &mu;s</td><td>274.2000 &mu;s</td><td>9760 B</td>
+</tr><tr><td>ParseMultiStatementBatch</td><td>6.1667 &mu;s</td><td>57.5280 &mu;s</td><td>3.1533 &mu;s</td><td>6.0000 &mu;s</td><td>2488 B</td>
+</tr><tr><td>RowCountInBatch</td><td>266.7000 &mu;s</td><td>1,118.4696 &mu;s</td><td>61.3071 &mu;s</td><td>243.1000 &mu;s</td><td>10176 B</td>
+</tr><tr><td>ConnectionOpen</td><td>44.8000 &mu;s</td><td>209.4217 &mu;s</td><td>11.4791 &mu;s</td><td>49.6000 &mu;s</td><td>1792 B</td>
+</tr><tr><td>CreateSchema</td><td>156.2333 &mu;s</td><td>496.4986 &mu;s</td><td>27.2148 &mu;s</td><td>158.4000 &mu;s</td><td>3968 B</td>
+</tr><tr><td>InsertSingle</td><td>221.0000 &mu;s</td><td>125.3252 &mu;s</td><td>6.8695 &mu;s</td><td>218.8000 &mu;s</td><td>10048 B</td>
+</tr><tr><td>InsertCustomStartId</td><td>213.0667 &mu;s</td><td>379.5586 &mu;s</td><td>20.8049 &mu;s</td><td>202.9000 &mu;s</td><td>12712 B</td>
+</tr><tr><td>InsertBatch100</td><td>865.5333 &mu;s</td><td>569.0589 &mu;s</td><td>31.1920 &mu;s</td><td>880.3000 &mu;s</td><td>117192 B</td>
+</tr><tr><td>InsertBatch100Parallel</td><td>2,720.0000 &mu;s</td><td>725.5499 &mu;s</td><td>39.7698 &mu;s</td><td>2,700.0000 &mu;s</td><td>200224 B</td>
+</tr><tr><td>SelectByPk</td><td>60.8000 &mu;s</td><td>126.7249 &mu;s</td><td>6.9462 &mu;s</td><td>57.3000 &mu;s</td><td>3672 B</td>
+</tr><tr><td>SelectJoin</td><td>80.0000 &mu;s</td><td>196.8886 &mu;s</td><td>10.7921 &mu;s</td><td>83.9000 &mu;s</td><td>3040 B</td>
+</tr><tr><td>UpdateByPk</td><td>241.2333 &mu;s</td><td>472.8481 &mu;s</td><td>25.9184 &mu;s</td><td>234.0000 &mu;s</td><td>11240 B</td>
+</tr><tr><td>UpdateDeleteRoundTrip</td><td>299.6667 &mu;s</td><td>790.3688 &mu;s</td><td>43.3228 &mu;s</td><td>285.9000 &mu;s</td><td>13112 B</td>
+</tr><tr><td>DeleteByPk</td><td>237.1667 &mu;s</td><td>415.5019 &mu;s</td><td>22.7751 &mu;s</td><td>239.3000 &mu;s</td><td>11584 B</td>
+</tr><tr><td>ParameterProjection</td><td>381.1000 &mu;s</td><td>788.5932 &mu;s</td><td>43.2255 &mu;s</td><td>384.9000 &mu;s</td><td>29272 B</td>
+</tr><tr><td>ParameterInsertSingle</td><td>323.9000 &mu;s</td><td>509.1698 &mu;s</td><td>27.9093 &mu;s</td><td>321.8000 &mu;s</td><td>17360 B</td>
+</tr><tr><td>ParameterSelectByNameMatrix</td><td>90.0000 &mu;s</td><td>339.7205 &mu;s</td><td>18.6212 &mu;s</td><td>83.5000 &mu;s</td><td>8352 B</td>
+</tr><tr><td>ParameterSelectByIdMatrix</td><td>103.9000 &mu;s</td><td>97.2923 &mu;s</td><td>5.3329 &mu;s</td><td>102.1000 &mu;s</td><td>8712 B</td>
+</tr><tr><td>ParameterRoundTripMatrix</td><td>540.5333 &mu;s</td><td>691.9744 &mu;s</td><td>37.9295 &mu;s</td><td>537.7000 &mu;s</td><td>36536 B</td>
+</tr><tr><td>ParameterTypeMatrix</td><td>452.0667 &mu;s</td><td>1,739.7150 &mu;s</td><td>95.3597 &mu;s</td><td>405.1000 &mu;s</td><td>57256 B</td>
+</tr><tr><td>ParameterDateCurrencyMatrix</td><td>375.4000 &mu;s</td><td>729.9587 &mu;s</td><td>40.0115 &mu;s</td><td>352.6000 &mu;s</td><td>21368 B</td>
+</tr><tr><td>TypedFieldStorageMatrix</td><td>652.4000 &mu;s</td><td>848.0035 &mu;s</td><td>46.4819 &mu;s</td><td>659.7000 &mu;s</td><td>199168 B</td>
+</tr><tr><td>TypedFieldFunctionMatrix</td><td>520.8000 &mu;s</td><td>446.9824 &mu;s</td><td>24.5006 &mu;s</td><td>520.6000 &mu;s</td><td>80264 B</td>
+</tr><tr><td>TypedFieldCalculationMatrix</td><td>335.4667 &mu;s</td><td>1,101.2627 &mu;s</td><td>60.3639 &mu;s</td><td>340.6000 &mu;s</td><td>72696 B</td>
+</tr><tr><td>TypedFieldAndFunctionBlend</td><td>298.7667 &mu;s</td><td>725.5231 &mu;s</td><td>39.7684 &mu;s</td><td>278.3000 &mu;s</td><td>23080 B</td>
+</tr><tr><td>TypedFieldCompoundPredicateMatrix</td><td>245.1333 &mu;s</td><td>821.9690 &mu;s</td><td>45.0549 &mu;s</td><td>252.9000 &mu;s</td><td>12088 B</td>
+</tr><tr><td>TypedFieldCastCalculationMatrix</td><td>352.0500 &mu;s</td><td>556.5771 &mu;s</td><td>30.5079 &mu;s</td><td>365.3500 &mu;s</td><td>84488 B</td>
+</tr><tr><td>TypedFieldNullComparisonMatrix</td><td>294.7333 &mu;s</td><td>374.7846 &mu;s</td><td>20.5432 &mu;s</td><td>299.9000 &mu;s</td><td>64200 B</td>
+</tr><tr><td>TypedFieldTextLengthMatrix</td><td>330.9333 &mu;s</td><td>677.3050 &mu;s</td><td>37.1254 &mu;s</td><td>316.0000 &mu;s</td><td>69784 B</td>
+</tr><tr><td>TypedFieldTextCaseMatrix</td><td>392.4000 &mu;s</td><td>811.1812 &mu;s</td><td>44.4636 &mu;s</td><td>377.5000 &mu;s</td><td>88984 B</td>
+</tr><tr><td>TypedFieldPredicateMatrix</td><td>316.4000 &mu;s</td><td>472.5124 &mu;s</td><td>25.9000 &mu;s</td><td>305.3000 &mu;s</td><td>51464 B</td>
+</tr><tr><td>StoredProcedureCall</td><td>0.7333 &mu;s</td><td>10.3738 &mu;s</td><td>0.5686 &mu;s</td><td>0.9000 &mu;s</td><td>-</td>
+</tr><tr><td>RowCountAfterInsert</td><td>174.4333 &mu;s</td><td>366.1326 &mu;s</td><td>20.0690 &mu;s</td><td>168.5000 &mu;s</td><td>8608 B</td>
+</tr><tr><td>RowCountAfterUpdate</td><td>200.4333 &mu;s</td><td>333.4478 &mu;s</td><td>18.2774 &mu;s</td><td>204.7000 &mu;s</td><td>10328 B</td>
+</tr><tr><td>RowCountAfterSelect</td><td>52.6333 &mu;s</td><td>187.3190 &mu;s</td><td>10.2676 &mu;s</td><td>50.5000 &mu;s</td><td>1288 B</td>
+</tr><tr><td>ExecutionPlan</td><td>54.7333 &mu;s</td><td>59.8531 &mu;s</td><td>3.2808 &mu;s</td><td>53.2000 &mu;s</td><td>2848 B</td>
+</tr><tr><td>ExecutionPlanSelect</td><td>87.8333 &mu;s</td><td>829.6589 &mu;s</td><td>45.4764 &mu;s</td><td>73.3000 &mu;s</td><td>1840 B</td>
+</tr><tr><td>ExecutionPlanJoin</td><td>95.4333 &mu;s</td><td>1,078.5764 &mu;s</td><td>59.1204 &mu;s</td><td>76.1000 &mu;s</td><td>2136 B</td>
+</tr><tr><td>ExecutionPlanDml</td><td>50.6667 &mu;s</td><td>207.1473 &mu;s</td><td>11.3544 &mu;s</td><td>50.3000 &mu;s</td><td>1680 B</td>
+</tr><tr><td>DebugTraceSelect</td><td>50.4500 &mu;s</td><td>607.6748 &mu;s</td><td>33.3087 &mu;s</td><td>34.3500 &mu;s</td><td>2136 B</td>
+</tr><tr><td>DebugTraceBatch</td><td>102.2333 &mu;s</td><td>596.1018 &mu;s</td><td>32.6744 &mu;s</td><td>88.7000 &mu;s</td><td>6272 B</td>
+</tr><tr><td>DebugTraceJson</td><td>24.8833 &mu;s</td><td>121.5275 &mu;s</td><td>6.6613 &mu;s</td><td>22.7500 &mu;s</td><td>19000 B</td>
+</tr><tr><td>LastExecutionPlansHistory</td><td>88.7000 &mu;s</td><td>131.3548 &mu;s</td><td>7.2000 &mu;s</td><td>88.7000 &mu;s</td><td>2856 B</td>
+</tr><tr><td>Upsert</td><td>224.2000 &mu;s</td><td>551.8658 &mu;s</td><td>30.2496 &mu;s</td><td>222.2000 &mu;s</td><td>11160 B</td>
+</tr><tr><td>StringAggregate</td><td>56.5333 &mu;s</td><td>438.3710 &mu;s</td><td>24.0286 &mu;s</td><td>46.2000 &mu;s</td><td>2752 B</td>
+</tr><tr><td>DateScalar</td><td>36.9667 &mu;s</td><td>125.9918 &mu;s</td><td>6.9060 &mu;s</td><td>38.9000 &mu;s</td><td>1144 B</td>
+</tr><tr><td>StringAggregateOrdered</td><td>60.3667 &mu;s</td><td>178.2883 &mu;s</td><td>9.7726 &mu;s</td><td>59.6000 &mu;s</td><td>2800 B</td>
+</tr><tr><td>StringAggregateDistinct</td><td>62.0333 &mu;s</td><td>7.5955 &mu;s</td><td>0.4163 &mu;s</td><td>61.9000 &mu;s</td><td>1520 B</td>
+</tr><tr><td>StringAggregateCustomSeparator</td><td>96.8167 &mu;s</td><td>278.5520 &mu;s</td><td>15.2684 &mu;s</td><td>91.8500 &mu;s</td><td>3016 B</td>
+</tr><tr><td>StringAggregateLargeGroup</td><td>66.7167 &mu;s</td><td>23.4581 &mu;s</td><td>1.2858 &mu;s</td><td>67.2500 &mu;s</td><td>8088 B</td>
+</tr><tr><td>ParseStringAggregateWithinGroup</td><td>3.4667 &mu;s</td><td>4.5912 &mu;s</td><td>0.2517 &mu;s</td><td>3.5000 &mu;s</td><td>1144 B</td>
+</tr><tr><td>JsonScalarRead</td><td>117.1000 &mu;s</td><td>217.4679 &mu;s</td><td>11.9202 &mu;s</td><td>122.8000 &mu;s</td><td>2840 B</td>
+</tr><tr><td>JsonPathRead</td><td>51.4000 &mu;s</td><td>459.6875 &mu;s</td><td>25.1970 &mu;s</td><td>43.1000 &mu;s</td><td>1248 B</td>
+</tr><tr><td>JsonTypedFieldMatrix</td><td>514.5333 &mu;s</td><td>214.1003 &mu;s</td><td>11.7356 &mu;s</td><td>512.9000 &mu;s</td><td>82336 B</td>
+</tr><tr><td>ParseJsonExtract</td><td>6.9333 &mu;s</td><td>19.5074 &mu;s</td><td>1.0693 &mu;s</td><td>7.5000 &mu;s</td><td>800 B</td>
+</tr><tr><td>JsonInsertCast</td><td>42.8000 &mu;s</td><td>166.2182 &mu;s</td><td>9.1110 &mu;s</td><td>40.3000 &mu;s</td><td>2144 B</td>
+</tr><tr><td>CreateTableWithFK</td><td>257.1667 &mu;s</td><td>406.3985 &mu;s</td><td>22.2761 &mu;s</td><td>246.2000 &mu;s</td><td>13856 B</td>
+</tr><tr><td>CreateTableWithFKInsert</td><td>231.9000 &mu;s</td><td>594.9440 &mu;s</td><td>32.6109 &mu;s</td><td>229.6000 &mu;s</td><td>14256 B</td>
+</tr><tr><td>DropTable</td><td>125.7667 &mu;s</td><td>566.5383 &mu;s</td><td>31.0539 &mu;s</td><td>109.0000 &mu;s</td><td>4640 B</td>
+</tr><tr><td>TempTableCreateAndUse</td><td>176.6333 &mu;s</td><td>230.2639 &mu;s</td><td>12.6215 &mu;s</td><td>182.1000 &mu;s</td><td>3976 B</td>
+</tr><tr><td>TempTableCrossConnectionIsolation</td><td>247.6333 &mu;s</td><td>622.5156 &mu;s</td><td>34.1222 &mu;s</td><td>252.6000 &mu;s</td><td>10280 B</td>
+</tr><tr><td>ResetVolatileData</td><td>116.9667 &mu;s</td><td>195.7300 &mu;s</td><td>10.7286 &mu;s</td><td>113.5000 &mu;s</td><td>3584 B</td>
+</tr><tr><td>ResetAllVolatileData</td><td>74.0333 &mu;s</td><td>110.3305 &mu;s</td><td>6.0476 &mu;s</td><td>71.7000 &mu;s</td><td>2240 B</td>
+</tr><tr><td>ConnectionReopenAfterClose</td><td>90.9333 &mu;s</td><td>67.0400 &mu;s</td><td>3.6747 &mu;s</td><td>92.8000 &mu;s</td><td>1240 B</td>
+</tr><tr><td>FluentSchemaBuild</td><td>2.5333 &mu;s</td><td>2.7868 &mu;s</td><td>0.1528 &mu;s</td><td>2.5000 &mu;s</td><td>216 B</td>
+</tr><tr><td>FluentSeed100</td><td>15.8333 &mu;s</td><td>10.9968 &mu;s</td><td>0.6028 &mu;s</td><td>15.9000 &mu;s</td><td>11024 B</td>
+</tr><tr><td>FluentSeed1000</td><td>92.3333 &mu;s</td><td>479.9775 &mu;s</td><td>26.3092 &mu;s</td><td>84.0000 &mu;s</td><td>106744 B</td>
+</tr><tr><td>FluentScenarioCompose</td><td>13.0333 &mu;s</td><td>23.4581 &mu;s</td><td>1.2858 &mu;s</td><td>12.5000 &mu;s</td><td>3200 B</td>
+</tr><tr><td>SchemaSnapshotExport</td><td>13.1500 &mu;s</td><td>35.6103 &mu;s</td><td>1.9519 &mu;s</td><td>13.0500 &mu;s</td><td>232 B</td>
+</tr><tr><td>SchemaSnapshotToJson</td><td>32.1667 &mu;s</td><td>174.5147 &mu;s</td><td>9.5657 &mu;s</td><td>27.1000 &mu;s</td><td>16728 B</td>
+</tr><tr><td>SchemaSnapshotLoadJson</td><td>23.4333 &mu;s</td><td>171.7754 &mu;s</td><td>9.4156 &mu;s</td><td>18.3000 &mu;s</td><td>2368 B</td>
+</tr><tr><td>SchemaSnapshotApply</td><td>14.2667 &mu;s</td><td>51.0281 &mu;s</td><td>2.7970 &mu;s</td><td>15.3000 &mu;s</td><td>232 B</td>
+</tr><tr><td>SchemaSnapshotRoundTrip</td><td>71.4333 &mu;s</td><td>64.8957 &mu;s</td><td>3.5572 &mu;s</td><td>69.9000 &mu;s</td><td>18024 B</td>
+</tr><tr><td>SchemaSnapshotCompare</td><td>63.6000 &mu;s</td><td>444.3835 &mu;s</td><td>24.3582 &mu;s</td><td>55.4000 &mu;s</td><td>21264 B</td>
+</tr><tr><td>TemporalCurrentTimestamp</td><td>50.0000 &mu;s</td><td>210.3257 &mu;s</td><td>11.5287 &mu;s</td><td>54.5000 &mu;s</td><td>1144 B</td>
+</tr><tr><td>TemporalDateAdd</td><td>59.3000 &mu;s</td><td>180.8615 &mu;s</td><td>9.9136 &mu;s</td><td>59.9000 &mu;s</td><td>1160 B</td>
+</tr><tr><td>TemporalNowWhere</td><td>111.2667 &mu;s</td><td>369.6969 &mu;s</td><td>20.2643 &mu;s</td><td>104.7000 &mu;s</td><td>3032 B</td>
+</tr><tr><td>TemporalNowOrderBy</td><td>71.3333 &mu;s</td><td>697.3646 &mu;s</td><td>38.2249 &mu;s</td><td>54.4000 &mu;s</td><td>2776 B</td>
+</tr><tr><td>TemporalFieldMatrix</td><td>387.3333 &mu;s</td><td>1,708.1000 &mu;s</td><td>93.6267 &mu;s</td><td>350.9000 &mu;s</td><td>68872 B</td>
+</tr><tr><td>TemporalComparisonMatrix</td><td>589.8333 &mu;s</td><td>2,072.7489 &mu;s</td><td>113.6144 &mu;s</td><td>541.0000 &mu;s</td><td>48136 B</td>
+</tr><tr><td>TemporalArithmeticMatrix</td><td>423.4333 &mu;s</td><td>471.7064 &mu;s</td><td>25.8558 &mu;s</td><td>422.8000 &mu;s</td><td>55008 B</td>
+</tr><tr><td>TransactionCommit</td><td>473.2000 &mu;s</td><td>337.2228 &mu;s</td><td>18.4843 &mu;s</td><td>466.5000 &mu;s</td><td>12576 B</td>
+</tr><tr><td>TransactionRollback</td><td>542.2333 &mu;s</td><td>2,481.6803 &mu;s</td><td>136.0293 &mu;s</td><td>513.6000 &mu;s</td><td>14216 B</td>
+</tr><tr><td>TransactionalUpdateDeleteCommit</td><td>224.6833 &mu;s</td><td>753.7469 &mu;s</td><td>41.3154 &mu;s</td><td>208.4500 &mu;s</td><td>13408 B</td>
+</tr><tr><td>ParameterTransactionCommit</td><td>503.9333 &mu;s</td><td>1,028.0792 &mu;s</td><td>56.3525 &mu;s</td><td>511.2000 &mu;s</td><td>93624 B</td>
+</tr><tr><td>ParameterTransactionRollback</td><td>414.7333 &mu;s</td><td>1,545.3890 &mu;s</td><td>84.7080 &mu;s</td><td>386.3000 &mu;s</td><td>30248 B</td>
+</tr><tr><td>SavepointCreate</td><td>55.9333 &mu;s</td><td>296.7303 &mu;s</td><td>16.2648 &mu;s</td><td>49.1000 &mu;s</td><td>4464 B</td>
+</tr><tr><td>RollbackToSavepoint</td><td>454.0000 &mu;s</td><td>1,031.4869 &mu;s</td><td>56.5393 &mu;s</td><td>460.0000 &mu;s</td><td>14800 B</td>
+</tr><tr><td>ReleaseSavepoint</td><td>39.5000 &mu;s</td><td>153.8434 &mu;s</td><td>8.4327 &mu;s</td><td>36.6000 &mu;s</td><td>3424 B</td>
+</tr><tr><td>NestedSavepointFlow</td><td>355.7667 &mu;s</td><td>482.6502 &mu;s</td><td>26.4557 &mu;s</td><td>356.4000 &mu;s</td><td>18648 B</td>
+</tr><tr><td>TempTableRollback</td><td>79.1667 &mu;s</td><td>258.0589 &mu;s</td><td>14.1451 &mu;s</td><td>71.0000 &mu;s</td><td>4592 B</td>
 </tr></tbody></table>
 </body>
 </html>

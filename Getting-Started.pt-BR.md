@@ -55,7 +55,7 @@ Use [Escolha do Provider](Provider-Selection.pt-BR) quando precisar decidir o pa
 
 ## Entenda os frameworks alvo
 
-Os pacotes de produção seguem os targets centrais de `src/Directory.Build.props`:
+Os pacotes de produção seguem os targets centrais de `src/code/Directory.Build.props`:
 
 - `net462`
 - `netstandard2.0`
