@@ -42,7 +42,7 @@ Pacote: `DbSqlLikeMem.Firebird`
 - O comportamento exato do optimizer e do engine continua pertencendo à validação com Firebird real
 - Use a página de compatibilidade antes de depender de PSQL avançado ou SQL dinâmico do Firebird em asserts de teste
 - O suporte a `EXECUTE STATEMENT` externo ainda é uma aproximacao do mock para roteamento de fonte de dados e isolamento
-- O catálogo de benchmark já inclui Firebird, e a suíte em memória agora também cobre o slice `ExecuteBlockSqlState23000` de `EXECUTE BLOCK` com `WHEN SQLSTATE`, mas o lado externo da comparação ainda está sendo concluído
+- O catálogo de benchmark já inclui Firebird, e tanto a suíte em memória quanto a suíte Firebird Testcontainers agora cobrem o slice `ExecuteBlockSqlState23000` de `EXECUTE BLOCK` com `WHEN SQLSTATE`; uma cobertura mais ampla de benchmark Firebird ainda está pendente
 
 ## Páginas relacionadas
 

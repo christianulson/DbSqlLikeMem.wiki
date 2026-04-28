@@ -739,107 +739,108 @@ Source files:
 
 ## Firebird
 
-| Feature | DbSqlLikeMem | External | Diff | Percent | Result | Description |
+| Feature | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |
 | Cross apply projection | N/A | N/A | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE simple | 463,47 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
-| Distinct projection | 422,33 μs | N/A | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
-| Group by HAVING | 667,83 μs | N/A | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
+| CTE simple | 229,17 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
+| Distinct projection | 276,83 μs | N/A | - | - | - | Complex comparison benchmark for DISTINCT projection and deduplication. |
+| Group by HAVING | 386,17 μs | N/A | - | - | - | Complex comparison benchmark for grouped aggregates with HAVING. |
 | Merge basic | N/A | N/A | - | - | - | Provider-specific alias for the upsert path. |
-| Multi-join aggregate | 652,17 μs | N/A | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
+| Multi-join aggregate | 561,47 μs | N/A | - | - | - | Complex comparison benchmark for multi-join aggregate workloads. |
 | Outer apply projection | N/A | N/A | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | 438,13 μs | N/A | - | - | - | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | 12,28 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | 7,40 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | 7,27 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | 14,40 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | 11,57 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | 411,32 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Paged name projection | 252,80 μs | N/A | - | - | - | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | 7,07 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | 5,57 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | 5,83 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | 4,70 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | 4,77 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | 411,73 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
 | Pivot count | N/A | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Returning insert | 746,10 μs | N/A | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | 915,60 μs | N/A | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Select BETWEEN LIKE ORDER BY | 373,73 μs | N/A | - | - | - | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | 600,80 μs | N/A | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
-| Select EXISTS predicate | 441,05 μs | N/A | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
-| Select IN subquery | 632,73 μs | N/A | - | - | - | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | 465,90 μs | N/A | - | - | - | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | 554,38 μs | N/A | - | - | - | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | 545,10 μs | N/A | - | - | - | Complex query benchmark using a NOT IN sub-select predicate. |
-| Select scalar CASE matrix | 951,10 μs | N/A | - | - | - | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | 271,68 μs | N/A | - | - | - | Complex query benchmark using a scalar sub-select. |
-| UNION ALL projection | 387,33 μs | N/A | - | - | - | Complex comparison benchmark for UNION ALL projections. |
-| UNION projection | 775,53 μs | N/A | - | - | - | Complex query benchmark for UNION over compatible projections. |
-| Window FIRST_VALUE and LAST_VALUE | 432,27 μs | N/A | - | - | - | Backlog benchmark for first/last value window functions. |
-| Window LAG | 702,27 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | 515,07 μs | N/A | - | - | - | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | 675,33 μs | N/A | - | - | - | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | 660,00 μs | N/A | - | - | - | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | 1.208,30 μs | N/A | - | - | - | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | 1.195,83 μs | N/A | - | - | - | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | 370,85 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
+| Returning insert | 941,45 μs | N/A | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | 1.036,03 μs | N/A | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Select BETWEEN LIKE ORDER BY | 334,80 μs | N/A | - | - | - | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | 695,17 μs | N/A | - | - | - | Complex comparison benchmark for correlated subquery aggregation. |
+| Select EXISTS predicate | 386,23 μs | N/A | - | - | - | Complex comparison benchmark for EXISTS subqueries over users/orders datasets. |
+| Select IN subquery | 385,47 μs | N/A | - | - | - | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | 352,30 μs | N/A | - | - | - | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | 465,30 μs | N/A | - | - | - | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | 446,63 μs | N/A | - | - | - | Complex query benchmark using a NOT IN sub-select predicate. |
+| Select scalar CASE matrix | 808,13 μs | N/A | - | - | - | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | 211,23 μs | N/A | - | - | - | Complex query benchmark using a scalar sub-select. |
+| UNION ALL projection | 401,53 μs | N/A | - | - | - | Complex comparison benchmark for UNION ALL projections. |
+| UNION projection | 424,43 μs | N/A | - | - | - | Complex query benchmark for UNION over compatible projections. |
+| Window FIRST_VALUE and LAST_VALUE | 542,00 μs | N/A | - | - | - | Backlog benchmark for first/last value window functions. |
+| Window LAG | 365,77 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | 548,03 μs | N/A | - | - | - | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | 440,50 μs | N/A | - | - | - | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | 342,67 μs | N/A | - | - | - | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | 1.409,47 μs | N/A | - | - | - | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | 845,27 μs | N/A | - | - | - | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | 322,80 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |
-| Batch insert 10 | 1.145,20 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | 2.357,27 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | 921,30 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | 706,32 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | 709,57 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
-| Batch scalar | 885,13 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | 550,97 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | 1.211,28 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | 4.468,77 μs | N/A | - | - | - | Measures the insertion of one hundred rows in a sequential batch workload. |
-| Insert batch 100 parallel | 5.361,32 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | 7,90 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | 468,47 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
+| Batch insert 10 | 1.813,33 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | 4.160,37 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | 1.188,20 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | 1.158,00 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | 1.088,00 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
+| Batch scalar | 1.057,17 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | 903,33 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | 1.715,27 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | 8.088,87 μs | N/A | - | - | - | Measures the insertion of one hundred rows in a sequential batch workload. |
+| Insert batch 100 parallel | 10.965,67 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | 4,20 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | 913,17 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |
-| Connection open | 110,75 μs | N/A | - | - | - | Measures the overhead to create and open a fresh provider connection. |
-| Delete by PK | 1.005,62 μs | N/A | - | - | - | Measures deleting one row identified by primary key. |
-| Insert custom start id | 1.179,20 μs | N/A | - | - | - | Measures inserting rows starting from a custom id. |
-| Insert single row | 885,90 μs | N/A | - | - | - | Measures a single-row insert path end-to-end. |
-| Parameter insert single | 992,10 μs | N/A | - | - | - | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | 1.297,53 μs | N/A | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Row count after insert | 479,92 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | 276,27 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | 529,27 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | 324,47 μs | N/A | - | - | - | Measures point lookup by primary key. |
-| Select join | 337,30 μs | N/A | - | - | - | Measures a representative joined read query across benchmark tables. |
+| Connection open | 37,03 μs | N/A | - | - | - | Measures the overhead to create and open a fresh provider connection. |
+| Delete by PK | 1.014,70 μs | N/A | - | - | - | Measures deleting one row identified by primary key. |
+| Insert custom start id | 1.170,20 μs | N/A | - | - | - | Measures inserting rows starting from a custom id. |
+| Insert single row | 920,30 μs | N/A | - | - | - | Measures a single-row insert path end-to-end. |
+| Parameter insert single | 905,53 μs | N/A | - | - | - | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | 0,17 μs | N/A | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Row count after insert | 734,50 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | 181,87 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | 832,33 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | 319,90 μs | N/A | - | - | - | Measures point lookup by primary key. |
+| Select join | 372,48 μs | N/A | - | - | - | Measures a representative joined read query across benchmark tables. |
 | Sequence next value | pending | N/A | - | - | - | Measures obtaining the next value from a database sequence or equivalent. |
-| Stored procedure call | 569,52 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Update by PK | 696,30 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
-| Upsert | 966,77 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
+| Stored procedure call | 264,27 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Update by PK | 1.082,77 μs | N/A | - | - | - | Measures updating one row identified by primary key. |
+| Upsert | 1.102,50 μs | N/A | - | - | - | Measures the provider-specific upsert path. |
 | **Dialect** |  |  |  |  |  |  |
-| Parse string aggregate within group | 7,63 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| String aggregate | 271,70 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
-| String aggregate custom separator | 411,32 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | 307,77 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
-| String aggregate large group | 485,53 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | 306,82 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| Parse string aggregate within group | 4,47 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| String aggregate | 258,57 μs | N/A | - | - | - | Measures provider string aggregation with default ordering/shape. |
+| String aggregate custom separator | 277,77 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | 347,43 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
+| String aggregate large group | 443,88 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | 330,63 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
 | **Json** |  |  |  |  |  |  |
 | JSON insert cast | N/A | N/A | - | - | - | JSON insert/extract flow including type coercion and cast overhead. |
 | JSON path read | N/A | N/A | - | - | - | Path-oriented JSON extraction with nested traversal. |
 | JSON scalar read | N/A | N/A | - | - | - | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| Parse JSON extract | 7,78 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| Parse JSON extract | 4,00 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |
-| Create schema | 355,30 μs | N/A | - | - | - | Measures the cost to create the base benchmark schema and required objects. |
-| Create table with FK | 544,17 μs | N/A | - | - | - | Measures the cost to create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | 561,30 μs | N/A | - | - | - | Measures the cost to create the foreign-key tables and insert a referenced row. |
-| Drop table | 265,23 μs | N/A | - | - | - | Measures the cost to drop the benchmark users table created by the DDL workflow. |
+| Create schema | 523,07 μs | N/A | - | - | - | Measures the cost to create the base benchmark schema and required objects. |
+| Create table with FK | 831,03 μs | N/A | - | - | - | Measures the cost to create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | 848,98 μs | N/A | - | - | - | Measures the cost to create the foreign-key tables and insert a referenced row. |
+| Drop table | 556,93 μs | N/A | - | - | - | Measures the cost to drop the benchmark users table created by the DDL workflow. |
 | **Temporal** |  |  |  |  |  |  |
-| Date scalar | 288,93 μs | N/A | - | - | - | Measures a representative scalar date/time expression. |
-| Temporal current timestamp | 256,87 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | 328,83 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal NOW in ORDER BY | 289,98 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | 138,67 μs | N/A | - | - | - | Predicate evaluation with current time function. |
+| Date scalar | 154,23 μs | N/A | - | - | - | Measures a representative scalar date/time expression. |
+| Temporal current timestamp | 164,70 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | 199,87 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal NOW in ORDER BY | 211,90 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | 121,68 μs | N/A | - | - | - | Predicate evaluation with current time function. |
 | **Transactions** |  |  |  |  |  |  |
-| Nested savepoint flow | 929,50 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Release savepoint | 88,03 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | 954,02 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | 93,00 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transaction commit | 975,13 μs | N/A | - | - | - | Measures transaction commit overhead for a small write workload. |
-| Transaction rollback | 959,47 μs | N/A | - | - | - | Measures transaction rollback overhead for a small write workload. |
+| Nested savepoint flow | 1.077,47 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Release savepoint | 57,07 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | 1.132,27 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | 56,83 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transaction commit | 992,43 μs | N/A | - | - | - | Measures transaction commit overhead for a small write workload. |
+| Transaction rollback | 1.092,02 μs | N/A | - | - | - | Measures transaction rollback overhead for a small write workload. |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Firebird_DbSqlLikeMem_Benchmarks-report.html
+- ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Firebird_Testcontainers_Benchmarks-report.html
 
 ## DB2
 

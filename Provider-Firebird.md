@@ -42,7 +42,7 @@ Package: `DbSqlLikeMem.Firebird`
 - Exact optimizer and engine behavior still belongs to real Firebird validation
 - Use the compatibility page before relying on advanced Firebird PSQL or dynamic SQL in test assertions
 - External `EXECUTE STATEMENT` support is still a mock approximation for data-source routing and isolation handling
-- The benchmark catalog already includes Firebird, and the in-memory suite now also covers the `ExecuteBlockSqlState23000` `EXECUTE BLOCK` `WHEN SQLSTATE` slice, but the external comparison side is still being completed
+- The benchmark catalog already includes Firebird, and both the in-memory suite and the Firebird Testcontainers suite now cover the `ExecuteBlockSqlState23000` `EXECUTE BLOCK` `WHEN SQLSTATE` slice; broader Firebird benchmark coverage is still pending
 
 ## Related pages
 
