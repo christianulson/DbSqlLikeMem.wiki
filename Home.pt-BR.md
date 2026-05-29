@@ -8,6 +8,7 @@ Esta wiki foi organizada para desenvolvedores que precisam instalar a biblioteca
 
 ## Último Comparativo
 
+- [Página inicial dos resultados](BenchmarkResults/Home.pt-BR)
 - [Comparativo contra Bancos](performance-matrix)
 - [Comparativo Features Especificas do App](performance-matrix-app-specific)
 

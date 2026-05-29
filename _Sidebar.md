@@ -27,6 +27,7 @@
 ## English Advanced Guides
 
 - [Observability and Debugging](Observability-and-Debugging)
+- [Benchmark Results](BenchmarkResults/Home)
 - [Provider-Specific Recipes](Provider-Specific-Recipes)
 - [Examples by Architecture](Examples-by-Architecture)
 - [Migration from Real DB Tests](Migration-from-Real-DB-Tests)
@@ -80,6 +81,7 @@
 ## Guias Avançados em Português
 
 - [Observabilidade e Debugging](Observability-and-Debugging.pt-BR)
+- [Resultados de Benchmark](BenchmarkResults/Home.pt-BR)
 - [Receitas Específicas por Provider](Provider-Specific-Recipes.pt-BR)
 - [Exemplos por Arquitetura](Examples-by-Architecture.pt-BR)
 - [Migração de Testes com Banco Real](Migration-from-Real-DB-Tests.pt-BR)

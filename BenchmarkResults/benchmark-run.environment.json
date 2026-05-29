@@ -1,0 +1,13 @@
+{
+  "runId": "full-20260529015828031",
+  "jobId": "Full",
+  "environment": {
+    "profile": "full",
+    "os": "Microsoft Windows 10.0.26200",
+    "framework": "net8.0",
+    "runtime": ".NET 8.0.27",
+    "machine": "LAP-CHRIS",
+    "benchmarkDotNetVersion": "0.15.8.0",
+    "timestampUtc": "2026-05-29T01:58:28.0881605+00:00"
+  }
+}
