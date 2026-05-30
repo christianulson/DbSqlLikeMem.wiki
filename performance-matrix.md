@@ -2,139 +2,139 @@
 
 > Gerado automaticamente a partir dos relatórios `*-report-github.md` do BenchmarkDotNet e do catálogo `benchmark-feature-map.json`.
 > Percentual: valor positivo = app mais rápida; valor negativo = banco mais rápido.
-> Ambiente: profile=full; runId=full-20260529015828031; jobId=Full; os=Microsoft Windows 10.0.26200; framework=net8.0; runtime=.NET 8.0.27; timestampUtc=2026-05-29T01:58:28.0881605+00:00
+> Ambiente: profile=full; runId=full-20260530031957069; jobId=Full; os=Microsoft Windows 10.0.26200; framework=net8.0; runtime=.NET 8.0.27; timestampUtc=2026-05-30T03:19:57.1442771+00:00
 
 ## MySQL
 
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 5.698,82 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 8.218,53 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 2.349,23 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 677,55 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.681,93 μs | 2.239,15 μs | 557,22 μs | 24,89% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 8,72 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 591,64 μs | 3.552,98 μs | 2.961,34 μs | 83,35% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 857,67 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 5,02 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 600,12 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 524,34 μs | 2.162,66 μs | 1.638,32 μs | 75,75% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 697,24 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 1,88 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 972,58 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 665,63 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 1.445,96 μs | 2.342,22 μs | 896,26 μs | 38,27% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 944,75 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 3.220,15 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 1.190,93 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 844,80 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 2.824,20 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 3.343,48 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 2.127,84 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 2.882,78 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 4.180,74 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 2.845,40 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 3.682,70 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 2.415,80 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 3.208,88 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 3.366,45 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 4.479,40 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.827,35 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 2.315,20 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 646,34 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 856,43 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 908,55 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 2.115,53 μs | 172.786,44 μs | 170.670,92 μs | 98,78% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 5,45 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 1.355,94 μs | 1.766,72 μs | 410,78 μs | 23,25% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 1.188,90 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 978,56 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.767,53 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 745,65 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 566,19 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 559,15 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 667,78 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 1.584,10 μs | 2.195,78 μs | 611,68 μs | 27,86% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 561,18 μs | 1.702,04 μs | 1.140,86 μs | 67,03% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 11,41 μs | 12,40 μs | 0,99 μs | 7,98% | :white_check_mark: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 12,76 μs | 17,08 μs | 4,32 μs | 25,29% | :white_check_mark: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 20,30 μs | 13,74 μs | -6,56 μs | -47,74% | :x: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 14,10 μs | 15,30 μs | 1,20 μs | 7,84% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 11,00 μs | 13,15 μs | 2,15 μs | 16,35% | :white_check_mark: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 661,30 μs | 2.216,50 μs | 1.555,20 μs | 70,16% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 735,38 μs | 3.303,85 μs | 2.568,47 μs | 77,74% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 17.353,63 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 1.840,55 μs | 146.753,94 μs | 144.913,39 μs | 98,75% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 3.557,99 μs | 170.224,24 μs | 166.666,25 μs | 97,91% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.626,75 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 948,63 μs | 1.871,18 μs | 922,55 μs | 49,3% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 2.032,28 μs | 2.824,80 μs | 792,53 μs | 28,06% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 1.134,59 μs | 1.905,41 μs | 770,82 μs | 40,45% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 1.093,12 μs | 1.757,93 μs | 664,81 μs | 37,82% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 1.038,24 μs | 2.461,88 μs | 1.423,64 μs | 57,83% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 1.198,45 μs | 1.849,55 μs | 651,10 μs | 35,2% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 1.068,60 μs | 2.461,92 μs | 1.393,32 μs | 56,59% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 3.653,45 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.639,28 μs | 2.712,20 μs | 72,92 μs | 2,69% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 1.104,22 μs | 1.686,93 μs | 582,70 μs | 34,54% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 2.796,08 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 1.923,90 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 6,17 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 1.024,47 μs | 2.213,10 μs | 1.188,63 μs | 53,71% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 1.174,46 μs | 1.875,08 μs | 700,62 μs | 37,36% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 5.314,84 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 1.264,05 μs | 273,08 μs | -990,97 μs | -362,89% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 849,11 μs | 2.587,56 μs | 1.738,45 μs | 67,18% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 1.277,65 μs | 1.877,05 μs | 599,40 μs | 31,93% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 1.351,11 μs | 182,25 μs | -1.168,86 μs | -641,35% | :x: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 929,27 μs | 193,86 μs | -735,41 μs | -379,35% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 1.791,45 μs | 245,34 μs | -1.546,11 μs | -630,19% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 1.949,80 μs | 233,75 μs | -1.716,05 μs | -734,14% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 740,38 μs | 1.861,95 μs | 1.121,58 μs | 60,24% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 5.887,73 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 6.216,28 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 673,38 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.688,88 μs | 1.934,25 μs | 245,37 μs | 12,69% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 4,16 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 687,62 μs | 3.157,31 μs | 2.469,69 μs | 78,22% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 849,02 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 5,58 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 544,66 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 612,35 μs | 2.557,76 μs | 1.945,41 μs | 76,06% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 679,94 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 5,47 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 883,13 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 642,72 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 1.028,03 μs | 2.465,24 μs | 1.437,21 μs | 58,3% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 1.549,15 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 3.111,13 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 1.431,16 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 813,15 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 3.097,46 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 2.886,10 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 1.745,13 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 3.469,15 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 4.746,05 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 3.983,66 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 2.731,08 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 2.588,10 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 3.017,62 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 3.558,12 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 4.053,85 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 2.903,55 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 3.112,58 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 556,20 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 832,60 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 767,32 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 194.646,54 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 1.676,40 μs | 2.380,44 μs | 704,04 μs | 29,58% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 1.086,05 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 695,13 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 49.373,73 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 653,28 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 925,55 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 562,45 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 634,78 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 1.567,42 μs | 1.445,68 μs | -121,75 μs | -8,42% | :x: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 547,53 μs | 2.151,98 μs | 1.604,45 μs | 74,56% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 841,32 μs | 1.606,35 μs | 765,03 μs | 47,63% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 675,06 μs | 2.243,00 μs | 1.567,94 μs | 69,9% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 14.535,58 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 135.584,82 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 165.284,28 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 3.487,98 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 810,16 μs | 2.109,15 μs | 1.298,99 μs | 61,59% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 1.796,87 μs | 2.295,78 μs | 498,91 μs | 21,73% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 1.317,13 μs | 1.887,95 μs | 570,83 μs | 30,24% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 1.086,52 μs | 2.641,78 μs | 1.555,26 μs | 58,87% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 1.098,94 μs | 1.997,49 μs | 898,55 μs | 44,98% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 915,98 μs | 1.849,65 μs | 933,68 μs | 50,48% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 1.456,18 μs | 1.827,12 μs | 370,94 μs | 20,3% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 3.933,88 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 2.123,82 μs | 1.459,28 μs | -664,55 μs | -45,54% | :x: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 764,75 μs | 2.532,40 μs | 1.767,65 μs | 69,8% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 2.562,00 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 1.576,11 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 6,58 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 881,87 μs | 2.569,30 μs | 1.687,43 μs | 65,68% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 999,76 μs | 2.135,76 μs | 1.136,00 μs | 53,19% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 827,54 μs | 198,84 μs | -628,70 μs | -316,18% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 710,15 μs | 2.149,72 μs | 1.439,57 μs | 66,97% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 1.295,90 μs | 1.789,76 μs | 493,86 μs | 27,59% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 888,47 μs | 243,10 μs | -645,37 μs | -265,48% | :x: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 696,36 μs | 270,68 μs | -425,69 μs | -157,27% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 1.490,24 μs | 206,96 μs | -1.283,28 μs | -620,06% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 1.527,30 μs | 203,94 μs | -1.323,36 μs | -648,9% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 1.018,54 μs | 2.286,21 μs | 1.267,67 μs | 55,45% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 2.211,03 μs | 135.434,98 μs | 133.223,96 μs | 98,37% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 11.682,25 μs | 162.793,26 μs | 151.111,01 μs | 92,82% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 2.708,38 μs | 146.210,45 μs | 143.502,07 μs | 98,15% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 2.262,16 μs | 163.141,54 μs | 160.879,38 μs | 98,61% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 2.149,43 μs | 151.922,70 μs | 149.773,28 μs | 98,59% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 2.065,23 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 3.619,66 μs | 150.777,62 μs | 147.157,96 μs | 97,6% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 1.599,50 μs | 133.732,70 μs | 132.133,20 μs | 98,8% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 3.427,30 μs | 242.030,24 μs | 238.602,94 μs | 98,58% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 20.021,28 μs | 1.487.936,93 μs | 1.467.915,65 μs | 98,65% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 23.397,28 μs | 466.195,12 μs | 442.797,85 μs | 94,98% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 15,02 μs | 10,65 μs | -4,37 μs | -41,03% | :x: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 1.802,18 μs | 157.209,80 μs | 155.407,63 μs | 98,85% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 4.106,70 μs | 197.625,88 μs | 193.519,18 μs | 97,92% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 10.602,82 μs | 243.731,07 μs | 233.128,25 μs | 95,65% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 4.377,33 μs | 166.542,22 μs | 162.164,89 μs | 97,37% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 3.328,38 μs | 237.209,76 μs | 233.881,38 μs | 98,6% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 3.547,43 μs | 182.409,32 μs | 178.861,90 μs | 98,06% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 3.300,08 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 3.224,53 μs | 172.801,82 μs | 169.577,30 μs | 98,13% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 3.360,49 μs | 160.968,10 μs | 157.607,61 μs | 97,91% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 3.564,13 μs | 541.486,12 μs | 537.922,00 μs | 99,34% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 27.064,13 μs | 2.004.727,25 μs | 1.977.663,13 μs | 98,65% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 26.534,75 μs | 437.433,44 μs | 410.898,69 μs | 93,93% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 2.063,41 μs | 219.603,93 μs | 217.540,52 μs | 99,06% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 756,58 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 701,06 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 1.685,80 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 3.094,00 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 3.080,28 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 71,68 μs | 18.660,56 μs | 18.588,88 μs | 99,62% | :white_check_mark: |  |
-| Delete by PK | Active | 2.099,00 μs | 206.646,10 μs | 204.547,10 μs | 98,98% | :white_check_mark: |  |
-| Insert custom start id | Active | 3.305,10 μs | 158.645,34 μs | 155.340,24 μs | 97,92% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 2.437,64 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 799,13 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 1.698,89 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 2.031,52 μs | 138.312,22 μs | 136.280,70 μs | 98,53% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 2.682,10 μs | 114.168,48 μs | 111.486,38 μs | 97,65% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 3.299,00 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 5.282,70 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 2.468,15 μs | 171.920,15 μs | 169.452,00 μs | 98,56% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 2.432,41 μs | 149.702,83 μs | 147.270,42 μs | 98,38% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 3.937,19 μs | 141.405,55 μs | 137.468,36 μs | 97,22% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 668,09 μs | 976,80 μs | 308,71 μs | 31,6% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 747,17 μs | 2.744,70 μs | 1.997,53 μs | 72,78% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 2.491,34 μs | 133.766,08 μs | 131.274,74 μs | 98,14% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 2.949,56 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 1.618,52 μs | 141.343,86 μs | 139.725,34 μs | 98,85% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 313,60 μs | 2.460,20 μs | 2.146,60 μs | 87,25% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 2.245,98 μs | 172.932,44 μs | 170.686,46 μs | 98,7% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 480,66 μs | 2.636,28 μs | 2.155,62 μs | 81,77% | :white_check_mark: |  |
-| Select join | Active | 873,16 μs | 2.216,20 μs | 1.343,04 μs | 60,6% | :white_check_mark: |  |
-| Join count | Active | 939,90 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| All rows count | Active | 827,12 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 850,38 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 1.633,03 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 3.640,80 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 2.149,93 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 49,87 μs | 15.147,08 μs | 15.097,21 μs | 99,67% | :white_check_mark: |  |
+| Delete by PK | Active | 2.535,04 μs | 269.361,62 μs | 266.826,58 μs | 99,06% | :white_check_mark: |  |
+| Insert custom start id | Active | 4.255,04 μs | 202.887,41 μs | 198.632,37 μs | 97,9% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 2.385,90 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 835,28 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 1.826,30 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 2.812,32 μs | 158.140,54 μs | 155.328,22 μs | 98,22% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 2.113,13 μs | 201.431,98 μs | 199.318,85 μs | 98,95% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 3.405,44 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 4.353,43 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 2.072,85 μs | 188.599,10 μs | 186.526,25 μs | 98,9% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 2.425,23 μs | 161.794,50 μs | 159.369,28 μs | 98,5% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 3.368,85 μs | 235.632,85 μs | 232.264,00 μs | 98,57% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 603,95 μs | 2.047,05 μs | 1.443,10 μs | 70,5% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 738,16 μs | 2.420,30 μs | 1.682,14 μs | 69,5% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 2.334,76 μs | 199.137,78 μs | 196.803,02 μs | 98,83% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 2.910,49 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 1.357,50 μs | 166.838,00 μs | 165.480,50 μs | 99,19% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 437,69 μs | 1.999,10 μs | 1.561,41 μs | 78,11% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 1.647,43 μs | 195.881,65 μs | 194.234,23 μs | 99,16% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 617,05 μs | 2.260,69 μs | 1.643,64 μs | 72,71% | :white_check_mark: |  |
+| Select join | Active | 904,36 μs | 2.583,36 μs | 1.679,00 μs | 64,99% | :white_check_mark: |  |
+| Join count | Active | 931,43 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
 | Sequence CASE/WHERE matrix | Active | pending | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
 | Sequence current value | Active | pending | N/A | - | - | - | Read the current value from a database sequence after consumption. |
 | Sequence expression filter | Active | pending | N/A | - | - | - | Use a sequence expression inside a filtered query. |
@@ -144,114 +144,114 @@
 | Sequence next value | Active | pending | N/A | - | - | - |  |
 | Sequence select projection | Active | pending | N/A | - | - | - | Project the next sequence value in a SELECT query. |
 | Sequence temporal matrix | Active | pending | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 386,06 μs | 6,78 μs | -379,28 μs | -5594,1% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 7.889,53 μs | 186.546,19 μs | 178.656,67 μs | 95,77% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 6.779,80 μs | 169.880,00 μs | 163.100,20 μs | 96,01% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 7.576,06 μs | 161.982,12 μs | 154.406,06 μs | 95,32% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.077,58 μs | 157.097,92 μs | 154.020,35 μs | 98,04% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 5.813,95 μs | 177.815,56 μs | 172.001,61 μs | 96,73% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 6.745,11 μs | 173.181,00 μs | 166.435,89 μs | 96,11% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 5.786,24 μs | 162.910,67 μs | 157.124,43 μs | 96,45% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 5.802,25 μs | 190.363,83 μs | 184.561,58 μs | 96,95% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 6.092,88 μs | 175.152,51 μs | 169.059,63 μs | 96,52% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 6.423,90 μs | 167.428,83 μs | 161.004,93 μs | 96,16% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.524,80 μs | 168.802,13 μs | 166.277,33 μs | 98,5% | :white_check_mark: |  |
-| Update/delete round trip | Active | 2.986,22 μs | 201.352,70 μs | 198.366,48 μs | 98,52% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 2.869,94 μs | 156.907,40 μs | 154.037,46 μs | 98,17% | :white_check_mark: |  |
+| Stored procedure call | Active | 399,98 μs | 6,43 μs | -393,56 μs | -6125,37% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 8.263,80 μs | 342.544,78 μs | 334.280,98 μs | 97,59% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 5.507,55 μs | 360.344,24 μs | 354.836,69 μs | 98,47% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 6.177,35 μs | 250.389,54 μs | 244.212,19 μs | 97,53% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 3.231,33 μs | 280.554,02 μs | 277.322,70 μs | 98,85% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 5.090,15 μs | 296.705,32 μs | 291.615,17 μs | 98,28% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 6.010,94 μs | 237.067,95 μs | 231.057,01 μs | 97,46% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 5.025,83 μs | 251.650,63 μs | 246.624,81 μs | 98% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 7.072,30 μs | 344.408,48 μs | 337.336,18 μs | 97,95% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 6.155,70 μs | 277.350,63 μs | 271.194,93 μs | 97,78% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 6.563,75 μs | 242.712,76 μs | 236.149,01 μs | 97,3% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 2.434,40 μs | 307.588,88 μs | 305.154,47 μs | 99,21% | :white_check_mark: |  |
+| Update/delete round trip | Active | 3.507,70 μs | 311.906,78 μs | 308.399,08 μs | 98,88% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 2.670,93 μs | 156.599,20 μs | 153.928,28 μs | 98,29% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 357,02 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 357,60 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 4,93 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 353,68 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 149,48 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 4,36 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 6,84 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 6,78 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 9,29 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 4,31 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 5,57 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 354,80 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 2.293,83 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 389,22 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 393,28 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 503,69 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 394,85 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 5,41 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.221,25 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 4,52 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 1.765,46 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 295,94 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 12,19 μs | 15,15 μs | 2,96 μs | 19,54% | :white_check_mark: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 6,50 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 291,93 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 291,04 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 323,43 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 319,12 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 249,80 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 551,13 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 292,63 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 425,24 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 319,05 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 718,34 μs | 2.218,89 μs | 1.500,55 μs | 67,63% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 648,36 μs | 1.406,94 μs | 758,58 μs | 53,92% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 932,12 μs | 2.120,00 μs | 1.187,88 μs | 56,03% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 2.829,38 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 606,33 μs | 1.310,47 μs | 704,15 μs | 53,73% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 1.025,43 μs | 1.631,46 μs | 606,03 μs | 37,15% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.562,03 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 4.211,92 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 1.540,35 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 4.487,22 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 305,20 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 8,63 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 433,20 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 304,11 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 9,38 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 7,16 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 3,36 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 5,34 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 6,43 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 4,74 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 341,95 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 2.358,05 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 363,36 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 408,78 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 497,53 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 412,26 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 5,82 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 1.219,43 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 7,54 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 1.438,10 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 301,04 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 6,94 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 220,88 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 218,86 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 301,69 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 275,93 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 252,18 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 190,88 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 711,88 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 317,70 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 296,96 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 609,86 μs | 2.448,22 μs | 1.838,36 μs | 75,09% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 666,80 μs | 2.298,40 μs | 1.631,60 μs | 70,99% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 1.110,38 μs | 5.270,46 μs | 4.160,09 μs | 78,93% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 1.290,76 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 682,98 μs | 3.242,44 μs | 2.559,47 μs | 78,94% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 798,49 μs | 5.517,29 μs | 4.718,80 μs | 85,53% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 1.389,96 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 1.467,27 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 1.428,06 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 3.143,48 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 422,45 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 6,33 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 195,83 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 263,90 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 3,77 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 5,90 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 6,58 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 520,52 μs | 1.117,90 μs | 597,38 μs | 53,44% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 354,42 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 532,22 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 681,46 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 6,35 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 290,20 μs | 1.243,18 μs | 952,97 μs | 76,66% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 6,11 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 324,95 μs | 1.184,83 μs | 859,88 μs | 72,57% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 4,63 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 6.924,39 μs | 153.046,30 μs | 146.121,91 μs | 95,48% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 4,53 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 13,30 μs | 13,67 μs | 0,37 μs | 2,71% | :white_check_mark: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 6,48 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 6,40 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 359,18 μs | 1.900,68 μs | 1.541,50 μs | 81,1% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 513,49 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 622,72 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 527,83 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 6,28 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 452,88 μs | 1.975,05 μs | 1.522,17 μs | 77,07% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 5,70 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 563,61 μs | 1.335,20 μs | 771,59 μs | 57,79% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 6,11 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 6.741,60 μs | 162.020,00 μs | 155.278,40 μs | 95,84% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 9,34 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 1.035,05 μs | 129.411,25 μs | 128.376,20 μs | 99,2% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 1.840,46 μs | 270.250,91 μs | 268.410,45 μs | 99,32% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 1.574,06 μs | 279.096,05 μs | 277.521,99 μs | 99,44% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.141,71 μs | 130.589,92 μs | 129.448,21 μs | 99,13% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 1.637,28 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 633,01 μs | 145.106,17 μs | 144.473,16 μs | 99,56% | :white_check_mark: |  |
+| Create table | Active | 915,36 μs | 146.019,10 μs | 145.103,74 μs | 99,37% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 1.599,68 μs | 291.961,24 μs | 290.361,57 μs | 99,45% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 1.734,03 μs | 240.621,24 μs | 238.887,22 μs | 99,28% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 981,92 μs | 106.593,34 μs | 105.611,42 μs | 99,08% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 1.796,62 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 172,68 μs | 1.200,05 μs | 1.027,37 μs | 85,61% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 924,04 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 4.474,50 μs | 168.686,03 μs | 164.211,53 μs | 97,35% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 5.316,88 μs | 160.925,27 μs | 155.608,39 μs | 96,7% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 188,99 μs | 1.832,18 μs | 1.643,19 μs | 89,68% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 543,92 μs | 2.196,08 μs | 1.652,16 μs | 75,23% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 4,32 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 3,30 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 5,26 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 5.833,93 μs | 168.889,44 μs | 163.055,52 μs | 96,55% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 4,99 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 547,45 μs | 1.848,78 μs | 1.301,33 μs | 70,39% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 243,10 μs | 2.499,63 μs | 2.256,53 μs | 90,27% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 5,35 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 164,12 μs | 2.043,93 μs | 1.879,80 μs | 91,97% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 1.044,61 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 6.244,58 μs | 160.139,94 μs | 153.895,37 μs | 96,1% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 7.168,28 μs | 144.611,60 μs | 137.443,33 μs | 95,04% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 156,38 μs | 2.676,03 μs | 2.519,65 μs | 94,16% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 522,72 μs | 1.509,33 μs | 986,61 μs | 65,37% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 4,97 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 6,66 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 5,97 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 5.477,28 μs | 167.272,92 μs | 161.795,65 μs | 96,73% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 6,04 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 620,13 μs | 1.735,88 μs | 1.115,75 μs | 64,28% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 231,24 μs | 2.538,58 μs | 2.307,34 μs | 90,89% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 4,58 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 2.788,49 μs | 154.372,40 μs | 151.583,91 μs | 98,19% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 4.922,96 μs | 158.997,54 μs | 154.074,58 μs | 96,9% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 3.035,92 μs | 138.482,53 μs | 135.446,61 μs | 97,81% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 96,68 μs | 6.079,62 μs | 5.982,95 μs | 98,41% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.402,11 μs | 188.844,36 μs | 186.442,25 μs | 98,73% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 76,62 μs | 4.383,54 μs | 4.306,92 μs | 98,25% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 2.835,46 μs | 178.673,23 μs | 175.837,77 μs | 98,41% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 2.370,22 μs | 133.024,90 μs | 130.654,68 μs | 98,22% | :white_check_mark: |  |
-| Transaction rollback | Active | 1.868,64 μs | 136.210,97 μs | 134.342,33 μs | 98,63% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 2.853,07 μs | 163.732,53 μs | 160.879,45 μs | 98,26% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 5.138,30 μs | 133.765,11 μs | 128.626,81 μs | 96,16% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 2.255,35 μs | 153.349,26 μs | 151.093,91 μs | 98,53% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 118,95 μs | 3.757,76 μs | 3.638,81 μs | 96,83% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 2.005,55 μs | 134.854,88 μs | 132.849,33 μs | 98,51% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 86,88 μs | 3.356,23 μs | 3.269,36 μs | 97,41% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 2.651,95 μs | 160.142,66 μs | 157.490,71 μs | 98,34% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 1.668,35 μs | 132.644,33 μs | 130.975,98 μs | 98,74% | :white_check_mark: |  |
+| Transaction rollback | Active | 2.186,88 μs | 121.066,85 μs | 118.879,98 μs | 98,19% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.MySql_DbSqlLikeMem_Benchmarks-report.html
@@ -262,249 +262,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 4.493,80 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 6.866,82 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 1.577,42 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 660,97 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.621,26 μs | 2.193,72 μs | 572,46 μs | 26,1% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 5,45 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 654,73 μs | 1.493,84 μs | 839,11 μs | 56,17% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 955,60 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 4,58 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 637,70 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 587,24 μs | 2.270,32 μs | 1.683,08 μs | 74,13% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 803,93 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 3,96 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 796,88 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 830,76 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 982,50 μs | 2.304,73 μs | 1.322,23 μs | 57,37% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 783,65 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 3.098,30 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 1.261,53 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 750,23 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 4.259,28 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 3.047,33 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 2.286,18 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 2.711,65 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 4.911,77 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 3.096,78 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 3.366,08 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 2.810,28 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 2.961,20 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 2.882,02 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 5.674,43 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.923,73 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 2.847,08 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 638,40 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 790,88 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 720,78 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 2.524,20 μs | 67.131,04 μs | 64.606,84 μs | 96,24% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 5,74 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 1.526,68 μs | 1.478,30 μs | -48,38 μs | -3,27% | :x: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 1.080,22 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 738,88 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.646,40 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 846,47 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 595,32 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 630,53 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 660,46 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 1.675,46 μs | 2.017,98 μs | 342,52 μs | 16,97% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 624,61 μs | 2.306,23 μs | 1.681,62 μs | 72,92% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 11,62 μs | 9,80 μs | -1,82 μs | -18,57% | :x: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 15,64 μs | 16,44 μs | 0,80 μs | 4,87% | :white_check_mark: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 10,28 μs | 11,02 μs | 0,74 μs | 6,72% | :white_check_mark: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 11,13 μs | 11,20 μs | 0,07 μs | 0,62% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 13,00 μs | 13,65 μs | 0,65 μs | 4,76% | :white_check_mark: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 796,73 μs | 1.949,98 μs | 1.153,26 μs | 59,14% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 1.035,22 μs | 2.241,76 μs | 1.206,54 μs | 53,82% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 16.966,58 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 1.685,39 μs | 62.280,79 μs | 60.595,40 μs | 97,29% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 3.023,25 μs | 61.868,50 μs | 58.845,25 μs | 95,11% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.423,88 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 787,05 μs | 1.758,35 μs | 971,30 μs | 55,24% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.847,83 μs | 1.690,76 μs | -157,07 μs | -9,29% | :x: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 1.131,85 μs | 2.418,26 μs | 1.286,41 μs | 53,2% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 1.021,13 μs | 1.744,00 μs | 722,88 μs | 41,45% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 1.083,25 μs | 2.249,80 μs | 1.166,55 μs | 51,85% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 1.195,88 μs | 1.396,33 μs | 200,44 μs | 14,36% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 1.105,28 μs | 1.978,63 μs | 873,35 μs | 44,14% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 3.690,80 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.702,98 μs | 2.729,99 μs | 27,01 μs | 0,99% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 918,66 μs | 2.094,94 μs | 1.176,28 μs | 56,15% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 2.330,60 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 1.665,72 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 4,58 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 1.148,78 μs | 1.837,37 μs | 688,59 μs | 37,48% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 1.230,14 μs | 2.147,98 μs | 917,84 μs | 42,73% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 2.828,24 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 1.340,67 μs | 316,86 μs | -1.023,81 μs | -323,11% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 663,25 μs | 1.600,90 μs | 937,65 μs | 58,57% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 783,79 μs | 1.698,00 μs | 914,21 μs | 53,84% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 948,73 μs | 177,50 μs | -771,23 μs | -434,5% | :x: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 983,30 μs | 198,58 μs | -784,72 μs | -395,17% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 2.081,88 μs | 250,08 μs | -1.831,80 μs | -732,49% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 2.398,45 μs | 194,00 μs | -2.204,45 μs | -1136,31% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 543,46 μs | 1.765,06 μs | 1.221,60 μs | 69,21% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 6.848,73 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 19.257,80 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 702,68 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.836,70 μs | 1.562,35 μs | -274,35 μs | -17,56% | :x: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 9,17 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 741,43 μs | 2.817,25 μs | 2.075,82 μs | 73,68% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 1.019,84 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 5,18 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 948,75 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 564,13 μs | 1.847,20 μs | 1.283,08 μs | 69,46% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 982,48 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 4,40 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 727,85 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 648,05 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 1.454,42 μs | 2.885,66 μs | 1.431,24 μs | 49,6% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 1.258,28 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 3.706,44 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 1.087,47 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 737,12 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 2.609,00 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 3.969,08 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 1.897,28 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 2.442,50 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 4.790,20 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 3.596,38 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 3.246,85 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 3.135,95 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 3.032,90 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 3.925,63 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 4.298,20 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 2.005,63 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 2.415,23 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 769,42 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 693,73 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 887,70 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 74.718,88 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 1.803,23 μs | 2.360,60 μs | 557,38 μs | 23,61% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 943,00 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 952,04 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 53.018,33 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 667,90 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 617,67 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 624,00 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 737,74 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 1.575,43 μs | 3.689,31 μs | 2.113,88 μs | 57,3% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 700,40 μs | 4.650,52 μs | 3.950,12 μs | 84,94% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 1.016,42 μs | 2.376,63 μs | 1.360,21 μs | 57,23% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 936,64 μs | 1.796,05 μs | 859,41 μs | 47,85% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 16.697,00 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 66.235,34 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 74.417,10 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 2.465,87 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 866,10 μs | 2.373,81 μs | 1.507,71 μs | 63,51% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 1.963,90 μs | 2.326,35 μs | 362,45 μs | 15,58% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 1.064,08 μs | 2.574,81 μs | 1.510,74 μs | 58,67% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 1.086,33 μs | 1.514,58 μs | 428,25 μs | 28,27% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 1.296,37 μs | 1.487,85 μs | 191,48 μs | 12,87% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 1.168,42 μs | 3.487,76 μs | 2.319,34 μs | 66,5% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 1.285,08 μs | 2.178,50 μs | 893,43 μs | 41,01% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 3.805,15 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 2.303,96 μs | 2.942,15 μs | 638,19 μs | 21,69% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 1.004,15 μs | 2.483,78 μs | 1.479,63 μs | 59,57% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 2.559,73 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 2.115,00 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 5,68 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 1.048,34 μs | 2.038,23 μs | 989,89 μs | 48,57% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 1.069,15 μs | 1.441,40 μs | 372,25 μs | 25,83% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 2.335,28 μs | 360,00 μs | -1.975,28 μs | -548,69% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 899,46 μs | 2.084,03 μs | 1.184,57 μs | 56,84% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 1.383,70 μs | 2.100,50 μs | 716,80 μs | 34,13% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 1.487,10 μs | 181,10 μs | -1.306,00 μs | -721,15% | :x: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 1.052,80 μs | 196,18 μs | -856,63 μs | -436,66% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 2.783,33 μs | 209,28 μs | -2.574,05 μs | -1229,96% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 3.281,48 μs | 212,68 μs | -3.068,80 μs | -1442,92% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 809,93 μs | 1.487,73 μs | 677,80 μs | 45,56% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 2.276,01 μs | 66.135,65 μs | 63.859,64 μs | 96,56% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 8.374,05 μs | 72.933,70 μs | 64.559,65 μs | 88,52% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 2.650,40 μs | 66.139,60 μs | 63.489,20 μs | 95,99% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 2.517,70 μs | 69.148,15 μs | 66.630,45 μs | 96,36% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 2.459,00 μs | 72.634,91 μs | 70.175,91 μs | 96,61% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 1.862,30 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 2.771,98 μs | 72.764,54 μs | 69.992,56 μs | 96,19% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 2.046,40 μs | 68.940,72 μs | 66.894,32 μs | 97,03% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 3.458,48 μs | 106.669,27 μs | 103.210,80 μs | 96,76% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 19.615,53 μs | 521.415,22 μs | 501.799,69 μs | 96,24% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 29.553,73 μs | 236.507,66 μs | 206.953,93 μs | 87,5% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 15,21 μs | 12,28 μs | -2,93 μs | -23,86% | :x: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 1.591,63 μs | 64.249,32 μs | 62.657,70 μs | 97,52% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 1.937,26 μs | 72.541,15 μs | 70.603,89 μs | 97,33% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 8.649,24 μs | 66.701,48 μs | 58.052,24 μs | 87,03% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 2.322,45 μs | 68.915,20 μs | 66.592,75 μs | 96,63% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 2.650,08 μs | 72.126,62 μs | 69.476,55 μs | 96,33% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 2.846,80 μs | 76.850,61 μs | 74.003,81 μs | 96,3% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 1.991,45 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 2.785,50 μs | 70.844,38 μs | 68.058,88 μs | 96,07% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 2.565,26 μs | 66.691,82 μs | 64.126,56 μs | 96,15% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 6.404,53 μs | 114.259,88 μs | 107.855,36 μs | 94,39% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 24.806,18 μs | 556.061,00 μs | 531.254,82 μs | 95,54% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 30.451,75 μs | 149.282,02 μs | 118.830,27 μs | 79,6% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 2.018,55 μs | 65.727,48 μs | 63.708,93 μs | 96,93% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 674,94 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 1.000,14 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 2.054,99 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.891,85 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.732,64 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 68,30 μs | 5.773,00 μs | 5.704,70 μs | 98,82% | :white_check_mark: |  |
-| Delete by PK | Active | 2.537,07 μs | 79.918,16 μs | 77.381,09 μs | 96,83% | :white_check_mark: |  |
-| Insert custom start id | Active | 2.971,92 μs | 72.295,73 μs | 69.323,81 μs | 95,89% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 2.701,22 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 934,74 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 1.976,08 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 2.066,32 μs | 63.607,64 μs | 61.541,32 μs | 96,75% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 2.622,10 μs | 57.557,34 μs | 54.935,24 μs | 95,44% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 3.774,87 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 5.510,15 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 2.303,25 μs | 64.864,88 μs | 62.561,63 μs | 96,45% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 2.674,04 μs | 58.241,43 μs | 55.567,39 μs | 95,41% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 3.527,60 μs | 62.641,75 μs | 59.114,15 μs | 94,37% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 735,16 μs | 2.078,96 μs | 1.343,80 μs | 64,64% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 690,43 μs | 1.853,05 μs | 1.162,63 μs | 62,74% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 2.199,94 μs | 62.056,62 μs | 59.856,68 μs | 96,45% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 2.485,22 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 1.668,48 μs | 58.806,06 μs | 57.137,59 μs | 97,16% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 394,66 μs | 1.347,53 μs | 952,87 μs | 70,71% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 1.961,63 μs | 74.121,80 μs | 72.160,18 μs | 97,35% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 552,25 μs | 2.921,74 μs | 2.369,49 μs | 81,1% | :white_check_mark: |  |
-| Select join | Active | 927,55 μs | 1.699,24 μs | 771,69 μs | 45,41% | :white_check_mark: |  |
-| Join count | Active | 894,10 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 2.447,70 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 829,08 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 2.793,86 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 2.825,88 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 3.810,75 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 8.406,60 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 475,96 μs | 58.508,22 μs | 58.032,26 μs | 99,19% | :white_check_mark: |  |
-| Sequence select projection | Active | 498,60 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 1.483,46 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 453,60 μs | 6,16 μs | -447,44 μs | -7263,64% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 8.454,25 μs | 100.165,88 μs | 91.711,63 μs | 91,56% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 6.729,95 μs | 90.619,07 μs | 83.889,12 μs | 92,57% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 6.925,65 μs | 85.168,28 μs | 78.242,63 μs | 91,87% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.074,88 μs | 84.027,62 μs | 80.952,74 μs | 96,34% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 5.917,78 μs | 68.495,98 μs | 62.578,20 μs | 91,36% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 5.798,03 μs | 88.459,01 μs | 82.660,99 μs | 93,45% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 4.484,15 μs | 68.095,02 μs | 63.610,87 μs | 93,41% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 6.214,13 μs | 91.526,45 μs | 85.312,33 μs | 93,21% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 6.338,55 μs | 83.538,16 μs | 77.199,61 μs | 92,41% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 6.676,45 μs | 84.253,34 μs | 77.576,89 μs | 92,08% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.573,18 μs | 71.928,00 μs | 69.354,82 μs | 96,42% | :white_check_mark: |  |
-| Update/delete round trip | Active | 2.947,20 μs | 79.632,18 μs | 76.684,98 μs | 96,3% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 2.867,83 μs | 67.084,10 μs | 64.216,28 μs | 95,73% | :white_check_mark: |  |
+| All rows count | Active | 993,48 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 917,35 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 2.326,50 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 3.939,04 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 3.457,02 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 85,44 μs | 5.532,80 μs | 5.447,36 μs | 98,46% | :white_check_mark: |  |
+| Delete by PK | Active | 3.086,20 μs | 69.339,32 μs | 66.253,12 μs | 95,55% | :white_check_mark: |  |
+| Insert custom start id | Active | 3.509,28 μs | 76.430,77 μs | 72.921,50 μs | 95,41% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 3.336,20 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 976,75 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 2.847,30 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 2.881,08 μs | 53.987,78 μs | 51.106,70 μs | 94,66% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 2.182,15 μs | 50.525,80 μs | 48.343,65 μs | 95,68% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 4.743,70 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 5.947,16 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 2.917,35 μs | 65.037,29 μs | 62.119,94 μs | 95,51% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 3.031,51 μs | 59.931,95 μs | 56.900,44 μs | 94,94% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 5.000,75 μs | 56.302,58 μs | 51.301,83 μs | 91,12% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 807,18 μs | 1.741,54 μs | 934,37 μs | 53,65% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 1.056,21 μs | 1.490,36 μs | 434,15 μs | 29,13% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 3.491,78 μs | 64.248,94 μs | 60.757,16 μs | 94,57% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 3.173,65 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 1.613,75 μs | 63.466,27 μs | 61.852,52 μs | 97,46% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 355,10 μs | 1.851,38 μs | 1.496,28 μs | 80,82% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 1.849,60 μs | 77.811,19 μs | 75.961,59 μs | 97,62% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 596,88 μs | 1.515,38 μs | 918,50 μs | 60,61% | :white_check_mark: |  |
+| Select join | Active | 1.160,62 μs | 1.734,09 μs | 573,47 μs | 33,07% | :white_check_mark: |  |
+| Join count | Active | 1.061,83 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 1.864,90 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 764,38 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 3.028,46 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 3.414,80 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 3.530,88 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 7.666,55 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 510,44 μs | 63.288,78 μs | 62.778,34 μs | 99,19% | :white_check_mark: |  |
+| Sequence select projection | Active | 427,30 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 1.149,60 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 402,63 μs | 7,43 μs | -395,20 μs | -5318,98% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 11.579,63 μs | 95.615,68 μs | 84.036,06 μs | 87,89% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 7.139,48 μs | 68.591,65 μs | 61.452,18 μs | 89,59% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 9.122,58 μs | 76.235,15 μs | 67.112,58 μs | 88,03% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 4.253,93 μs | 77.749,30 μs | 73.495,38 μs | 94,53% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 6.041,75 μs | 78.510,06 μs | 72.468,31 μs | 92,3% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 7.579,78 μs | 73.262,36 μs | 65.682,59 μs | 89,65% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 3.794,00 μs | 74.900,03 μs | 71.106,03 μs | 94,93% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 6.704,98 μs | 95.327,94 μs | 88.622,97 μs | 92,97% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 6.401,50 μs | 83.164,86 μs | 76.763,36 μs | 92,3% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 6.401,78 μs | 71.709,85 μs | 65.308,08 μs | 91,07% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 2.652,28 μs | 92.121,71 μs | 89.469,44 μs | 97,12% | :white_check_mark: |  |
+| Update/delete round trip | Active | 3.229,13 μs | 72.877,38 μs | 69.648,26 μs | 95,57% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 2.508,68 μs | 73.459,77 μs | 70.951,10 μs | 96,58% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 240,26 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 468,33 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 6,88 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 277,83 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 246,00 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 7,56 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 5,73 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 4,70 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 12,70 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 5,75 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 12,74 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 345,08 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 2.442,90 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 483,24 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 491,22 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 496,90 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 433,30 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 6,02 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.633,22 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 6,16 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 1.461,02 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 499,16 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 16,22 μs | 17,06 μs | 0,84 μs | 4,92% | :white_check_mark: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 1,93 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 523,65 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 345,06 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 412,28 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 514,75 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 296,27 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 528,88 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 567,90 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 326,20 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 412,45 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 696,86 μs | 1.359,40 μs | 662,54 μs | 48,74% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 1.048,66 μs | 1.567,87 μs | 519,21 μs | 33,12% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 1.589,71 μs | 1.632,50 μs | 42,79 μs | 2,62% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 3.624,08 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 762,65 μs | 1.535,98 μs | 773,33 μs | 50,35% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 834,28 μs | 1.772,55 μs | 938,28 μs | 52,93% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.669,46 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 6.806,28 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 2.489,74 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 4.159,43 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 418,85 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 9,15 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 649,90 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 417,85 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 2,20 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 5,70 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 4,78 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 3,92 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 5,12 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 4,92 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 448,20 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 2.324,73 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 524,73 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 442,42 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 477,12 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 419,54 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 6,58 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 1.235,22 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 7,04 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 1.999,98 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 276,23 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 4,96 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 254,73 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 214,50 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 308,90 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 569,06 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 257,00 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 207,50 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 667,65 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 291,68 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 290,73 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 740,02 μs | 1.809,80 μs | 1.069,78 μs | 59,11% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 845,44 μs | 2.132,38 μs | 1.286,94 μs | 60,35% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 825,38 μs | 1.961,68 μs | 1.136,30 μs | 57,92% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 1.698,20 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 606,40 μs | 1.690,05 μs | 1.083,65 μs | 64,12% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 650,08 μs | 1.655,42 μs | 1.005,35 μs | 60,73% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 1.441,76 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 1.848,96 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 1.541,78 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 3.202,96 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 249,48 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 4,62 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 273,68 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 278,23 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 6,30 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 6,93 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 4,72 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 464,16 μs | 1.092,85 μs | 628,69 μs | 57,53% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 419,12 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 725,45 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 501,20 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 1,98 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 560,92 μs | 1.189,78 μs | 628,86 μs | 52,85% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 4,00 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 626,78 μs | 1.567,58 μs | 940,80 μs | 60,02% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 5,73 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 7.116,92 μs | 92.489,36 μs | 85.372,44 μs | 92,31% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 4,46 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 11,25 μs | 5,58 μs | -5,68 μs | -101,79% | :x: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 5,17 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 6,66 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 628,86 μs | 2.047,45 μs | 1.418,59 μs | 69,29% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 495,64 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 521,72 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 668,38 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 5,86 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 614,58 μs | 1.710,86 μs | 1.096,28 μs | 64,08% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 4,40 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 507,10 μs | 1.712,03 μs | 1.204,93 μs | 70,38% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 6,02 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 6.497,38 μs | 74.606,08 μs | 68.108,71 μs | 91,29% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 1,93 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 1.012,15 μs | 53.555,53 μs | 52.543,38 μs | 98,11% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 1.831,14 μs | 117.732,44 μs | 115.901,30 μs | 98,44% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 2.085,28 μs | 142.393,02 μs | 140.307,75 μs | 98,54% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.288,00 μs | 54.037,74 μs | 52.749,74 μs | 97,62% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 1.995,58 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 1.100,40 μs | 54.428,76 μs | 53.328,36 μs | 97,98% | :white_check_mark: |  |
+| Create table | Active | 1.433,73 μs | 57.287,03 μs | 55.853,31 μs | 97,5% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 1.527,46 μs | 123.941,52 μs | 122.414,06 μs | 98,77% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 1.609,55 μs | 121.744,84 μs | 120.135,29 μs | 98,68% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 1.121,52 μs | 51.232,64 μs | 50.111,12 μs | 97,81% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 1.527,98 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 141,75 μs | 1.939,44 μs | 1.797,69 μs | 92,69% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 1.252,65 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 8.856,05 μs | 82.054,68 μs | 73.198,63 μs | 89,21% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 6.706,90 μs | 73.281,66 μs | 66.574,76 μs | 90,85% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 161,49 μs | 1.970,59 μs | 1.809,10 μs | 91,8% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 398,08 μs | 1.930,70 μs | 1.532,63 μs | 79,38% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 4,64 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 9,46 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 5,14 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 5.719,35 μs | 72.496,46 μs | 66.777,11 μs | 92,11% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 8,30 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 574,24 μs | 1.595,30 μs | 1.021,06 μs | 64% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 247,48 μs | 1.538,70 μs | 1.291,22 μs | 83,92% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 14,74 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 206,40 μs | 1.326,00 μs | 1.119,60 μs | 84,43% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 1.383,78 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 7.593,18 μs | 75.763,75 μs | 68.170,58 μs | 89,98% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 4.890,09 μs | 84.363,17 μs | 79.473,08 μs | 94,2% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 183,40 μs | 1.430,30 μs | 1.246,90 μs | 87,18% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 418,00 μs | 1.839,62 μs | 1.421,62 μs | 77,28% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 6,55 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 7,84 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 7,33 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 5.458,68 μs | 75.815,75 μs | 70.357,08 μs | 92,8% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 7,83 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 608,61 μs | 1.529,78 μs | 921,17 μs | 60,22% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 271,35 μs | 1.424,48 μs | 1.153,13 μs | 80,95% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 8,16 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 2.168,06 μs | 70.141,27 μs | 67.973,22 μs | 96,91% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 4.804,74 μs | 68.395,78 μs | 63.591,04 μs | 92,98% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 2.422,42 μs | 68.708,34 μs | 66.285,92 μs | 96,47% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 80,76 μs | 3.711,86 μs | 3.631,10 μs | 97,82% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 1.837,80 μs | 75.188,25 μs | 73.350,45 μs | 97,56% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 70,51 μs | 4.233,30 μs | 4.162,79 μs | 98,33% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 3.049,27 μs | 69.780,33 μs | 66.731,05 μs | 95,63% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 1.996,08 μs | 81.496,82 μs | 79.500,75 μs | 97,55% | :white_check_mark: |  |
-| Transaction rollback | Active | 2.104,32 μs | 63.763,30 μs | 61.658,98 μs | 96,7% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 2.578,00 μs | 94.408,45 μs | 91.830,45 μs | 97,27% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 4.875,45 μs | 77.944,80 μs | 73.069,35 μs | 93,74% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 2.575,43 μs | 83.089,48 μs | 80.514,05 μs | 96,9% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 114,04 μs | 4.665,78 μs | 4.551,74 μs | 97,56% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 2.343,38 μs | 68.402,90 μs | 66.059,52 μs | 96,57% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 86,70 μs | 5.130,50 μs | 5.043,80 μs | 98,31% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 3.458,15 μs | 76.858,88 μs | 73.400,73 μs | 95,5% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 2.494,17 μs | 70.893,70 μs | 68.399,53 μs | 96,48% | :white_check_mark: |  |
+| Transaction rollback | Active | 2.420,53 μs | 66.812,30 μs | 64.391,77 μs | 96,38% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.MariaDb_DbSqlLikeMem_Benchmarks-report.html
@@ -515,249 +515,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 3.377,15 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 4.949,63 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 2.695,20 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 441,22 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.268,64 μs | 2.233,65 μs | 965,01 μs | 43,2% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 4,64 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 426,60 μs | 1.735,70 μs | 1.309,10 μs | 75,42% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 484,98 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 5,96 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 500,13 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 407,29 μs | 2.247,12 μs | 1.839,83 μs | 81,88% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 627,04 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 1.313,83 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 564,02 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 656,60 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 782,63 μs | 1.528,93 μs | 746,30 μs | 48,81% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 797,33 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 2.440,10 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 4,76 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 671,26 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 1.770,83 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 1.470,35 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 1.182,80 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 1.633,85 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 2.458,70 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 1.459,90 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 1.676,83 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 1.412,40 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 1.345,18 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 1.608,73 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 2.848,88 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.065,80 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 1.851,63 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 460,03 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 559,57 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 615,30 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 3.380,03 μs | 73.478,24 μs | 70.098,22 μs | 95,4% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 5,38 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 788,83 μs | 2.344,76 μs | 1.555,94 μs | 66,36% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 606,17 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 479,08 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.705,21 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 590,63 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 479,50 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 619,53 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 507,60 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 1.239,62 μs | 2.494,68 μs | 1.255,06 μs | 50,31% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 698,09 μs | 2.519,04 μs | 1.820,95 μs | 72,29% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 9,63 μs | 15,28 μs | 5,65 μs | 37,01% | :white_check_mark: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 18,70 μs | 13,84 μs | -4,86 μs | -35,12% | :x: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 15,44 μs | 14,48 μs | -0,96 μs | -6,63% | :x: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 12,61 μs | 13,40 μs | 0,79 μs | 5,9% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 12,62 μs | 10,50 μs | -2,12 μs | -20,19% | :x: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 885,62 μs | 2.882,48 μs | 1.996,86 μs | 69,28% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 873,35 μs | 1.497,55 μs | 624,20 μs | 41,68% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 11.062,15 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 2.801,05 μs | 46.622,38 μs | 43.821,33 μs | 93,99% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 3.704,05 μs | 74.375,58 μs | 70.671,53 μs | 95,02% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.330,57 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 532,88 μs | 1.953,38 μs | 1.420,50 μs | 72,72% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.132,08 μs | 1.974,80 μs | 842,72 μs | 42,67% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 708,68 μs | 2.512,72 μs | 1.804,04 μs | 71,8% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 690,70 μs | 2.714,05 μs | 2.023,35 μs | 74,55% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 673,68 μs | 1.732,94 μs | 1.059,27 μs | 61,13% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 690,30 μs | 2.339,92 μs | 1.649,62 μs | 70,5% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 680,15 μs | 1.763,60 μs | 1.083,45 μs | 61,43% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 3.961,75 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.086,12 μs | 2.368,48 μs | 282,36 μs | 11,92% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 813,76 μs | 2.073,18 μs | 1.259,42 μs | 60,75% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 1.796,79 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 1.370,63 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 805,35 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 742,33 μs | 1.773,90 μs | 1.031,58 μs | 58,15% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 611,73 μs | 2.310,78 μs | 1.699,05 μs | 73,53% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 4.368,40 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 882,53 μs | 301,55 μs | -580,97 μs | -192,66% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 538,10 μs | 1.608,68 μs | 1.070,58 μs | 66,55% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 665,01 μs | 2.203,57 μs | 1.538,56 μs | 69,82% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 0,33 μs | 56,99 μs | 56,66 μs | 99,42% | :white_check_mark: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 624,37 μs | 243,95 μs | -380,42 μs | -155,94% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 1.268,02 μs | 233,15 μs | -1.034,87 μs | -443,86% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 1.624,95 μs | 199,95 μs | -1.425,00 μs | -712,68% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 776,34 μs | 2.445,65 μs | 1.669,31 μs | 68,26% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 5.838,33 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 4.719,10 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 461,10 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.314,63 μs | 2.813,50 μs | 1.498,88 μs | 53,27% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 6,53 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 445,54 μs | 1.603,62 μs | 1.158,08 μs | 72,22% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 516,63 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 4,26 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 483,46 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 515,55 μs | 2.921,21 μs | 2.405,66 μs | 82,35% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 541,54 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 1.059,51 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 457,26 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 401,42 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 555,28 μs | 1.817,13 μs | 1.261,85 μs | 69,44% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 768,84 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 2.176,20 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 7,18 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 553,84 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 1.398,73 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 1.616,60 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 1.093,18 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 1.641,98 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 2.527,60 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 1.834,26 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 1.931,84 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 1.626,14 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 1.494,70 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 1.665,53 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 3.204,95 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 1.455,50 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 1.369,68 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 485,00 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 508,88 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 561,38 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 142.831,26 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 1.007,83 μs | 2.027,85 μs | 1.020,02 μs | 50,3% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 1.219,83 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 476,35 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 55.723,95 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 526,25 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 601,16 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 421,58 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 685,65 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 793,25 μs | 2.412,02 μs | 1.618,77 μs | 67,11% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 445,50 μs | 2.181,12 μs | 1.735,62 μs | 79,57% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 1.169,68 μs | 1.862,80 μs | 693,13 μs | 37,21% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 587,60 μs | 2.007,78 μs | 1.420,18 μs | 70,73% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 11.973,26 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 72.135,52 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 121.374,10 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 1.726,48 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 710,52 μs | 2.539,65 μs | 1.829,13 μs | 72,02% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 1.434,48 μs | 2.435,16 μs | 1.000,68 μs | 41,09% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 738,95 μs | 1.869,50 μs | 1.130,55 μs | 60,47% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 1.111,44 μs | 2.150,82 μs | 1.039,38 μs | 48,32% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 808,44 μs | 1.770,90 μs | 962,46 μs | 54,35% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 703,95 μs | 2.650,05 μs | 1.946,10 μs | 73,44% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 836,25 μs | 1.991,90 μs | 1.155,65 μs | 58,02% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 4.391,27 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 1.594,98 μs | 2.281,60 μs | 686,62 μs | 30,09% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 779,90 μs | 2.041,18 μs | 1.261,28 μs | 61,79% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 1.365,28 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 1.144,09 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 574,03 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 742,08 μs | 2.273,66 μs | 1.531,58 μs | 67,36% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 711,95 μs | 1.984,43 μs | 1.272,47 μs | 64,12% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 737,85 μs | 179,40 μs | -558,45 μs | -311,29% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 497,83 μs | 3.062,25 μs | 2.564,43 μs | 83,74% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 924,25 μs | 1.614,68 μs | 690,43 μs | 42,76% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 0,72 μs | 69,98 μs | 69,26 μs | 98,97% | :white_check_mark: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 697,60 μs | 253,26 μs | -444,34 μs | -175,45% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 1.626,86 μs | 179,95 μs | -1.446,91 μs | -804,06% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 1.990,74 μs | 221,38 μs | -1.769,37 μs | -799,26% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 593,28 μs | 2.313,16 μs | 1.719,88 μs | 74,35% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 3.432,70 μs | 63.677,93 μs | 60.245,23 μs | 94,61% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 11.914,68 μs | 102.718,78 μs | 90.804,10 μs | 88,4% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 3.905,22 μs | 66.298,82 μs | 62.393,60 μs | 94,11% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 3.046,37 μs | 61.195,10 μs | 58.148,73 μs | 95,02% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 3.291,38 μs | 67.508,60 μs | 64.217,23 μs | 95,12% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 2.764,95 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 2.801,63 μs | 61.136,56 μs | 58.334,93 μs | 95,42% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 2.661,42 μs | 56.780,44 μs | 54.119,02 μs | 95,31% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 5.403,34 μs | 156.616,96 μs | 151.213,62 μs | 96,55% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 26.211,41 μs | 1.087.534,12 μs | 1.061.322,71 μs | 97,59% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 25.520,08 μs | 461.983,82 μs | 436.463,74 μs | 94,48% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 14,25 μs | 21,73 μs | 7,48 μs | 34,42% | :white_check_mark: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 2.383,96 μs | 72.900,95 μs | 70.516,99 μs | 96,73% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 3.488,14 μs | 59.107,08 μs | 55.618,94 μs | 94,1% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 15.778,36 μs | 97.618,28 μs | 81.839,91 μs | 83,84% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 3.910,02 μs | 70.589,32 μs | 66.679,30 μs | 94,46% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 6.531,05 μs | 64.006,83 μs | 57.475,77 μs | 89,8% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 5.356,88 μs | 69.911,45 μs | 64.554,58 μs | 92,34% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 2.992,75 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 4.203,96 μs | 62.921,16 μs | 58.717,20 μs | 93,32% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 2.517,06 μs | 55.891,13 μs | 53.374,07 μs | 95,5% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 21.481,58 μs | 177.756,18 μs | 156.274,60 μs | 87,92% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 39.696,96 μs | 1.337.420,56 μs | 1.297.723,60 μs | 97,03% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 45.670,28 μs | 715.312,35 μs | 669.642,07 μs | 93,62% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 4.800,85 μs | 55.516,85 μs | 50.716,00 μs | 91,35% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 1.019,22 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 858,85 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 2.254,02 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.874,25 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.696,28 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 67,30 μs | 33.203,57 μs | 33.136,27 μs | 99,8% | :white_check_mark: |  |
-| Delete by PK | Active | 2.858,63 μs | 63.044,46 μs | 60.185,84 μs | 95,47% | :white_check_mark: |  |
-| Insert custom start id | Active | 3.653,86 μs | 65.554,92 μs | 61.901,06 μs | 94,43% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 3.159,65 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 963,18 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 1.934,52 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 3.067,14 μs | 40.820,50 μs | 37.753,36 μs | 92,49% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 2.284,09 μs | 39.318,01 μs | 37.033,92 μs | 94,19% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 3.746,82 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 6.290,03 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 3.021,96 μs | 47.949,08 μs | 44.927,12 μs | 93,7% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 2.715,66 μs | 29.631,72 μs | 26.916,06 μs | 90,84% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 3.968,18 μs | 53.397,72 μs | 49.429,54 μs | 92,57% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 609,74 μs | 2.465,20 μs | 1.855,46 μs | 75,27% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 701,54 μs | 2.031,92 μs | 1.330,38 μs | 65,47% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 2.598,16 μs | 25.694,40 μs | 23.096,24 μs | 89,89% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 4.029,78 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 2.396,39 μs | 41.093,05 μs | 38.696,66 μs | 94,17% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 460,50 μs | 2.671,19 μs | 2.210,69 μs | 82,76% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 2.552,21 μs | 82.595,04 μs | 80.042,83 μs | 96,91% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 408,62 μs | 1.993,36 μs | 1.584,74 μs | 79,5% | :white_check_mark: |  |
-| Select join | Active | 1.060,68 μs | 2.193,24 μs | 1.132,56 μs | 51,64% | :white_check_mark: |  |
-| Join count | Active | 966,84 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 565,76 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 661,16 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 3.686,83 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 4.659,83 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 4.371,53 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 12.795,07 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 505,53 μs | 31.851,68 μs | 31.346,16 μs | 98,41% | :white_check_mark: |  |
-| Sequence select projection | Active | 510,59 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 2.526,18 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 364,40 μs | 6,68 μs | -357,72 μs | -5355,09% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 7.606,91 μs | 124.487,50 μs | 116.880,59 μs | 93,89% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 7.011,18 μs | 57.566,45 μs | 50.555,27 μs | 87,82% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 8.029,09 μs | 64.012,58 μs | 55.983,49 μs | 87,46% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 4.016,26 μs | 82.396,40 μs | 78.380,14 μs | 95,13% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 6.355,83 μs | 74.654,10 μs | 68.298,28 μs | 91,49% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 7.498,33 μs | 72.957,43 μs | 65.459,10 μs | 89,72% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 4.435,55 μs | 58.564,14 μs | 54.128,59 μs | 92,43% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 6.294,94 μs | 83.054,20 μs | 76.759,26 μs | 92,42% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 7.013,48 μs | 66.736,83 μs | 59.723,36 μs | 89,49% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 7.575,63 μs | 71.323,22 μs | 63.747,60 μs | 89,38% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.982,85 μs | 81.915,90 μs | 78.933,05 μs | 96,36% | :white_check_mark: |  |
-| Update/delete round trip | Active | 3.428,18 μs | 75.912,44 μs | 72.484,27 μs | 95,48% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 2.480,22 μs | 84.177,63 μs | 81.697,41 μs | 97,05% | :white_check_mark: |  |
+| All rows count | Active | 1.833,38 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 1.076,44 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 2.977,10 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 3.987,53 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 3.673,53 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 69,00 μs | 17.515,76 μs | 17.446,76 μs | 99,61% | :white_check_mark: |  |
+| Delete by PK | Active | 4.661,10 μs | 70.979,04 μs | 66.317,94 μs | 93,43% | :white_check_mark: |  |
+| Insert custom start id | Active | 3.845,90 μs | 79.338,04 μs | 75.492,14 μs | 95,15% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 4.359,76 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 957,00 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 2.314,73 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 4.446,40 μs | 45.592,83 μs | 41.146,42 μs | 90,25% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 4.278,55 μs | 32.113,22 μs | 27.834,67 μs | 86,68% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 6.562,36 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 8.739,08 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 4.892,58 μs | 60.336,22 μs | 55.443,65 μs | 91,89% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 2.980,28 μs | 32.203,36 μs | 29.223,09 μs | 90,75% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 6.927,93 μs | 60.450,02 μs | 53.522,09 μs | 88,54% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 953,20 μs | 2.003,50 μs | 1.050,30 μs | 52,42% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 1.173,25 μs | 2.261,50 μs | 1.088,25 μs | 48,12% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 5.404,65 μs | 33.583,00 μs | 28.178,35 μs | 83,91% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 5.522,27 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 3.661,28 μs | 45.701,37 μs | 42.040,10 μs | 91,99% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 700,42 μs | 2.405,48 μs | 1.705,06 μs | 70,88% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 3.662,48 μs | 104.602,00 μs | 100.939,53 μs | 96,5% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 443,82 μs | 2.246,43 μs | 1.802,61 μs | 80,24% | :white_check_mark: |  |
+| Select join | Active | 1.031,00 μs | 2.049,54 μs | 1.018,54 μs | 49,7% | :white_check_mark: |  |
+| Join count | Active | 927,28 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 712,23 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 795,63 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 4.219,77 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 4.110,18 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 5.731,68 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 10.808,35 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 556,42 μs | 41.358,85 μs | 40.802,42 μs | 98,65% | :white_check_mark: |  |
+| Sequence select projection | Active | 495,53 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 1.280,30 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 572,40 μs | 5,00 μs | -567,40 μs | -11348% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 11.290,39 μs | 129.376,78 μs | 118.086,39 μs | 91,27% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 5.941,90 μs | 76.952,84 μs | 71.010,94 μs | 92,28% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 10.369,90 μs | 111.473,30 μs | 101.103,40 μs | 90,7% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 5.157,33 μs | 106.567,14 μs | 101.409,82 μs | 95,16% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 4.399,63 μs | 87.624,44 μs | 83.224,82 μs | 94,98% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 7.142,30 μs | 63.154,85 μs | 56.012,55 μs | 88,69% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 6.373,05 μs | 73.843,98 μs | 67.470,93 μs | 91,37% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 6.266,06 μs | 96.972,58 μs | 90.706,52 μs | 93,54% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 9.715,70 μs | 77.344,24 μs | 67.628,54 μs | 87,44% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 9.348,05 μs | 69.029,60 μs | 59.681,55 μs | 86,46% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 3.481,55 μs | 91.095,15 μs | 87.613,60 μs | 96,18% | :white_check_mark: |  |
+| Update/delete round trip | Active | 4.002,94 μs | 80.840,38 μs | 76.837,44 μs | 95,05% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 4.149,10 μs | 89.066,66 μs | 84.917,56 μs | 95,34% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 733,26 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 997,76 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 6,71 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 504,94 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 828,04 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 5,96 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 7,50 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 360,35 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 477,08 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 5,28 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 391,66 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 353,32 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 2.347,00 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 4,94 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 439,29 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 372,72 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 345,98 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 5,90 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.605,50 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 6,72 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 6,71 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 1.102,46 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 9,82 μs | 12,44 μs | 2,62 μs | 21,06% | :white_check_mark: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 1.174,65 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 1.404,28 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 592,48 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 1.125,87 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 1.153,54 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 404,40 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 2.060,48 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 1.725,12 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 509,78 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 559,55 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 666,86 μs | 1.629,18 μs | 962,32 μs | 59,07% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 900,25 μs | 1.306,40 μs | 406,15 μs | 31,09% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 1.125,40 μs | 2.072,09 μs | 946,69 μs | 45,69% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 2.254,14 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 746,20 μs | 1.893,62 μs | 1.147,42 μs | 60,59% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 1.200,78 μs | 3.083,53 μs | 1.882,75 μs | 61,06% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.329,64 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 3.185,26 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 1.591,58 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 4.385,12 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 768,86 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 517,17 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 766,55 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 1.588,72 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 439,24 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 7,46 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 444,98 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 520,39 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 7,48 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 369,70 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 501,05 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 2.450,15 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 7,28 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 515,15 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 598,24 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 620,54 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 8,63 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 2.411,56 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 5,52 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 6,83 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 1.139,53 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 956,94 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 730,86 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 841,76 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 2.598,74 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 901,95 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 541,46 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 2.133,75 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 1.192,70 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 295,62 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 866,62 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 770,68 μs | 1.871,98 μs | 1.101,30 μs | 58,83% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 820,24 μs | 2.446,18 μs | 1.625,94 μs | 66,47% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 994,00 μs | 2.971,32 μs | 1.977,32 μs | 66,55% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 942,40 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 832,48 μs | 2.039,05 μs | 1.206,57 μs | 59,17% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 723,08 μs | 1.780,65 μs | 1.057,57 μs | 59,39% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 2.237,04 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 1.058,64 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 1.611,13 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 3.826,30 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 794,88 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 489,16 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 873,66 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 2.044,26 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 457,48 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 1,75 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 6,45 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 197,00 μs | 1.574,08 μs | 1.377,08 μs | 87,48% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 186,69 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 230,75 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 231,58 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 568,67 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 173,74 μs | 1.938,36 μs | 1.764,62 μs | 91,04% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 226,62 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 172,08 μs | 1.556,18 μs | 1.384,10 μs | 88,94% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 5,61 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 8.817,88 μs | 82.198,42 μs | 73.380,55 μs | 89,27% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 479,10 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 9,25 μs | 8,55 μs | -0,70 μs | -8,19% | :x: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 5,82 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 6,40 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 389,13 μs | 1.854,36 μs | 1.465,24 μs | 79,02% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 190,25 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 243,08 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 223,18 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 653,85 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 313,56 μs | 2.034,13 μs | 1.720,57 μs | 84,59% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 218,50 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 310,72 μs | 1.869,22 μs | 1.558,50 μs | 83,38% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 5,56 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 5.250,05 μs | 93.123,90 μs | 87.873,85 μs | 94,36% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 370,33 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 1.315,63 μs | 33.979,42 μs | 32.663,80 μs | 96,13% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 2.525,03 μs | 82.533,10 μs | 80.008,08 μs | 96,94% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 2.373,54 μs | 74.122,56 μs | 71.749,02 μs | 96,8% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.631,72 μs | 26.301,25 μs | 24.669,53 μs | 93,8% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 2.586,93 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 1.818,25 μs | 36.902,28 μs | 35.084,03 μs | 95,07% | :white_check_mark: |  |
+| Create table | Active | 1.555,05 μs | 29.073,72 μs | 27.518,67 μs | 94,65% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 2.330,14 μs | 101.181,54 μs | 98.851,40 μs | 97,7% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 2.588,30 μs | 87.777,08 μs | 85.188,78 μs | 97,05% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 1.261,10 μs | 28.111,11 μs | 26.850,01 μs | 95,51% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 2.659,86 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 139,20 μs | 2.177,52 μs | 2.038,32 μs | 93,61% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 933,40 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 7.571,07 μs | 84.099,64 μs | 76.528,57 μs | 91% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 6.588,51 μs | 67.641,16 μs | 61.052,65 μs | 90,26% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 142,66 μs | 1.798,30 μs | 1.655,64 μs | 92,07% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 437,14 μs | 1.801,08 μs | 1.363,94 μs | 75,73% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 1.228,12 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 2.060,85 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 456,83 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 5.913,10 μs | 68.205,60 μs | 62.292,50 μs | 91,33% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 1.819,62 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 551,28 μs | 2.524,03 μs | 1.972,75 μs | 78,16% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 187,25 μs | 1.884,43 μs | 1.697,18 μs | 90,06% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 2.949,95 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 204,35 μs | 2.182,14 μs | 1.977,79 μs | 90,64% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 1.232,65 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 5.917,06 μs | 76.409,23 μs | 70.492,17 μs | 92,26% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 5.090,13 μs | 81.151,48 μs | 76.061,35 μs | 93,73% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 186,90 μs | 2.716,26 μs | 2.529,36 μs | 93,12% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 573,70 μs | 1.888,10 μs | 1.314,40 μs | 69,61% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 1.565,08 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 1.703,59 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 527,17 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 6.140,90 μs | 85.600,60 μs | 79.459,70 μs | 92,83% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 1.759,56 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 472,54 μs | 2.363,44 μs | 1.890,90 μs | 80,01% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 269,52 μs | 1.708,55 μs | 1.439,03 μs | 84,23% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 2.457,67 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 3.559,98 μs | 75.675,42 μs | 72.115,44 μs | 95,3% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 5.152,02 μs | 64.331,53 μs | 59.179,51 μs | 91,99% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 2.643,16 μs | 47.570,25 μs | 44.927,09 μs | 94,44% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 5,10 μs | 8,23 μs | 3,13 μs | 37,99% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.659,19 μs | 40.902,68 μs | 38.243,49 μs | 93,5% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 28,08 μs | 3.626,36 μs | 3.598,29 μs | 99,23% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 4.210,63 μs | 113.731,87 μs | 109.521,25 μs | 96,3% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 2.975,18 μs | 49.858,70 μs | 46.883,52 μs | 94,03% | :white_check_mark: |  |
-| Transaction rollback | Active | 2.663,38 μs | 33.038,80 μs | 30.375,43 μs | 91,94% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 3.566,98 μs | 67.461,02 μs | 63.894,05 μs | 94,71% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 6.439,82 μs | 78.530,35 μs | 72.090,53 μs | 91,8% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 3.971,52 μs | 57.438,62 μs | 53.467,10 μs | 93,09% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 6,26 μs | 5,10 μs | -1,16 μs | -22,75% | :x: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 4.196,56 μs | 63.685,58 μs | 59.489,02 μs | 93,41% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 68,16 μs | 4.652,70 μs | 4.584,54 μs | 98,54% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 3.323,14 μs | 112.000,42 μs | 108.677,28 μs | 97,03% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 2.729,60 μs | 45.711,28 μs | 42.981,68 μs | 94,03% | :white_check_mark: |  |
+| Transaction rollback | Active | 2.901,75 μs | 44.397,58 μs | 41.495,82 μs | 93,46% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.SqlServer_DbSqlLikeMem_Benchmarks-report.html
@@ -768,249 +768,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | External | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 3.238,75 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 4.125,65 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 3.399,76 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 428,24 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.011,73 μs | N/A | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 6,03 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 557,40 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 602,74 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 6,02 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 649,48 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 658,42 μs | N/A | - | - | - | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 542,10 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 1.197,93 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 481,72 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 408,99 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 821,60 μs | N/A | - | - | - | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 590,80 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 2.968,42 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 4,58 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 590,81 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 1.558,05 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 1.669,15 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 1.078,43 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 2.137,52 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 2.600,36 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 1.815,56 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 1.826,74 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 1.517,90 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 1.365,55 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 1.503,45 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 3.597,03 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.155,70 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 1.837,23 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 572,04 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 485,08 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 734,60 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 3.473,38 μs | N/A | - | - | - | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 6,05 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 885,73 μs | N/A | - | - | - | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 615,56 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 549,04 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.223,60 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 456,72 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 423,48 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 483,31 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 706,21 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 1.110,30 μs | N/A | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 579,02 μs | pending | - | - | - | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 12,32 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 12,42 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 15,24 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 13,80 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 11,77 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 792,83 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 663,12 μs | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 10.581,70 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 2.980,98 μs | N/A | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 3.269,30 μs | N/A | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.036,63 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 492,49 μs | pending | - | - | - | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.138,40 μs | N/A | - | - | - | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 629,88 μs | N/A | - | - | - | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 899,76 μs | N/A | - | - | - | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 806,62 μs | pending | - | - | - | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 637,02 μs | pending | - | - | - | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 996,38 μs | pending | - | - | - | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 4.127,75 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 1.273,88 μs | pending | - | - | - | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 725,50 μs | N/A | - | - | - | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 1.757,50 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 1.477,60 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 860,90 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 589,20 μs | N/A | - | - | - | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 772,75 μs | pending | - | - | - | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 5.148,90 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 699,60 μs | pending | - | - | - | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 696,44 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 667,86 μs | pending | - | - | - | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 0,32 μs | pending | - | - | - | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 727,61 μs | pending | - | - | - | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 1.108,47 μs | pending | - | - | - | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 1.543,60 μs | pending | - | - | - | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 580,60 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 5.411,33 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 4.551,33 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 500,75 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.241,43 μs | N/A | - | - | - | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 6,12 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 429,64 μs | N/A | - | - | - | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 795,78 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 7,26 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 532,20 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 427,76 μs | N/A | - | - | - | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 467,70 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 1.013,33 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 576,82 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 391,35 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 667,20 μs | N/A | - | - | - | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 932,23 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 3.146,88 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 5,72 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 587,78 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 1.241,00 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 1.925,54 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 1.283,80 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 2.574,18 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 2.797,63 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 2.026,20 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 1.787,78 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 1.699,40 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 1.551,38 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 2.327,38 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 2.753,60 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 1.121,50 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 1.485,70 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 301,80 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 469,07 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 470,06 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | N/A | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 993,98 μs | N/A | - | - | - | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 712,64 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 741,25 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 54.150,50 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 826,34 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 536,68 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 500,64 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 614,98 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 1.029,66 μs | N/A | - | - | - | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 489,02 μs | pending | - | - | - | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 830,64 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 987,42 μs | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 11.665,43 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | N/A | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | N/A | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 2.448,51 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 477,60 μs | pending | - | - | - | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 939,00 μs | N/A | - | - | - | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 761,28 μs | N/A | - | - | - | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 821,02 μs | N/A | - | - | - | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 888,73 μs | pending | - | - | - | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 768,72 μs | pending | - | - | - | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 774,08 μs | pending | - | - | - | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 5.017,53 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 1.473,02 μs | pending | - | - | - | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 709,22 μs | N/A | - | - | - | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 1.283,15 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 1.157,95 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 698,05 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 556,16 μs | N/A | - | - | - | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 619,53 μs | pending | - | - | - | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 761,66 μs | pending | - | - | - | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 557,15 μs | N/A | - | - | - | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 1.433,68 μs | pending | - | - | - | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 0,46 μs | pending | - | - | - | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 901,31 μs | pending | - | - | - | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 1.522,31 μs | pending | - | - | - | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 2.136,25 μs | pending | - | - | - | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 649,90 μs | N/A | - | - | - | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 3.369,32 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 12.955,36 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 3.807,56 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 3.066,19 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 3.099,08 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 1.990,33 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 3.064,31 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 2.438,73 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 4.685,00 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 22.758,85 μs | N/A | - | - | - |  |
-| Insert batch 100 parallel | Active | 34.801,82 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 14,00 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 2.912,63 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 2.794,86 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 16.012,10 μs | N/A | - | - | - | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 2.684,75 μs | N/A | - | - | - | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 3.123,30 μs | N/A | - | - | - | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 3.542,70 μs | N/A | - | - | - | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 4.293,10 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 3.371,03 μs | N/A | - | - | - | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 2.657,35 μs | N/A | - | - | - | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 5.206,60 μs | N/A | - | - | - | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 29.264,18 μs | N/A | - | - | - |  |
+| Insert batch 100 parallel | Active | 31.943,32 μs | N/A | - | - | - | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 2.592,70 μs | N/A | - | - | - | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 1.565,92 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 1.727,94 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 1.709,66 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.854,78 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.988,05 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 64,88 μs | N/A | - | - | - |  |
-| Delete by PK | Active | 2.920,76 μs | N/A | - | - | - |  |
-| Insert custom start id | Active | 3.239,80 μs | N/A | - | - | - | Insert rows starting from a custom id. |
-| Insert default columns | Active | 4.126,99 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 803,85 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 1.765,15 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 2.975,46 μs | N/A | - | - | - |  |
-| Parameter date and currency matrix | Active | 2.636,00 μs | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 4.888,32 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 6.178,02 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 2.694,29 μs | pending | - | - | - | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 3.558,85 μs | pending | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 3.756,64 μs | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 571,35 μs | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 641,98 μs | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 2.647,52 μs | N/A | - | - | - | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 2.739,24 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 2.668,18 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 283,65 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 3.492,80 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 389,77 μs | N/A | - | - | - |  |
-| Select join | Active | 922,64 μs | N/A | - | - | - |  |
-| Join count | Active | 885,94 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 674,30 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 653,63 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 3.469,63 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 3.497,60 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 4.589,40 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 13.085,40 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 597,82 μs | N/A | - | - | - |  |
-| Sequence select projection | Active | 453,06 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 2.269,74 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 352,06 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 11.640,10 μs | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 6.463,78 μs | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 6.443,63 μs | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.650,54 μs | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 5.341,48 μs | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 8.114,82 μs | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 6.156,90 μs | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 6.238,85 μs | N/A | - | - | - | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 7.344,34 μs | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 7.380,82 μs | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.244,08 μs | N/A | - | - | - |  |
-| Update/delete round trip | Active | 3.129,92 μs | N/A | - | - | - | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 5.422,02 μs | N/A | - | - | - |  |
+| All rows count | Active | 857,82 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 977,13 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 1.906,10 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 2.963,25 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 2.541,90 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 115,37 μs | N/A | - | - | - |  |
+| Delete by PK | Active | 3.283,88 μs | N/A | - | - | - |  |
+| Insert custom start id | Active | 3.376,12 μs | N/A | - | - | - | Insert rows starting from a custom id. |
+| Insert default columns | Active | 3.992,52 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 817,75 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 1.856,45 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 3.989,83 μs | N/A | - | - | - |  |
+| Parameter date and currency matrix | Active | 2.725,70 μs | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 4.024,93 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 7.713,48 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 3.445,55 μs | pending | - | - | - | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 3.666,53 μs | pending | - | - | - | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 3.920,18 μs | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 886,98 μs | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 634,70 μs | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 2.580,66 μs | N/A | - | - | - | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 4.170,80 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 3.240,15 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 891,01 μs | N/A | - | - | - | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 3.770,54 μs | N/A | - | - | - | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 308,78 μs | N/A | - | - | - |  |
+| Select join | Active | 871,70 μs | N/A | - | - | - |  |
+| Join count | Active | 804,00 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 875,25 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 731,88 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 4.527,38 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 4.630,20 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 5.904,67 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 14.056,27 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 688,53 μs | N/A | - | - | - |  |
+| Sequence select projection | Active | 883,15 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 1.439,45 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 552,66 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 10.267,72 μs | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 8.699,12 μs | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 7.832,70 μs | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 3.090,78 μs | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 6.233,42 μs | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 8.575,51 μs | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 9.625,62 μs | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 7.504,40 μs | N/A | - | - | - | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 7.339,18 μs | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 10.607,26 μs | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 5.164,13 μs | N/A | - | - | - |  |
+| Update/delete round trip | Active | 3.641,33 μs | N/A | - | - | - | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 3.416,20 μs | N/A | - | - | - |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 998,76 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 1.051,10 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 4,45 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 596,17 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 928,56 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 6,82 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 5,00 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 408,95 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 421,22 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 4,36 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 348,36 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 549,43 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 3.966,35 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 9,48 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 569,48 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 477,34 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 615,78 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 13,88 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.053,97 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 14,14 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 4,93 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 1.538,72 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 18,44 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 1.149,30 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 642,02 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 586,06 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 942,40 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 1.045,85 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 426,66 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 2.081,44 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 1.541,73 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 297,00 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 578,23 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 669,04 μs | N/A | - | - | - |  |
-| String aggregate custom separator | Active | 707,53 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 1.027,37 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 3.139,24 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 670,82 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 1.415,02 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.315,63 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 3.668,24 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 1.917,98 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 4.063,86 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 643,65 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 503,80 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 998,62 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 1.506,98 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 653,12 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 6,14 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 428,74 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 584,20 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 5,34 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 395,75 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 464,24 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 2.235,63 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 6,60 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 432,21 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 409,50 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 469,91 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 4,66 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 1.407,33 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 4,95 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 5,78 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 1.156,83 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 847,83 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 485,55 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 729,30 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 2.211,88 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 752,45 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 360,34 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 2.387,32 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 1.156,15 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 251,70 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 1.228,24 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 643,30 μs | N/A | - | - | - |  |
+| String aggregate custom separator | Active | 926,95 μs | N/A | - | - | - | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 881,42 μs | N/A | - | - | - | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 953,33 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 705,85 μs | N/A | - | - | - | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 870,33 μs | N/A | - | - | - | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 1.667,88 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 929,23 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 1.743,27 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 2.766,28 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 607,95 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 361,15 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 748,92 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 1.509,85 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 492,20 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 8,36 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 8,10 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 215,92 μs | N/A | - | - | - | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 172,67 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 203,86 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 269,58 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 546,90 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 196,90 μs | N/A | - | - | - | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 257,74 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 242,40 μs | N/A | - | - | - | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 11,36 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 8.845,58 μs | N/A | - | - | - | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 300,32 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 4,55 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 5,20 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 7,85 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 320,80 μs | N/A | - | - | - | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 250,28 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 286,05 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 236,42 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 527,96 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 238,13 μs | N/A | - | - | - | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 210,18 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 245,98 μs | N/A | - | - | - | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 6,78 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 6.345,53 μs | N/A | - | - | - | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 292,38 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 1.328,95 μs | N/A | - | - | - |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 1.897,83 μs | N/A | - | - | - | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 2.003,80 μs | N/A | - | - | - | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.228,32 μs | N/A | - | - | - | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 2.056,38 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 1.347,58 μs | N/A | - | - | - |  |
+| Create table | Active | 1.641,70 μs | N/A | - | - | - | Create the benchmark users table. |
+| Create table with FK | Active | 2.685,35 μs | N/A | - | - | - | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 2.091,05 μs | N/A | - | - | - | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 1.333,48 μs | N/A | - | - | - | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 2.153,78 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 179,05 μs | N/A | - | - | - |  |
-| Scalar temporal matrix | Active | 1.091,72 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 7.591,45 μs | N/A | - | - | - | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 8.196,24 μs | N/A | - | - | - | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 207,08 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 489,80 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 1.340,15 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 2.019,32 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 434,30 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 5.534,42 μs | N/A | - | - | - | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 1.611,20 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 518,86 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 262,46 μs | N/A | - | - | - | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 2.710,10 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 212,53 μs | N/A | - | - | - |  |
+| Scalar temporal matrix | Active | 1.008,70 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 6.767,36 μs | N/A | - | - | - | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 5.285,83 μs | N/A | - | - | - | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 172,42 μs | N/A | - | - | - | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 545,64 μs | N/A | - | - | - | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 1.198,56 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 2.095,62 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 432,22 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 5.879,20 μs | N/A | - | - | - | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 1.883,42 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 534,13 μs | N/A | - | - | - | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 215,72 μs | N/A | - | - | - | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 2.517,86 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 4.790,02 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 3.674,63 μs | N/A | - | - | - | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 3.012,62 μs | N/A | - | - | - | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 5,26 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.904,29 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 72,42 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 3.957,33 μs | N/A | - | - | - | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 3.367,50 μs | N/A | - | - | - |  |
-| Transaction rollback | Active | 3.003,88 μs | N/A | - | - | - |  |
+| Nested savepoint flow | Active | 4.327,28 μs | N/A | - | - | - | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 6.391,06 μs | N/A | - | - | - | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 3.152,33 μs | N/A | - | - | - | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 7,30 μs | N/A | - | - | - | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 3.487,50 μs | N/A | - | - | - | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 64,03 μs | N/A | - | - | - | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 3.738,83 μs | N/A | - | - | - | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 2.236,73 μs | N/A | - | - | - |  |
+| Transaction rollback | Active | 2.754,16 μs | N/A | - | - | - |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.SqlAzure_DbSqlLikeMem_Benchmarks-report.html
@@ -1020,249 +1020,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 6.978,85 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 6.615,33 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 2.767,34 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 774,15 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.349,65 μs | 1.923,44 μs | 573,79 μs | 29,83% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 3,80 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 519,88 μs | 2.001,73 μs | 1.481,85 μs | 74,03% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 809,93 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 6,26 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 516,96 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 551,20 μs | 2.618,02 μs | 2.066,82 μs | 78,95% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 665,42 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 7,28 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 737,56 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 720,03 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 1.129,45 μs | 5.833,70 μs | 4.704,25 μs | 80,64% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 754,30 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 3.588,88 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 4,92 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 693,13 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 4.983,95 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 3.510,75 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 2.520,40 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 4.386,02 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 6.869,20 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 3.141,02 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 3.269,23 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 3.250,15 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 3.300,95 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 3.679,58 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 4.790,40 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 2.135,48 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 2.739,83 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 572,67 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 844,88 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 874,98 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 3.439,68 μs | 271.523,92 μs | 268.084,25 μs | 98,73% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 8,62 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 1.537,80 μs | 4.405,91 μs | 2.868,11 μs | 65,1% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 1.051,84 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 730,60 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 2.111,03 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 889,01 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 539,53 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 658,64 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 637,04 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 2.037,28 μs | 2.371,68 μs | 334,40 μs | 14,1% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 593,84 μs | 1.914,05 μs | 1.320,21 μs | 68,97% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 9,14 μs | 3,83 μs | -5,32 μs | -138,95% | :x: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 12,16 μs | 20,01 μs | 7,85 μs | 39,23% | :white_check_mark: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 15,60 μs | 12,60 μs | -3,00 μs | -23,81% | :x: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 13,10 μs | 11,03 μs | -2,07 μs | -18,77% | :x: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 10,63 μs | 11,45 μs | 0,82 μs | 7,21% | :white_check_mark: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 809,88 μs | 1.422,54 μs | 612,67 μs | 43,07% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 690,18 μs | 2.391,07 μs | 1.700,90 μs | 71,14% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 15.179,65 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 2.860,95 μs | 213.825,85 μs | 210.964,90 μs | 98,66% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 3.076,84 μs | 208.415,06 μs | 205.338,22 μs | 98,52% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 3.306,26 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 750,75 μs | 4.663,00 μs | 3.912,25 μs | 83,9% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.743,28 μs | 2.665,44 μs | 922,16 μs | 34,6% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 1.029,99 μs | 2.166,42 μs | 1.136,43 μs | 52,46% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 1.319,00 μs | 1.733,18 μs | 414,17 μs | 23,9% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 1.508,02 μs | 2.234,86 μs | 726,84 μs | 32,52% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 1.321,22 μs | 3.341,42 μs | 2.020,20 μs | 60,46% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 1.056,28 μs | 2.133,80 μs | 1.077,52 μs | 50,5% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 3.642,69 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.494,70 μs | 2.131,28 μs | -363,42 μs | -17,05% | :x: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 491,43 μs | 1.764,17 μs | 1.272,75 μs | 72,14% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 2.303,78 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 1.873,10 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 4,50 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 1.017,45 μs | 1.786,84 μs | 769,39 μs | 43,06% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 1.183,59 μs | 3.065,28 μs | 1.881,69 μs | 61,39% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 4.997,25 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 1.643,06 μs | 98,73 μs | -1.544,34 μs | -1564,28% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 899,67 μs | 2.136,51 μs | 1.236,84 μs | 57,89% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 825,48 μs | 2.063,57 μs | 1.238,10 μs | 60% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 1.082,26 μs | 164,30 μs | -917,96 μs | -558,71% | :x: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 920,48 μs | 150,18 μs | -770,31 μs | -512,94% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 1.674,03 μs | 69,45 μs | -1.604,58 μs | -2310,4% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 1.703,78 μs | 185,88 μs | -1.517,90 μs | -816,6% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 684,15 μs | 1.938,54 μs | 1.254,39 μs | 64,71% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 7.426,70 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 9.722,72 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 614,75 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.437,43 μs | 4.185,83 μs | 2.748,41 μs | 65,66% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 5,30 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 808,88 μs | 2.266,65 μs | 1.457,78 μs | 64,31% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 1.074,74 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 6,08 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 701,36 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 549,65 μs | 2.856,51 μs | 2.306,86 μs | 80,76% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 725,18 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 7,17 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 647,13 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 893,28 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 1.480,68 μs | 2.086,08 μs | 605,41 μs | 29,02% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 1.086,38 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 3.619,23 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 7,64 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 800,94 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 3.954,85 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 3.492,60 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 2.112,98 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 3.923,68 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 5.244,05 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 3.628,98 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 3.350,95 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 3.765,15 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 2.259,70 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 3.673,18 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 3.942,13 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 1.884,64 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 2.499,55 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 612,83 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 819,81 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 706,48 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 460.287,28 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 1.365,76 μs | 2.906,73 μs | 1.540,97 μs | 53,01% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 1.026,63 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 974,37 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 51.820,43 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 857,33 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 1.018,18 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 546,52 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 707,86 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 1.856,38 μs | 1.941,87 μs | 85,49 μs | 4,4% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 638,60 μs | 2.197,32 μs | 1.558,73 μs | 70,94% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 966,96 μs | 2.286,05 μs | 1.319,09 μs | 57,7% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 655,83 μs | 2.604,79 μs | 1.948,97 μs | 74,82% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 16.117,85 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 364.347,48 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 291.801,20 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 3.640,98 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 795,85 μs | 1.570,63 μs | 774,78 μs | 49,33% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 1.920,60 μs | 2.169,70 μs | 249,10 μs | 11,48% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 1.169,76 μs | 2.283,83 μs | 1.114,07 μs | 48,78% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 975,00 μs | 1.966,76 μs | 991,76 μs | 50,43% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 1.183,03 μs | 3.026,51 μs | 1.843,49 μs | 60,91% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 1.073,86 μs | 2.491,42 μs | 1.417,56 μs | 56,9% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 973,54 μs | 2.512,58 μs | 1.539,04 μs | 61,25% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 3.658,68 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 2.388,85 μs | 2.494,88 μs | 106,03 μs | 4,25% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 874,21 μs | 1.572,13 μs | 697,92 μs | 44,39% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 2.141,63 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 2.610,26 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 7,12 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 1.133,26 μs | 2.081,42 μs | 948,16 μs | 45,55% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 1.123,80 μs | 2.112,48 μs | 988,68 μs | 46,8% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 1.388,80 μs | 197,84 μs | -1.190,96 μs | -601,98% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 770,10 μs | 2.584,20 μs | 1.814,10 μs | 70,2% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 1.037,30 μs | 2.193,38 μs | 1.156,08 μs | 52,71% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 997,88 μs | 99,03 μs | -898,85 μs | -907,7% | :x: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 1.119,25 μs | 69,38 μs | -1.049,88 μs | -1513,33% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 2.059,98 μs | 147,95 μs | -1.912,03 μs | -1292,35% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 1.670,45 μs | 157,79 μs | -1.512,66 μs | -958,65% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 707,26 μs | 3.445,30 μs | 2.738,04 μs | 79,47% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 2.711,64 μs | 271.269,51 μs | 268.557,87 μs | 99% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 5.227,44 μs | 362.775,52 μs | 357.548,08 μs | 98,56% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 3.040,23 μs | 320.119,58 μs | 317.079,36 μs | 99,05% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 2.410,75 μs | 291.208,92 μs | 288.798,17 μs | 99,17% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 2.670,46 μs | 264.456,79 μs | 261.786,33 μs | 98,99% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 2.181,03 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 3.790,16 μs | 326.539,19 μs | 322.749,03 μs | 98,84% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 2.194,74 μs | 255.592,86 μs | 253.398,12 μs | 99,14% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 3.571,75 μs | 306.845,24 μs | 303.273,49 μs | 98,84% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 14.813,92 μs | 1.211.014,20 μs | 1.196.200,28 μs | 98,78% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 19.818,47 μs | 1.762.220,40 μs | 1.742.401,93 μs | 98,88% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 15,90 μs | 19,25 μs | 3,35 μs | 17,4% | :white_check_mark: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 2.565,16 μs | 258.494,59 μs | 255.929,43 μs | 99,01% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 2.443,62 μs | 209.108,81 μs | 206.665,19 μs | 98,83% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 5.797,58 μs | 465.995,85 μs | 460.198,28 μs | 98,76% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 2.776,55 μs | 252.615,27 μs | 249.838,72 μs | 98,9% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 3.446,93 μs | 271.013,62 μs | 267.566,70 μs | 98,73% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 3.289,40 μs | 263.646,92 μs | 260.357,52 μs | 98,75% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 2.994,78 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 4.247,52 μs | 240.231,16 μs | 235.983,64 μs | 98,23% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 4.495,30 μs | 394.102,70 μs | 389.607,40 μs | 98,86% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 3.558,13 μs | 507.480,36 μs | 503.922,24 μs | 99,3% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 20.563,72 μs | 877.823,60 μs | 857.259,88 μs | 97,66% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 20.870,47 μs | 3.994.395,57 μs | 3.973.525,10 μs | 99,48% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 2.704,53 μs | 192.152,40 μs | 189.447,88 μs | 98,59% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 852,02 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 894,95 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 2.224,00 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.702,57 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.946,76 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 88,24 μs | 55.956,75 μs | 55.868,51 μs | 99,84% | :white_check_mark: |  |
-| Delete by PK | Active | 3.221,84 μs | 240.490,00 μs | 237.268,16 μs | 98,66% | :white_check_mark: |  |
-| Insert custom start id | Active | 3.043,80 μs | 241.362,58 μs | 238.318,78 μs | 98,74% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 3.515,62 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 1.182,73 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 2.679,94 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 2.819,15 μs | 221.706,06 μs | 218.886,91 μs | 98,73% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 2.349,05 μs | 54.527,04 μs | 52.177,99 μs | 95,69% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 4.179,25 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 4.941,25 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 3.244,44 μs | 214.179,16 μs | 210.934,72 μs | 98,49% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 2.612,53 μs | 59.781,74 μs | 57.169,22 μs | 95,63% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 4.447,20 μs | 190.717,70 μs | 186.270,50 μs | 97,67% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 592,20 μs | 3.229,58 μs | 2.637,38 μs | 81,66% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 973,98 μs | 3.104,14 μs | 2.130,16 μs | 68,62% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 2.894,64 μs | 59.775,56 μs | 56.880,92 μs | 95,16% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 3.281,00 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 2.129,45 μs | 239.401,76 μs | 237.272,31 μs | 99,11% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 328,00 μs | 4.461,76 μs | 4.133,76 μs | 92,65% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 2.679,01 μs | 211.885,51 μs | 209.206,50 μs | 98,74% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 474,13 μs | 1.581,65 μs | 1.107,52 μs | 70,02% | :white_check_mark: |  |
-| Select join | Active | 1.500,58 μs | 1.769,60 μs | 269,02 μs | 15,2% | :white_check_mark: |  |
-| Join count | Active | 989,50 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 2.433,74 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 1.049,50 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 3.110,90 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 3.485,22 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 4.263,72 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 6.891,03 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 620,55 μs | 24.274,70 μs | 23.654,15 μs | 97,44% | :white_check_mark: |  |
-| Sequence select projection | Active | 543,16 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 2.482,92 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 409,93 μs | 7,98 μs | -401,96 μs | -5040,19% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 13.402,14 μs | 341.078,91 μs | 327.676,77 μs | 96,07% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 7.813,85 μs | 228.686,98 μs | 220.873,13 μs | 96,58% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 10.013,74 μs | 237.338,46 μs | 227.324,72 μs | 95,78% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.343,78 μs | 220.115,62 μs | 216.771,85 μs | 98,48% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 6.931,88 μs | 233.631,40 μs | 226.699,53 μs | 97,03% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 6.672,33 μs | 205.785,96 μs | 199.113,63 μs | 96,76% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 5.232,38 μs | 240.508,39 μs | 235.276,01 μs | 97,82% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 6.645,20 μs | 256.626,66 μs | 249.981,46 μs | 97,41% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 7.281,24 μs | 251.225,50 μs | 243.944,26 μs | 97,1% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 7.952,13 μs | 209.224,87 μs | 201.272,75 μs | 96,2% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 3.508,68 μs | 250.203,04 μs | 246.694,36 μs | 98,6% | :white_check_mark: |  |
-| Update/delete round trip | Active | 2.890,23 μs | 314.904,72 μs | 312.014,50 μs | 99,08% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 3.270,60 μs | 250.452,29 μs | 247.181,69 μs | 98,69% | :white_check_mark: |  |
+| All rows count | Active | 1.149,16 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 854,80 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 2.368,57 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 3.405,83 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 3.321,40 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 98,44 μs | 58.093,51 μs | 57.995,07 μs | 99,83% | :white_check_mark: |  |
+| Delete by PK | Active | 4.343,74 μs | 662.505,18 μs | 658.161,44 μs | 99,34% | :white_check_mark: |  |
+| Insert custom start id | Active | 2.237,36 μs | 286.518,34 μs | 284.280,98 μs | 99,22% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 2.554,45 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 1.474,79 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 2.013,55 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 1.764,18 μs | 243.230,77 μs | 241.466,60 μs | 99,27% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 2.445,30 μs | 67.366,28 μs | 64.920,98 μs | 96,37% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 4.216,43 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 5.311,58 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 3.089,18 μs | 238.833,59 μs | 235.744,41 μs | 98,71% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 2.513,82 μs | 46.004,66 μs | 43.490,84 μs | 94,54% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 3.301,68 μs | 250.730,46 μs | 247.428,78 μs | 98,68% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 439,85 μs | 3.036,28 μs | 2.596,43 μs | 85,51% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 592,14 μs | 3.042,85 μs | 2.450,71 μs | 80,54% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 2.751,54 μs | 54.992,83 μs | 52.241,29 μs | 95% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 2.761,38 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 2.715,70 μs | 230.543,85 μs | 227.828,15 μs | 98,82% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 628,88 μs | 10.710,28 μs | 10.081,41 μs | 94,13% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 3.319,33 μs | 236.133,16 μs | 232.813,84 μs | 98,59% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 532,40 μs | 3.117,94 μs | 2.585,54 μs | 82,92% | :white_check_mark: |  |
+| Select join | Active | 773,43 μs | 3.166,36 μs | 2.392,93 μs | 75,57% | :white_check_mark: |  |
+| Join count | Active | 944,80 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 2.351,82 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 933,35 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 2.897,37 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 4.391,10 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 3.687,41 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 6.619,65 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 611,40 μs | 28.371,75 μs | 27.760,35 μs | 97,85% | :white_check_mark: |  |
+| Sequence select projection | Active | 485,71 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 1.897,93 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 481,32 μs | 7,52 μs | -473,80 μs | -6300,53% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 7.419,50 μs | 385.564,62 μs | 378.145,12 μs | 98,08% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 8.278,01 μs | 849.340,05 μs | 841.062,04 μs | 99,03% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 6.934,34 μs | 300.024,55 μs | 293.090,21 μs | 97,69% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 3.389,38 μs | 318.920,70 μs | 315.531,33 μs | 98,94% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 6.362,00 μs | 347.139,03 μs | 340.777,03 μs | 98,17% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 4.839,15 μs | 348.513,27 μs | 343.674,12 μs | 98,61% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 8.133,68 μs | 327.069,43 μs | 318.935,75 μs | 97,51% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 7.063,54 μs | 384.268,90 μs | 377.205,36 μs | 98,16% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 8.944,42 μs | 288.450,66 μs | 279.506,24 μs | 96,9% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 8.115,80 μs | 309.808,54 μs | 301.692,74 μs | 97,38% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 2.870,04 μs | 333.283,97 μs | 330.413,93 μs | 99,14% | :white_check_mark: |  |
+| Update/delete round trip | Active | 3.104,13 μs | 510.401,02 μs | 507.296,90 μs | 99,39% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 3.204,15 μs | 262.504,01 μs | 259.299,86 μs | 98,78% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 389,50 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 215,88 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 6,90 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 354,60 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 193,44 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 5,98 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 4,91 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 3,48 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 3,98 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 4,74 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 2,98 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 2,79 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 2.462,18 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 5,36 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 315,88 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 6,04 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 6,03 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 368,30 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.306,14 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 400,52 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 6,16 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 197,48 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 11,26 μs | 27,78 μs | 16,52 μs | 59,46% | :white_check_mark: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 5,00 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 686,98 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 235,88 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 218,12 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 697,73 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 332,78 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 225,78 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 198,23 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 522,98 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 293,23 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 901,14 μs | 1.717,65 μs | 816,51 μs | 47,54% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 1.036,70 μs | 1.763,03 μs | 726,33 μs | 41,2% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 1.321,44 μs | 1.422,52 μs | 101,08 μs | 7,11% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 5.648,65 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 844,60 μs | 1.744,85 μs | 900,25 μs | 51,59% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 868,05 μs | 2.412,05 μs | 1.544,00 μs | 64,01% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.571,40 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 5.779,36 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 4.222,20 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 3.388,96 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 431,58 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 4,33 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 325,66 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 536,50 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 5,98 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 5,15 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 5,30 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 5,43 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 6,82 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 4,85 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 4,98 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 2.988,62 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 5,08 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 427,90 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 5,40 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 5,02 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 431,94 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 1.473,90 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 621,83 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 5,18 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 192,78 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 5,58 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 412,20 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 256,02 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 195,85 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 352,60 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 288,31 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 284,10 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 616,65 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 172,25 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 314,29 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 797,29 μs | 2.127,35 μs | 1.330,06 μs | 62,52% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 744,05 μs | 2.083,55 μs | 1.339,50 μs | 64,29% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 870,50 μs | 2.799,06 μs | 1.928,56 μs | 68,9% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 1.720,58 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 947,08 μs | 2.056,18 μs | 1.109,10 μs | 53,94% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 863,82 μs | 2.149,20 μs | 1.285,38 μs | 59,81% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 1.464,23 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 1.280,53 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 1.241,54 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 2.862,43 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 203,42 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 6,04 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 247,54 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 308,38 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 5,44 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 4,02 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 4,13 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 209,18 μs | 1.498,15 μs | 1.288,98 μs | 86,04% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 190,03 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 136,82 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 216,07 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 4,90 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 187,48 μs | 1.911,65 μs | 1.724,17 μs | 90,19% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 231,94 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 183,48 μs | 2.194,85 μs | 2.011,37 μs | 91,64% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 4,29 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 7.263,02 μs | 259.142,72 μs | 251.879,70 μs | 97,2% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 8,07 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 20,80 μs | 9,90 μs | -10,90 μs | -110,1% | :x: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 6,44 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 5,86 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 269,84 μs | 1.734,18 μs | 1.464,34 μs | 84,44% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 247,32 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 259,24 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 253,28 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 8,04 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 257,57 μs | 2.469,48 μs | 2.211,90 μs | 89,57% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 255,90 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 370,80 μs | 1.777,00 μs | 1.406,20 μs | 79,13% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 4,92 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 6.312,20 μs | 349.659,98 μs | 343.347,78 μs | 98,19% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 5,50 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 1.395,70 μs | 56.984,85 μs | 55.589,15 μs | 97,55% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 2.365,90 μs | 115.616,58 μs | 113.250,68 μs | 97,95% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 1.860,98 μs | 119.832,58 μs | 117.971,60 μs | 98,45% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.408,82 μs | 59.432,85 μs | 58.024,03 μs | 97,63% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 2.414,93 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 1.591,78 μs | 44.368,40 μs | 42.776,63 μs | 96,41% | :white_check_mark: |  |
+| Create table | Active | 845,37 μs | 52.675,64 μs | 51.830,27 μs | 98,4% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 2.177,37 μs | 112.908,18 μs | 110.730,81 μs | 98,07% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 1.886,30 μs | 115.265,60 μs | 113.379,30 μs | 98,36% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 1.568,50 μs | 53.015,93 μs | 51.447,43 μs | 97,04% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 2.124,15 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 179,60 μs | 1.968,90 μs | 1.789,30 μs | 90,88% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 1.276,70 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 7.262,75 μs | 416.083,40 μs | 408.820,65 μs | 98,25% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 5.422,28 μs | 239.369,51 μs | 233.947,23 μs | 97,73% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 174,40 μs | 1.805,25 μs | 1.630,85 μs | 90,34% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 690,95 μs | 1.797,24 μs | 1.106,29 μs | 61,55% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 6,32 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 7,36 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 5,10 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 4.816,63 μs | 278.130,02 μs | 273.313,40 μs | 98,27% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 5,45 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 433,60 μs | 3.382,98 μs | 2.949,38 μs | 87,18% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 251,82 μs | 2.361,15 μs | 2.109,33 μs | 89,33% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 5,66 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 176,44 μs | 2.298,73 μs | 2.122,29 μs | 92,32% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 912,68 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 6.214,35 μs | 303.839,66 μs | 297.625,31 μs | 97,95% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 5.874,72 μs | 295.641,84 μs | 289.767,12 μs | 98,01% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 158,58 μs | 2.354,48 μs | 2.195,90 μs | 93,26% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 639,90 μs | 2.296,26 μs | 1.656,36 μs | 72,13% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 6,44 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 5,58 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 6,36 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 6.062,85 μs | 400.560,31 μs | 394.497,46 μs | 98,49% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 5,95 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 562,58 μs | 3.858,66 μs | 3.296,09 μs | 85,42% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 238,41 μs | 2.367,76 μs | 2.129,35 μs | 89,93% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 6,36 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 3.806,20 μs | 241.719,84 μs | 237.913,64 μs | 98,43% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 4.328,03 μs | 275.800,54 μs | 271.472,51 μs | 98,43% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 3.014,35 μs | 219.995,11 μs | 216.980,76 μs | 98,63% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 5,76 μs | 8,20 μs | 2,44 μs | 29,76% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.745,58 μs | 228.905,78 μs | 226.160,20 μs | 98,8% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 97,32 μs | 2.367,34 μs | 2.270,02 μs | 95,89% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 3.372,75 μs | 223.080,56 μs | 219.707,81 μs | 98,49% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 2.989,45 μs | 243.540,32 μs | 240.550,87 μs | 98,77% | :white_check_mark: |  |
-| Transaction rollback | Active | 2.905,65 μs | 220.514,50 μs | 217.608,85 μs | 98,68% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 4.004,48 μs | 305.904,44 μs | 301.899,97 μs | 98,69% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 5.711,81 μs | 318.204,88 μs | 312.493,07 μs | 98,2% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 2.823,78 μs | 279.653,31 μs | 276.829,53 μs | 98,99% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 2,38 μs | 5,90 μs | 3,53 μs | 59,75% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 3.311,30 μs | 307.494,74 μs | 304.183,44 μs | 98,92% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 91,08 μs | 2.514,74 μs | 2.423,66 μs | 96,38% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 2.991,30 μs | 268.577,78 μs | 265.586,48 μs | 98,89% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 3.232,44 μs | 333.987,93 μs | 330.755,49 μs | 99,03% | :white_check_mark: |  |
+| Transaction rollback | Active | 2.291,70 μs | 228.106,46 μs | 225.814,76 μs | 99% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Oracle_DbSqlLikeMem_Benchmarks-report.html
@@ -1273,249 +1273,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 6.220,02 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 6.703,63 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 1.877,28 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 563,71 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.285,88 μs | 2.555,16 μs | 1.269,28 μs | 49,68% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 699,26 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 523,06 μs | 3.015,14 μs | 2.492,08 μs | 82,65% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 491,55 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 1.707,15 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 556,96 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 492,13 μs | 2.470,68 μs | 1.978,55 μs | 80,08% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 619,63 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 4,32 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 672,25 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 616,88 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 927,28 μs | 11.359,16 μs | 10.431,89 μs | 91,84% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 1.387,00 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 3.746,45 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 1.198,33 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 643,17 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 3.321,08 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 3.273,53 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 2.376,68 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 2.889,62 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 4.581,26 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 3.939,99 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 3.037,10 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 2.393,88 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 2.812,53 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 3.399,30 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 4.564,68 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.933,25 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 2.812,00 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 858,68 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 718,17 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 684,34 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 2.451,96 μs | 33.844,24 μs | 31.392,28 μs | 92,76% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 3.125,30 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 1.469,50 μs | 2.397,28 μs | 927,78 μs | 38,7% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 1.361,40 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 690,68 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.770,51 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 701,86 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 553,94 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 647,30 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 633,94 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 1.841,50 μs | 3.730,46 μs | 1.888,96 μs | 50,64% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 586,98 μs | 2.560,00 μs | 1.973,02 μs | 77,07% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 7,36 μs | 15,86 μs | 8,50 μs | 53,59% | :white_check_mark: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 19,68 μs | 20,23 μs | 0,55 μs | 2,72% | :white_check_mark: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 11,63 μs | 16,66 μs | 5,04 μs | 30,22% | :white_check_mark: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 14,98 μs | 16,87 μs | 1,89 μs | 11,2% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 10,98 μs | 18,50 μs | 7,52 μs | 40,65% | :white_check_mark: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 757,78 μs | 1.653,40 μs | 895,63 μs | 54,17% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 643,68 μs | 1.895,69 μs | 1.252,01 μs | 66,05% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 17.902,50 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 2.363,90 μs | 27.100,78 μs | 24.736,88 μs | 91,28% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 2.704,36 μs | 33.155,74 μs | 30.451,38 μs | 91,84% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.952,73 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 877,98 μs | 2.280,20 μs | 1.402,22 μs | 61,5% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.710,70 μs | 3.078,30 μs | 1.367,60 μs | 44,43% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 1.108,16 μs | 1.772,73 μs | 664,56 μs | 37,49% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 1.219,55 μs | 2.200,14 μs | 980,59 μs | 44,57% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 814,43 μs | 1.942,07 μs | 1.127,65 μs | 58,06% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 924,90 μs | 2.278,20 μs | 1.353,30 μs | 59,4% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 1.358,64 μs | 3.305,32 μs | 1.946,68 μs | 58,9% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 3.634,73 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.910,96 μs | 3.094,90 μs | 183,94 μs | 5,94% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 778,08 μs | 2.919,91 μs | 2.141,83 μs | 73,35% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 2.917,28 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 2.644,48 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 1,75 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 1.013,13 μs | 1.918,18 μs | 905,06 μs | 47,18% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 1.097,83 μs | 2.598,68 μs | 1.500,85 μs | 57,75% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 3.913,22 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 996,19 μs | 176,85 μs | -819,34 μs | -463,3% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 840,75 μs | 2.030,36 μs | 1.189,61 μs | 58,59% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 723,73 μs | 1.544,35 μs | 820,62 μs | 53,14% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 768,05 μs | 173,46 μs | -594,59 μs | -342,78% | :x: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 841,43 μs | 189,66 μs | -651,77 μs | -343,65% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 1.808,13 μs | 198,33 μs | -1.609,80 μs | -811,7% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 2.174,30 μs | 224,08 μs | -1.950,22 μs | -870,32% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 877,32 μs | 1.629,88 μs | 752,56 μs | 46,17% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 7.179,86 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 7.427,78 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 694,66 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.588,00 μs | 2.108,48 μs | 520,48 μs | 24,69% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 789,17 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 592,50 μs | 1.851,84 μs | 1.259,34 μs | 68% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 717,83 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 1.413,85 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 1.663,18 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 415,90 μs | 2.319,74 μs | 1.903,84 μs | 82,07% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 888,84 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 8,34 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 725,88 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 796,85 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 970,86 μs | 2.438,75 μs | 1.467,89 μs | 60,19% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 1.572,88 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 3.823,88 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 1.324,35 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 570,25 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 2.940,25 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 3.711,80 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 3.522,10 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 3.385,13 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 3.708,48 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 3.565,58 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 3.089,33 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 2.332,18 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 3.472,88 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 3.264,80 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 3.665,33 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 1.841,45 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 2.609,90 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 600,21 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 558,00 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 915,18 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 34.814,44 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 1.577,86 μs | 2.726,63 μs | 1.148,77 μs | 42,13% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 1.031,34 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 836,44 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 59.164,88 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 986,08 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 785,99 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 1.018,62 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 635,19 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 2.030,60 μs | 1.485,25 μs | -545,35 μs | -36,72% | :x: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 579,35 μs | 1.265,18 μs | 685,83 μs | 54,21% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 737,02 μs | 1.669,94 μs | 932,92 μs | 55,87% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 695,00 μs | 2.034,52 μs | 1.339,52 μs | 65,84% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 21.943,12 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 23.734,43 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 32.407,63 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 2.354,82 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 737,23 μs | 2.103,43 μs | 1.366,21 μs | 64,95% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 1.822,23 μs | 2.410,80 μs | 588,57 μs | 24,41% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 1.017,88 μs | 2.106,70 μs | 1.088,82 μs | 51,68% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 1.098,88 μs | 1.944,34 μs | 845,46 μs | 43,48% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 876,13 μs | 1.310,98 μs | 434,85 μs | 33,17% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 875,90 μs | 2.263,22 μs | 1.387,32 μs | 61,3% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 906,34 μs | 1.925,04 μs | 1.018,70 μs | 52,92% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 2.456,70 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 2.571,66 μs | 2.165,23 μs | -406,43 μs | -18,77% | :x: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 1.025,92 μs | 1.829,70 μs | 803,78 μs | 43,93% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 1.507,21 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 1.156,82 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 7,42 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 804,33 μs | 2.540,60 μs | 1.736,28 μs | 68,34% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 956,38 μs | 1.612,25 μs | 655,88 μs | 40,68% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 2.044,06 μs | 214,98 μs | -1.829,08 μs | -850,81% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 757,98 μs | 1.477,36 μs | 719,38 μs | 48,69% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 805,48 μs | 2.789,20 μs | 1.983,73 μs | 71,12% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 786,78 μs | 162,01 μs | -624,77 μs | -385,63% | :x: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 1.455,02 μs | 186,12 μs | -1.268,90 μs | -681,76% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 1.948,30 μs | 111,12 μs | -1.837,18 μs | -1653,33% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 2.282,07 μs | 203,54 μs | -2.078,54 μs | -1021,19% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 934,26 μs | 2.380,60 μs | 1.446,34 μs | 60,76% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 2.294,44 μs | 24.972,88 μs | 22.678,44 μs | 90,81% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 10.247,40 μs | 25.235,08 μs | 14.987,68 μs | 59,39% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 2.142,65 μs | 25.527,92 μs | 23.385,27 μs | 91,61% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 2.446,64 μs | 27.238,56 μs | 24.791,92 μs | 91,02% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 2.048,45 μs | 26.794,72 μs | 24.746,27 μs | 92,36% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 1.606,30 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 2.164,82 μs | 24.063,62 μs | 21.898,80 μs | 91% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 1.710,64 μs | 27.683,98 μs | 25.973,34 μs | 93,82% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 3.567,75 μs | 76.149,68 μs | 72.581,93 μs | 95,31% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 17.223,88 μs | 468.938,18 μs | 451.714,31 μs | 96,33% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 24.355,40 μs | 1.116.952,93 μs | 1.092.597,53 μs | 97,82% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 11,16 μs | 11,73 μs | 0,56 μs | 4,82% | :white_check_mark: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 1.935,46 μs | 24.198,10 μs | 22.262,64 μs | 92% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 3.173,83 μs | 18.544,38 μs | 15.370,56 μs | 82,89% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 14.306,64 μs | 25.543,93 μs | 11.237,29 μs | 43,99% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 3.154,68 μs | 27.072,98 μs | 23.918,30 μs | 88,35% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 2.971,15 μs | 32.333,64 μs | 29.362,49 μs | 90,81% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 3.009,18 μs | 29.777,00 μs | 26.767,83 μs | 89,89% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 2.663,65 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 3.415,82 μs | 26.661,93 μs | 23.246,11 μs | 87,19% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 3.412,47 μs | 26.606,58 μs | 23.194,11 μs | 87,17% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 7.849,40 μs | 62.982,60 μs | 55.133,20 μs | 87,54% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 25.330,00 μs | 645.122,65 μs | 619.792,65 μs | 96,07% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 34.128,20 μs | 571.521,02 μs | 537.392,82 μs | 94,03% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 2.220,98 μs | 20.527,30 μs | 18.306,33 μs | 89,18% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 899,84 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 891,26 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 1.830,40 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.392,16 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.844,38 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 63,80 μs | 16.454,92 μs | 16.391,12 μs | 99,61% | :white_check_mark: |  |
-| Delete by PK | Active | 2.344,90 μs | 25.610,03 μs | 23.265,13 μs | 90,84% | :white_check_mark: |  |
-| Insert custom start id | Active | 3.131,85 μs | 35.862,26 μs | 32.730,41 μs | 91,27% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 2.491,42 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 885,76 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 1.845,03 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 2.195,44 μs | 18.027,75 μs | 15.832,31 μs | 87,82% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 1.965,86 μs | 18.209,80 μs | 16.243,94 μs | 89,2% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 3.642,40 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 4.802,46 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 2.393,27 μs | 22.003,35 μs | 19.610,08 μs | 89,12% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 2.788,08 μs | 16.473,72 μs | 13.685,64 μs | 83,08% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 3.258,24 μs | 24.650,86 μs | 21.392,62 μs | 86,78% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 614,12 μs | 2.158,66 μs | 1.544,54 μs | 71,55% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 655,08 μs | 1.717,80 μs | 1.062,72 μs | 61,87% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 3.159,53 μs | 15.606,18 μs | 12.446,65 μs | 79,75% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 3.140,40 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 1.446,03 μs | 16.520,21 μs | 15.074,19 μs | 91,25% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 319,60 μs | 1.833,54 μs | 1.513,94 μs | 82,57% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 1.767,60 μs | 29.592,34 μs | 27.824,74 μs | 94,03% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 511,60 μs | 1.021,10 μs | 509,50 μs | 49,9% | :white_check_mark: |  |
-| Select join | Active | 793,04 μs | 1.455,73 μs | 662,69 μs | 45,52% | :white_check_mark: |  |
-| Join count | Active | 949,43 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 1.962,13 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 804,00 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 2.378,63 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 3.680,65 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 4.151,02 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 9.601,15 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 570,13 μs | 16.482,36 μs | 15.912,24 μs | 96,54% | :white_check_mark: |  |
-| Sequence select projection | Active | 478,54 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 1.664,13 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 421,13 μs | 3,98 μs | -417,15 μs | -10481,16% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 10.176,32 μs | 45.607,98 μs | 35.431,66 μs | 77,69% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 6.235,68 μs | 30.372,20 μs | 24.136,52 μs | 79,47% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 6.935,53 μs | 30.153,60 μs | 23.218,07 μs | 77% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.266,22 μs | 25.491,24 μs | 22.225,02 μs | 87,19% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 4.693,75 μs | 32.730,22 μs | 28.036,47 μs | 85,66% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 6.134,39 μs | 29.284,80 μs | 23.150,41 μs | 79,05% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 4.072,73 μs | 31.067,80 μs | 26.995,08 μs | 86,89% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 6.825,44 μs | 36.822,74 μs | 29.997,30 μs | 81,46% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 6.435,86 μs | 29.302,54 μs | 22.866,68 μs | 78,04% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 6.233,50 μs | 42.539,40 μs | 36.305,90 μs | 85,35% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.058,20 μs | 32.574,00 μs | 30.515,80 μs | 93,68% | :white_check_mark: |  |
-| Update/delete round trip | Active | 2.677,78 μs | 40.919,48 μs | 38.241,71 μs | 93,46% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 2.516,94 μs | 28.811,40 μs | 26.294,46 μs | 91,26% | :white_check_mark: |  |
+| All rows count | Active | 977,48 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 1.010,52 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 2.269,10 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 4.357,74 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 3.623,52 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 57,52 μs | 18.639,22 μs | 18.581,70 μs | 99,69% | :white_check_mark: |  |
+| Delete by PK | Active | 5.801,44 μs | 34.553,05 μs | 28.751,61 μs | 83,21% | :white_check_mark: |  |
+| Insert custom start id | Active | 3.675,23 μs | 28.159,68 μs | 24.484,46 μs | 86,95% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 3.271,40 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 963,83 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 2.368,82 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 2.633,25 μs | 22.916,40 μs | 20.283,15 μs | 88,51% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 2.413,32 μs | 15.814,54 μs | 13.401,22 μs | 84,74% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 4.771,43 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 6.237,90 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 2.613,55 μs | 19.114,03 μs | 16.500,48 μs | 86,33% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 3.317,00 μs | 15.442,63 μs | 12.125,63 μs | 78,52% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 4.021,25 μs | 22.089,88 μs | 18.068,63 μs | 81,8% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 730,76 μs | 1.580,40 μs | 849,64 μs | 53,76% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 954,15 μs | 2.159,35 μs | 1.205,20 μs | 55,81% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 3.489,50 μs | 19.686,66 μs | 16.197,16 μs | 82,27% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 4.650,35 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 2.435,40 μs | 18.511,53 μs | 16.076,13 μs | 86,84% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 744,10 μs | 1.885,89 μs | 1.141,79 μs | 60,54% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 3.289,90 μs | 27.895,48 μs | 24.605,58 μs | 88,21% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 652,20 μs | 2.445,26 μs | 1.793,06 μs | 73,33% | :white_check_mark: |  |
+| Select join | Active | 818,02 μs | 1.762,50 μs | 944,48 μs | 53,59% | :white_check_mark: |  |
+| Join count | Active | 1.163,15 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 2.253,20 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 886,43 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 2.563,05 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 4.891,83 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 4.180,42 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 8.990,44 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 634,38 μs | 18.248,00 μs | 17.613,63 μs | 96,52% | :white_check_mark: |  |
+| Sequence select projection | Active | 540,65 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 1.939,70 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 463,88 μs | 6,30 μs | -457,58 μs | -7263,17% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 18.782,10 μs | 44.306,93 μs | 25.524,83 μs | 57,61% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 8.486,48 μs | 32.421,70 μs | 23.935,23 μs | 73,82% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 7.730,18 μs | 32.647,08 μs | 24.916,90 μs | 76,32% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 3.860,67 μs | 27.076,03 μs | 23.215,36 μs | 85,74% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 9.927,62 μs | 30.823,97 μs | 20.896,35 μs | 67,79% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 7.774,65 μs | 41.986,48 μs | 34.211,83 μs | 81,48% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 4.839,20 μs | 30.526,81 μs | 25.687,61 μs | 84,15% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 8.489,96 μs | 48.615,62 μs | 40.125,66 μs | 82,54% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 11.283,63 μs | 30.295,00 μs | 19.011,38 μs | 62,75% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 5.851,08 μs | 34.286,46 μs | 28.435,39 μs | 82,93% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 3.103,35 μs | 29.133,38 μs | 26.030,03 μs | 89,35% | :white_check_mark: |  |
+| Update/delete round trip | Active | 4.392,30 μs | 41.705,95 μs | 37.313,65 μs | 89,47% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 2.272,05 μs | 34.625,25 μs | 32.353,20 μs | 93,44% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 569,46 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 141,00 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 7,29 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 321,93 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 237,60 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 8,30 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 5,74 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 5,60 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 1,25 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 964,24 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 5,96 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 434,36 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 2.106,08 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 4,84 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 297,70 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 347,30 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 5,70 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 7,88 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.457,95 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 4,90 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 14,98 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 175,83 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 12,33 μs | 13,62 μs | 1,30 μs | 9,51% | :white_check_mark: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 5,50 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 503,66 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 193,07 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 231,66 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 253,00 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 245,05 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 368,60 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 371,33 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 558,42 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 234,63 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 546,35 μs | 1.760,70 μs | 1.214,35 μs | 68,97% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 1.015,10 μs | 1.607,16 μs | 592,06 μs | 36,84% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 2.093,03 μs | 1.988,65 μs | -104,38 μs | -5,25% | :x: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 3.396,40 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 1.625,85 μs | 1.521,51 μs | -104,34 μs | -6,86% | :x: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 853,52 μs | 1.559,12 μs | 705,60 μs | 45,26% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 3.409,12 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 4.080,09 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 1.407,73 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 2.930,23 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 239,10 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 4,51 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 221,59 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 274,66 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 8,38 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 5,63 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 3,26 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 4,35 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 701,70 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 4,06 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 410,05 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 2.312,40 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 4,83 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 320,20 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 440,88 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 6,24 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 4,58 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 1.508,20 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 1,63 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 6,78 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 186,46 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 10,20 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 277,75 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 208,30 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 234,90 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 173,43 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 284,35 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 147,93 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 557,78 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 313,36 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 219,76 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 618,10 μs | 1.901,63 μs | 1.283,53 μs | 67,5% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 762,70 μs | 13.486,65 μs | 12.723,95 μs | 94,34% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 753,76 μs | 36.691,85 μs | 35.938,09 μs | 97,95% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 1.345,65 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 537,85 μs | 3.613,02 μs | 3.075,17 μs | 85,11% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 504,68 μs | 2.100,30 μs | 1.595,62 μs | 75,97% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 1.414,08 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 1.599,53 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 1.346,13 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 2.642,50 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 243,58 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 0,88 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 295,02 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 237,82 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 4,54 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 453,22 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 533,70 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 389,34 μs | 1.300,84 μs | 911,50 μs | 70,07% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 363,18 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 582,51 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 583,70 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 4,34 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 524,92 μs | 1.528,50 μs | 1.003,58 μs | 65,66% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 5,36 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 442,92 μs | 1.468,26 μs | 1.025,34 μs | 69,83% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 7,65 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 6.398,22 μs | 36.116,78 μs | 29.718,56 μs | 82,28% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 5,62 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 15,02 μs | 12,84 μs | -2,18 μs | -16,98% | :x: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 507,82 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 423,68 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 420,90 μs | 1.727,68 μs | 1.306,78 μs | 75,64% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 473,26 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 542,88 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 705,63 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 6,66 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 615,60 μs | 2.380,48 μs | 1.764,88 μs | 74,14% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 8,20 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 521,08 μs | 1.817,73 μs | 1.296,65 μs | 71,33% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 5,13 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 5.359,35 μs | 27.135,28 μs | 21.775,93 μs | 80,25% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 5,16 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 812,50 μs | 16.097,62 μs | 15.285,12 μs | 94,95% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 3.021,86 μs | 39.259,00 μs | 36.237,14 μs | 92,3% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 2.294,47 μs | 49.898,28 μs | 47.603,81 μs | 95,4% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.024,47 μs | 16.033,63 μs | 15.009,16 μs | 93,61% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 2.153,80 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 815,92 μs | 14.142,86 μs | 13.326,94 μs | 94,23% | :white_check_mark: |  |
+| Create table | Active | 854,75 μs | 15.032,24 μs | 14.177,49 μs | 94,31% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 1.771,28 μs | 36.288,04 μs | 34.516,76 μs | 95,12% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 2.202,82 μs | 40.415,40 μs | 38.212,58 μs | 94,55% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 1.103,48 μs | 12.134,33 μs | 11.030,85 μs | 90,91% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 1.591,33 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 142,66 μs | 1.965,49 μs | 1.822,83 μs | 92,74% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 1.078,24 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 6.648,87 μs | 28.864,72 μs | 22.215,85 μs | 76,97% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 6.100,80 μs | 28.162,46 μs | 22.061,66 μs | 78,34% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 151,08 μs | 2.009,86 μs | 1.858,78 μs | 92,48% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 341,80 μs | 1.821,36 μs | 1.479,56 μs | 81,23% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 5,70 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 6,45 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 6,00 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 6.566,43 μs | 29.645,00 μs | 23.078,58 μs | 77,85% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 7,33 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 457,63 μs | 1.492,93 μs | 1.035,31 μs | 69,35% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 300,90 μs | 1.880,25 μs | 1.579,35 μs | 84% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 5,12 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 143,80 μs | 1.777,03 μs | 1.633,23 μs | 91,91% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 1.164,35 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 6.352,63 μs | 30.207,03 μs | 23.854,40 μs | 78,97% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 4.435,20 μs | 27.322,02 μs | 22.886,82 μs | 83,77% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 149,12 μs | 2.308,63 μs | 2.159,51 μs | 93,54% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 518,16 μs | 1.788,90 μs | 1.270,74 μs | 71,03% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 6,38 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 6,60 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 5,30 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 5.993,28 μs | 30.943,12 μs | 24.949,85 μs | 80,63% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 5,96 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 496,00 μs | 1.833,38 μs | 1.337,38 μs | 72,95% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 197,42 μs | 1.406,43 μs | 1.209,00 μs | 85,96% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 5,56 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 2.877,12 μs | 26.909,84 μs | 24.032,72 μs | 89,31% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 5.136,24 μs | 28.108,92 μs | 22.972,68 μs | 81,73% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 2.920,60 μs | 24.075,80 μs | 21.155,20 μs | 87,87% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 138,50 μs | 3.654,06 μs | 3.515,56 μs | 96,21% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.964,90 μs | 23.616,90 μs | 20.652,00 μs | 87,45% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 110,86 μs | 2.753,56 μs | 2.642,70 μs | 95,97% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 3.014,98 μs | 35.527,28 μs | 32.512,30 μs | 91,51% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 2.437,85 μs | 23.067,90 μs | 20.630,05 μs | 89,43% | :white_check_mark: |  |
-| Transaction rollback | Active | 2.924,28 μs | 15.711,83 μs | 12.787,55 μs | 81,39% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 2.976,57 μs | 29.531,98 μs | 26.555,41 μs | 89,92% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 5.166,94 μs | 30.255,37 μs | 25.088,43 μs | 82,92% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 2.572,06 μs | 24.228,75 μs | 21.656,69 μs | 89,38% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 91,65 μs | 3.539,20 μs | 3.447,55 μs | 97,41% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 2.130,73 μs | 23.116,17 μs | 20.985,45 μs | 90,78% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 70,32 μs | 2.782,20 μs | 2.711,88 μs | 97,47% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 3.296,37 μs | 36.108,38 μs | 32.812,00 μs | 90,87% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 2.552,28 μs | 16.681,28 μs | 14.129,00 μs | 84,7% | :white_check_mark: |  |
+| Transaction rollback | Active | 1.981,96 μs | 18.426,08 μs | 16.444,12 μs | 89,24% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Npgsql_DbSqlLikeMem_Benchmarks-report.html
@@ -1526,132 +1526,132 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Native | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 1.662,32 μs | 399,85 μs | -1.262,47 μs | -315,74% | :x: | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 4.149,21 μs | 497,00 μs | -3.652,21 μs | -734,85% | :x: | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 2.068,00 μs | 626,42 μs | -1.441,58 μs | -230,13% | :x: | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 540,20 μs | 111,38 μs | -428,82 μs | -385,01% | :x: | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.490,70 μs | 203,28 μs | -1.287,42 μs | -633,32% | :x: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 453,28 μs | 98,42 μs | -354,86 μs | -360,56% | :x: | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 557,97 μs | 178,78 μs | -379,19 μs | -212,1% | :x: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 569,13 μs | 150,78 μs | -418,35 μs | -277,47% | :x: | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 5,81 μs | 3,14 μs | -2,67 μs | -85,03% | :x: | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 510,56 μs | 127,88 μs | -382,69 μs | -299,26% | :x: | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 448,75 μs | 112,62 μs | -336,13 μs | -298,46% | :x: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 641,67 μs | 49,63 μs | -592,05 μs | -1193,05% | :x: | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 5,91 μs | 5,73 μs | -0,18 μs | -3,14% | :x: | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 536,35 μs | 159,40 μs | -376,95 μs | -236,48% | :x: | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 464,35 μs | 108,19 μs | -356,16 μs | -329,2% | :x: | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 869,85 μs | 159,38 μs | -710,47 μs | -445,77% | :x: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 638,90 μs | 229,20 μs | -409,70 μs | -178,75% | :x: | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 2.832,93 μs | 317,20 μs | -2.515,73 μs | -793,1% | :x: | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 1.148,96 μs | 213,03 μs | -935,94 μs | -439,35% | :x: | Group users by ordinal position. |
-| IN-list predicate | Active | 409,82 μs | 85,78 μs | -324,04 μs | -377,76% | :x: | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 2.624,66 μs | 397,80 μs | -2.226,86 μs | -559,79% | :x: | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 3.015,30 μs | 480,74 μs | -2.534,56 μs | -527,22% | :x: | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 1.804,52 μs | 281,92 μs | -1.522,60 μs | -540,08% | :x: | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 2.682,05 μs | 272,30 μs | -2.409,75 μs | -884,96% | :x: | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 2.980,35 μs | 296,98 μs | -2.683,37 μs | -903,55% | :x: | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 2.585,18 μs | 406,32 μs | -2.178,86 μs | -536,24% | :x: | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 2.143,05 μs | 377,11 μs | -1.765,94 μs | -468,28% | :x: | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 2.445,55 μs | 309,48 μs | -2.136,07 μs | -690,21% | :x: | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 2.363,85 μs | 376,80 μs | -1.987,05 μs | -527,35% | :x: | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 3.339,30 μs | 453,70 μs | -2.885,60 μs | -636,01% | :x: | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 5.745,98 μs | 439,95 μs | -5.306,03 μs | -1206,05% | :x: | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.440,83 μs | 339,15 μs | -1.101,68 μs | -324,83% | :x: | Joined window-function matrix. |
-| Join window temporal matrix | Active | 2.434,34 μs | 366,62 μs | -2.067,72 μs | -564% | :x: | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 426,38 μs | 115,34 μs | -311,03 μs | -269,67% | :x: | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 557,25 μs | 118,44 μs | -438,81 μs | -370,49% | :x: | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 606,48 μs | 92,76 μs | -513,72 μs | -553,81% | :x: | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 2.126,98 μs | 644,82 μs | -1.482,16 μs | -229,86% | :x: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 5,92 μs | 5,60 μs | -0,32 μs | -5,71% | :x: | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 1.576,25 μs | 210,48 μs | -1.365,77 μs | -648,88% | :x: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 776,30 μs | 228,20 μs | -548,10 μs | -240,18% | :x: | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 620,88 μs | 120,78 μs | -500,10 μs | -414,06% | :x: | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.524,05 μs | 149,72 μs | -1.374,33 μs | -917,93% | :x: | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 607,92 μs | 94,47 μs | -513,45 μs | -543,51% | :x: | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 321,08 μs | 157,24 μs | -163,83 μs | -104,19% | :x: | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 625,73 μs | 93,08 μs | -532,65 μs | -572,24% | :x: | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 292,48 μs | 160,55 μs | -131,93 μs | -82,17% | :x: | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 402,82 μs | 241,26 μs | -161,56 μs | -66,97% | :x: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 524,30 μs | 186,06 μs | -338,24 μs | -181,79% | :x: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 12,38 μs | 10,83 μs | -1,56 μs | -14,36% | :x: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 12,70 μs | 28,88 μs | 16,18 μs | 56,02% | :white_check_mark: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 17,66 μs | 15,66 μs | -2,00 μs | -12,77% | :x: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 6,55 μs | 10,29 μs | 3,74 μs | 36,35% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 26,00 μs | 11,44 μs | -14,56 μs | -127,27% | :x: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 498,24 μs | 208,22 μs | -290,02 μs | -139,29% | :x: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 828,45 μs | 90,00 μs | -738,45 μs | -820,5% | :x: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 15.030,00 μs | 989,53 μs | -14.040,47 μs | -1418,9% | :x: | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 1.895,35 μs | 437,68 μs | -1.457,68 μs | -333,05% | :x: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 1.982,05 μs | 925,94 μs | -1.056,11 μs | -114,06% | :x: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.412,72 μs | 224,70 μs | -2.188,02 μs | -973,75% | :x: | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 520,46 μs | 157,38 μs | -363,08 μs | -230,7% | :x: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.770,56 μs | 138,52 μs | -1.632,04 μs | -1178,2% | :x: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 902,18 μs | 156,80 μs | -745,38 μs | -475,37% | :x: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 790,24 μs | 155,94 μs | -634,30 μs | -406,76% | :x: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 741,71 μs | 200,65 μs | -541,06 μs | -269,65% | :x: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 955,65 μs | 170,98 μs | -784,67 μs | -458,93% | :x: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 871,70 μs | 152,12 μs | -719,58 μs | -473,03% | :x: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 2.528,13 μs | 473,04 μs | -2.055,09 μs | -434,44% | :x: | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.448,65 μs | 241,02 μs | -2.207,63 μs | -915,95% | :x: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 631,20 μs | 151,90 μs | -479,30 μs | -315,54% | :x: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 2.323,78 μs | 216,72 μs | -2.107,06 μs | -972,25% | :x: | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 1.873,33 μs | 306,72 μs | -1.566,61 μs | -510,76% | :x: | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 5,04 μs | 4,72 μs | -0,32 μs | -6,78% | :x: | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 677,84 μs | 149,82 μs | -528,02 μs | -352,44% | :x: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 839,33 μs | 153,43 μs | -685,90 μs | -447,04% | :x: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 3.080,30 μs | 964,98 μs | -2.115,33 μs | -219,21% | :x: | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 641,53 μs | 162,72 μs | -478,80 μs | -294,25% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 676,22 μs | 162,81 μs | -513,41 μs | -315,34% | :x: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 585,01 μs | 148,34 μs | -436,67 μs | -294,37% | :x: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 523,78 μs | 198,93 μs | -324,84 μs | -163,3% | :x: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 470,65 μs | 153,00 μs | -317,65 μs | -207,61% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 928,82 μs | 248,78 μs | -680,04 μs | -273,35% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 1.605,06 μs | 674,18 μs | -930,88 μs | -138,08% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 613,05 μs | 195,78 μs | -417,27 μs | -213,13% | :x: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 1.943,03 μs | 467,46 μs | -1.475,57 μs | -315,66% | :x: | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 2.062,00 μs | 392,26 μs | -1.669,74 μs | -425,67% | :x: | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 427,18 μs | 106,84 μs | -320,34 μs | -299,83% | :x: | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 1.232,30 μs | 182,15 μs | -1.050,15 μs | -576,53% | :x: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 452,59 μs | 112,96 μs | -339,63 μs | -300,66% | :x: | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 432,06 μs | 178,27 μs | -253,79 μs | -142,36% | :x: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 605,86 μs | 162,88 μs | -442,98 μs | -271,97% | :x: | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 6,26 μs | 5,53 μs | -0,73 μs | -13,3% | :x: | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 377,53 μs | 206,88 μs | -170,65 μs | -82,49% | :x: | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 346,40 μs | 143,80 μs | -202,60 μs | -140,89% | :x: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 641,26 μs | 136,82 μs | -504,44 μs | -368,69% | :x: | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 5,34 μs | 8,30 μs | 2,96 μs | 35,66% | :white_check_mark: | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 500,28 μs | 156,11 μs | -344,17 μs | -220,47% | :x: | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 1.121,06 μs | 150,40 μs | -970,66 μs | -645,39% | :x: | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 943,90 μs | 144,22 μs | -799,68 μs | -554,49% | :x: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 600,38 μs | 195,12 μs | -405,26 μs | -207,7% | :x: | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 3.370,78 μs | 296,43 μs | -3.074,35 μs | -1037,13% | :x: | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 1.035,22 μs | 291,47 μs | -743,75 μs | -255,17% | :x: | Group users by ordinal position. |
+| IN-list predicate | Active | 393,95 μs | 108,28 μs | -285,67 μs | -263,83% | :x: | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 2.156,21 μs | 502,18 μs | -1.654,04 μs | -329,37% | :x: | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 2.426,10 μs | 456,43 μs | -1.969,68 μs | -431,54% | :x: | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 1.326,48 μs | 292,75 μs | -1.033,72 μs | -353,11% | :x: | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 2.474,51 μs | 273,56 μs | -2.200,95 μs | -804,56% | :x: | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 2.882,86 μs | 397,26 μs | -2.485,60 μs | -625,69% | :x: | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 2.273,10 μs | 584,60 μs | -1.688,50 μs | -288,83% | :x: | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 2.361,23 μs | 361,56 μs | -1.999,67 μs | -553,07% | :x: | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 2.263,35 μs | 355,85 μs | -1.907,50 μs | -536,04% | :x: | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 2.417,40 μs | 405,63 μs | -2.011,78 μs | -495,97% | :x: | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 3.278,70 μs | 337,66 μs | -2.941,04 μs | -871,01% | :x: | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 2.991,48 μs | 531,44 μs | -2.460,04 μs | -462,9% | :x: | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 1.233,63 μs | 338,34 μs | -895,29 μs | -264,61% | :x: | Joined window-function matrix. |
+| Join window temporal matrix | Active | 2.258,48 μs | 416,76 μs | -1.841,72 μs | -441,91% | :x: | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 775,60 μs | 306,98 μs | -468,62 μs | -152,65% | :x: | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 798,08 μs | 184,15 μs | -613,93 μs | -333,39% | :x: | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 411,47 μs | 103,92 μs | -307,55 μs | -295,95% | :x: | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | N/A | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 1.050,47 μs | 239,94 μs | -810,53 μs | -337,81% | :x: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 845,00 μs | 292,04 μs | -552,96 μs | -189,34% | :x: | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 582,27 μs | 113,10 μs | -469,17 μs | -414,83% | :x: | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 67.935,38 μs | 223,94 μs | -67.711,44 μs | -30236,42% | :x: | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 492,44 μs | 92,43 μs | -400,02 μs | -432,8% | :x: | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 460,68 μs | 108,06 μs | -352,62 μs | -326,31% | :x: | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 602,46 μs | 140,68 μs | -461,78 μs | -328,25% | :x: | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 517,14 μs | 166,02 μs | -351,12 μs | -211,49% | :x: | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 250,18 μs | 281,42 μs | 31,24 μs | 11,1% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 502,45 μs | 248,40 μs | -254,05 μs | -102,27% | :x: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 466,50 μs | 139,50 μs | -327,00 μs | -234,41% | :x: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 528,30 μs | 244,27 μs | -284,03 μs | -116,28% | :x: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 13.678,88 μs | 1.212,97 μs | -12.465,90 μs | -1027,71% | :x: | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | N/A | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | N/A | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 2.322,12 μs | 448,88 μs | -1.873,25 μs | -417,32% | :x: | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 527,30 μs | 128,24 μs | -399,06 μs | -311,18% | :x: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 1.558,34 μs | 191,23 μs | -1.367,12 μs | -714,92% | :x: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 733,35 μs | 184,38 μs | -548,98 μs | -297,75% | :x: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 1.038,70 μs | 185,10 μs | -853,60 μs | -461,16% | :x: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 899,24 μs | 152,14 μs | -747,10 μs | -491,06% | :x: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 861,66 μs | 171,06 μs | -690,60 μs | -403,72% | :x: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 953,94 μs | 149,99 μs | -803,95 μs | -536% | :x: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 2.880,05 μs | 384,07 μs | -2.495,98 μs | -649,88% | :x: | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 1.975,13 μs | 280,20 μs | -1.694,93 μs | -604,9% | :x: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 619,88 μs | 102,62 μs | -517,26 μs | -504,05% | :x: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 1.722,55 μs | 277,01 μs | -1.445,54 μs | -521,84% | :x: | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 1.432,03 μs | 611,45 μs | -820,58 μs | -134,2% | :x: | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 6,03 μs | 4,36 μs | -1,67 μs | -38,3% | :x: | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 819,65 μs | 117,54 μs | -702,11 μs | -597,34% | :x: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 726,93 μs | 203,91 μs | -523,02 μs | -256,49% | :x: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 701,65 μs | 236,42 μs | -465,23 μs | -196,78% | :x: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 702,00 μs | 168,63 μs | -533,37 μs | -316,3% | :x: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 498,03 μs | 201,23 μs | -296,80 μs | -147,5% | :x: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 675,90 μs | 120,20 μs | -555,70 μs | -462,31% | :x: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 663,53 μs | 177,81 μs | -485,72 μs | -273,17% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 1.351,65 μs | 272,48 μs | -1.079,17 μs | -396,05% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 1.646,85 μs | 768,50 μs | -878,35 μs | -114,29% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 473,75 μs | 181,32 μs | -292,43 μs | -161,28% | :x: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 2.092,06 μs | 454,34 μs | -1.637,72 μs | -360,46% | :x: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 9.379,62 μs | 923,45 μs | -8.456,17 μs | -915,71% | :x: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 2.243,00 μs | 528,70 μs | -1.714,30 μs | -324,25% | :x: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 1.730,18 μs | 519,64 μs | -1.210,53 μs | -232,96% | :x: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 1.978,48 μs | 615,63 μs | -1.362,86 μs | -221,38% | :x: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 1.876,62 μs | 404,54 μs | -1.472,08 μs | -363,89% | :x: | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 2.262,80 μs | 478,23 μs | -1.784,58 μs | -373,17% | :x: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 1.638,05 μs | 463,73 μs | -1.174,32 μs | -253,24% | :x: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 3.957,43 μs | 568,35 μs | -3.389,08 μs | -596,3% | :x: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 17.926,76 μs | 3.192,42 μs | -14.734,34 μs | -461,54% | :x: |  |
-| Insert batch 100 parallel | Active | 19.842,70 μs | 5.651,60 μs | -14.191,10 μs | -251,1% | :x: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 16,50 μs | 14,06 μs | -2,44 μs | -17,35% | :x: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 1.921,23 μs | 385,53 μs | -1.535,70 μs | -398,33% | :x: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 2.066,70 μs | 396,18 μs | -1.670,53 μs | -421,66% | :x: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 12.715,80 μs | 1.029,93 μs | -11.685,88 μs | -1134,63% | :x: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 2.078,86 μs | 472,06 μs | -1.606,80 μs | -340,38% | :x: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 2.004,28 μs | 404,34 μs | -1.599,94 μs | -395,69% | :x: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 2.559,57 μs | 477,60 μs | -2.081,98 μs | -435,92% | :x: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 1.633,33 μs | 440,36 μs | -1.192,97 μs | -270,91% | :x: | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 2.156,28 μs | 524,68 μs | -1.631,60 μs | -310,97% | :x: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 2.204,29 μs | 465,08 μs | -1.739,21 μs | -373,96% | :x: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 3.684,76 μs | 631,08 μs | -3.053,69 μs | -483,89% | :x: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 23.832,80 μs | 2.134,46 μs | -21.698,34 μs | -1016,57% | :x: |  |
+| Insert batch 100 parallel | Active | 29.626,05 μs | 5.567,36 μs | -24.058,69 μs | -432,14% | :x: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 1.707,30 μs | 436,65 μs | -1.270,65 μs | -291% | :x: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 626,58 μs | 193,30 μs | -433,28 μs | -224,15% | :x: | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 732,65 μs | 189,72 μs | -542,93 μs | -286,17% | :x: | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 2.063,90 μs | 959,70 μs | -1.104,20 μs | -115,06% | :x: | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.211,24 μs | 1.026,90 μs | -1.184,34 μs | -115,33% | :x: | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.457,73 μs | 630,64 μs | -1.827,09 μs | -289,72% | :x: | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 78,20 μs | 75,52 μs | -2,68 μs | -3,55% | :x: |  |
-| Delete by PK | Active | 1.801,71 μs | 443,96 μs | -1.357,75 μs | -305,83% | :x: |  |
-| Insert custom start id | Active | 2.262,43 μs | 467,14 μs | -1.795,29 μs | -384,31% | :x: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 2.562,74 μs | 764,73 μs | -1.798,01 μs | -235,12% | :x: | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 749,18 μs | 634,73 μs | -114,45 μs | -18,03% | :x: | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 1.649,15 μs | 760,18 μs | -888,98 μs | -116,94% | :x: | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 1.933,08 μs | 490,88 μs | -1.442,20 μs | -293,8% | :x: |  |
-| Parameter date and currency matrix | Active | 1.415,50 μs | 668,84 μs | -746,66 μs | -111,64% | :x: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 2.643,59 μs | 849,33 μs | -1.794,27 μs | -211,26% | :x: | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 3.273,90 μs | 1.442,72 μs | -1.831,18 μs | -126,93% | :x: | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 2.073,32 μs | 982,29 μs | -1.091,03 μs | -111,07% | :x: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 2.400,78 μs | 1.017,80 μs | -1.382,98 μs | -135,88% | :x: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 2.941,10 μs | 888,96 μs | -2.052,14 μs | -230,85% | :x: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 473,54 μs | 176,98 μs | -296,57 μs | -167,57% | :x: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 490,07 μs | 185,56 μs | -304,51 μs | -164,1% | :x: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 2.368,70 μs | 977,20 μs | -1.391,50 μs | -142,4% | :x: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 2.584,76 μs | 442,48 μs | -2.142,29 μs | -484,16% | :x: | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 1.369,02 μs | 391,08 μs | -977,95 μs | -250,07% | :x: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 172,90 μs | 126,97 μs | -45,93 μs | -36,17% | :x: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 1.872,96 μs | 555,44 μs | -1.317,52 μs | -237,2% | :x: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 315,80 μs | 111,80 μs | -204,00 μs | -182,47% | :x: |  |
-| Select join | Active | 762,01 μs | 119,30 μs | -642,71 μs | -538,73% | :x: |  |
-| Join count | Active | 687,28 μs | 126,33 μs | -560,95 μs | -444,05% | :x: | Count the joined rows returned by the users and orders join. |
+| All rows count | Active | 604,83 μs | 166,62 μs | -438,21 μs | -263% | :x: | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 689,80 μs | 207,97 μs | -481,83 μs | -231,68% | :x: | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 1.698,83 μs | 827,20 μs | -871,63 μs | -105,37% | :x: | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 2.709,40 μs | 993,44 μs | -1.715,96 μs | -172,73% | :x: | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 2.113,98 μs | 763,76 μs | -1.350,22 μs | -176,79% | :x: | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 47,52 μs | 100,14 μs | 52,62 μs | 52,55% | :white_check_mark: |  |
+| Delete by PK | Active | 2.152,32 μs | 508,32 μs | -1.644,01 μs | -323,42% | :x: |  |
+| Insert custom start id | Active | 3.246,05 μs | 461,49 μs | -2.784,56 μs | -603,38% | :x: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 2.282,28 μs | 689,75 μs | -1.592,53 μs | -230,88% | :x: | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 960,73 μs | 503,18 μs | -457,55 μs | -90,93% | :x: | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 1.622,18 μs | 589,62 μs | -1.032,55 μs | -175,12% | :x: | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 1.936,90 μs | 426,33 μs | -1.510,58 μs | -354,32% | :x: |  |
+| Parameter date and currency matrix | Active | 1.490,78 μs | 747,78 μs | -743,00 μs | -99,36% | :x: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 3.077,25 μs | 788,92 μs | -2.288,33 μs | -290,06% | :x: | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 4.212,12 μs | 1.268,49 μs | -2.943,63 μs | -232,06% | :x: | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 2.087,49 μs | 820,78 μs | -1.266,71 μs | -154,33% | :x: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 1.923,17 μs | 729,50 μs | -1.193,67 μs | -163,63% | :x: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 2.575,85 μs | 875,30 μs | -1.700,55 μs | -194,28% | :x: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 708,45 μs | 160,07 μs | -548,38 μs | -342,59% | :x: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 583,10 μs | 135,28 μs | -447,82 μs | -331,03% | :x: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 2.223,15 μs | 741,05 μs | -1.482,10 μs | -200% | :x: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 2.176,28 μs | 522,20 μs | -1.654,08 μs | -316,75% | :x: | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 1.227,13 μs | 348,26 μs | -878,87 μs | -252,36% | :x: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 217,32 μs | 116,50 μs | -100,82 μs | -86,54% | :x: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 1.661,80 μs | 450,04 μs | -1.211,76 μs | -269,26% | :x: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 394,40 μs | 129,10 μs | -265,30 μs | -205,5% | :x: |  |
+| Select join | Active | 631,32 μs | 68,15 μs | -563,17 μs | -826,37% | :x: |  |
+| Join count | Active | 703,50 μs | 105,50 μs | -598,00 μs | -566,82% | :x: | Count the joined rows returned by the users and orders join. |
 | Sequence CASE/WHERE matrix | Active | pending | pending | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
 | Sequence current value | Active | pending | pending | - | - | - | Read the current value from a database sequence after consumption. |
 | Sequence expression filter | Active | pending | pending | - | - | - | Use a sequence expression inside a filtered query. |
@@ -1661,114 +1661,114 @@ Source files:
 | Sequence next value | Active | pending | pending | - | - | - |  |
 | Sequence select projection | Active | pending | pending | - | - | - | Project the next sequence value in a SELECT query. |
 | Sequence temporal matrix | Active | pending | pending | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 478,32 μs | 3,60 μs | -474,72 μs | -13186,67% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 6.762,44 μs | 537,78 μs | -6.224,67 μs | -1157,49% | :x: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 5.216,34 μs | 691,33 μs | -4.525,02 μs | -654,54% | :x: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 6.042,30 μs | 670,56 μs | -5.371,74 μs | -801,08% | :x: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.020,18 μs | 427,93 μs | -2.592,25 μs | -605,77% | :x: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 4.365,83 μs | 685,80 μs | -3.680,02 μs | -536,6% | :x: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 5.179,18 μs | 628,45 μs | -4.550,73 μs | -724,12% | :x: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 3.349,10 μs | 621,17 μs | -2.727,93 μs | -439,16% | :x: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 5.402,78 μs | 1.302,48 μs | -4.100,30 μs | -314,81% | :x: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 6.065,88 μs | 596,40 μs | -5.469,48 μs | -917,08% | :x: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 6.589,76 μs | 673,80 μs | -5.915,96 μs | -878% | :x: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.038,96 μs | 508,10 μs | -1.530,86 μs | -301,29% | :x: |  |
-| Update/delete round trip | Active | 2.227,92 μs | 454,85 μs | -1.773,07 μs | -389,81% | :x: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 2.164,88 μs | 478,80 μs | -1.686,08 μs | -352,15% | :x: |  |
+| Stored procedure call | Active | 497,04 μs | 4,76 μs | -492,28 μs | -10342,02% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 11.866,82 μs | 612,01 μs | -11.254,81 μs | -1838,99% | :x: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 4.214,08 μs | 618,66 μs | -3.595,42 μs | -581,16% | :x: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 4.911,33 μs | 600,17 μs | -4.311,15 μs | -718,32% | :x: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 2.119,66 μs | 425,62 μs | -1.694,04 μs | -398,02% | :x: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 4.364,95 μs | 617,75 μs | -3.747,20 μs | -606,59% | :x: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 5.881,33 μs | 577,30 μs | -5.304,03 μs | -918,76% | :x: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 3.683,85 μs | 688,57 μs | -2.995,28 μs | -435% | :x: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 5.937,45 μs | 1.887,88 μs | -4.049,58 μs | -214,5% | :x: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 5.430,05 μs | 733,90 μs | -4.696,15 μs | -639,89% | :x: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 6.534,75 μs | 535,92 μs | -5.998,83 μs | -1119,34% | :x: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 2.476,35 μs | 461,66 μs | -2.014,69 μs | -436,4% | :x: |  |
+| Update/delete round trip | Active | 2.650,65 μs | 527,04 μs | -2.123,61 μs | -402,93% | :x: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 2.710,90 μs | 370,78 μs | -2.340,12 μs | -631,13% | :x: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 515,32 μs | 451,48 μs | -63,84 μs | -14,14% | :x: | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 234,93 μs | 228,53 μs | -6,41 μs | -2,8% | :x: | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 5,20 μs | 4,02 μs | -1,18 μs | -29,35% | :x: | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 453,05 μs | 630,14 μs | 177,09 μs | 28,1% | :white_check_mark: | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 222,30 μs | 154,73 μs | -67,58 μs | -43,67% | :x: | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 5,41 μs | 3,94 μs | -1,47 μs | -37,31% | :x: | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 4,50 μs | 5,46 μs | 0,96 μs | 17,58% | :white_check_mark: | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 3,64 μs | 3,45 μs | -0,19 μs | -5,51% | :x: | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 3,75 μs | 4,16 μs | 0,41 μs | 9,86% | :white_check_mark: | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 5,13 μs | 6,23 μs | 1,09 μs | 17,59% | :white_check_mark: | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 4,65 μs | 2,98 μs | -1,67 μs | -56,04% | :x: | Benchmark for ISJSON. |
-| Math COT | Active | 5,38 μs | 3,37 μs | -2,01 μs | -59,5% | :x: | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 1.900,68 μs | 211,46 μs | -1.689,22 μs | -798,83% | :x: | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 7,14 μs | 4,44 μs | -2,70 μs | -60,81% | :x: | Benchmark for LOG2. |
-| Math LOG base | Active | 4,63 μs | 1,55 μs | -3,08 μs | -198,39% | :x: | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 5,65 μs | 4,88 μs | -0,77 μs | -15,78% | :x: | Benchmark for PI. |
-| Math RAND | Active | 6,69 μs | 5,24 μs | -1,45 μs | -27,67% | :x: | Benchmark for RAND. |
-| Math remainder | Active | 3,28 μs | 3,98 μs | 0,71 μs | 17,71% | :white_check_mark: | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 5,40 μs | 5,03 μs | -0,38 μs | -7,46% | :x: | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 5,73 μs | 7,26 μs | 1,53 μs | 21,07% | :white_check_mark: | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 5,40 μs | 6,37 μs | 0,97 μs | 15,23% | :white_check_mark: | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 187,16 μs | 209,23 μs | 22,07 μs | 10,55% | :white_check_mark: | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 20,48 μs | 18,82 μs | -1,66 μs | -8,82% | :x: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 10,18 μs | 8,82 μs | -1,36 μs | -15,35% | :x: | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 237,42 μs | 285,03 μs | 47,61 μs | 16,7% | :white_check_mark: | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 216,64 μs | 186,60 μs | -30,04 μs | -16,1% | :x: | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 267,12 μs | 317,50 μs | 50,38 μs | 15,87% | :white_check_mark: | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 235,48 μs | 291,38 μs | 55,90 μs | 19,18% | :white_check_mark: | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 314,82 μs | 379,72 μs | 64,90 μs | 17,09% | :white_check_mark: | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 270,80 μs | 230,82 μs | -39,98 μs | -17,32% | :x: | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 565,84 μs | 472,48 μs | -93,36 μs | -19,76% | :x: | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 252,32 μs | 184,93 μs | -67,39 μs | -36,44% | :x: | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 195,42 μs | 292,22 μs | 96,80 μs | 33,13% | :white_check_mark: | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 552,10 μs | 115,45 μs | -436,65 μs | -378,22% | :x: |  |
-| String aggregate custom separator | Active | 610,86 μs | 145,54 μs | -465,32 μs | -319,72% | :x: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 452,40 μs | 77,88 μs | -374,52 μs | -480,89% | :x: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 3.386,89 μs | 1.413,01 μs | -1.973,88 μs | -139,69% | :x: | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 543,93 μs | 99,93 μs | -444,00 μs | -444,31% | :x: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 480,87 μs | 116,71 μs | -364,16 μs | -312,02% | :x: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.177,12 μs | 121,70 μs | -1.055,42 μs | -867,23% | :x: | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 4.274,12 μs | 2.835,41 μs | -1.438,71 μs | -50,74% | :x: | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 1.592,08 μs | 120,36 μs | -1.471,72 μs | -1222,77% | :x: | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 3.298,05 μs | 184,38 μs | -3.113,68 μs | -1688,77% | :x: | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 168,68 μs | 286,20 μs | 117,52 μs | 41,06% | :white_check_mark: | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 6,02 μs | 4,64 μs | -1,38 μs | -29,74% | :x: | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 313,76 μs | 229,58 μs | -84,19 μs | -36,67% | :x: | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 252,63 μs | 213,15 μs | -39,47 μs | -18,52% | :x: | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 4,56 μs | 6,90 μs | 2,34 μs | 33,91% | :white_check_mark: | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 6,34 μs | 4,56 μs | -1,78 μs | -39,04% | :x: | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 5,10 μs | 4,42 μs | -0,68 μs | -15,38% | :x: | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 6,05 μs | 6,54 μs | 0,49 μs | 7,49% | :white_check_mark: | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 6,36 μs | 5,24 μs | -1,12 μs | -21,37% | :x: | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 7,28 μs | 3,26 μs | -4,02 μs | -123,31% | :x: | Benchmark for ISJSON. |
+| Math COT | Active | 11,34 μs | 5,90 μs | -5,44 μs | -92,2% | :x: | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 1.419,25 μs | 213,02 μs | -1.206,23 μs | -566,25% | :x: | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 7,13 μs | 4,61 μs | -2,52 μs | -54,66% | :x: | Benchmark for LOG2. |
+| Math LOG base | Active | 4,40 μs | 4,28 μs | -0,12 μs | -2,8% | :x: | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 6,34 μs | 7,44 μs | 1,10 μs | 14,78% | :white_check_mark: | Benchmark for PI. |
+| Math RAND | Active | 3,87 μs | 4,85 μs | 0,98 μs | 20,21% | :white_check_mark: | Benchmark for RAND. |
+| Math remainder | Active | 4,90 μs | 5,32 μs | 0,42 μs | 7,89% | :white_check_mark: | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 4,14 μs | 5,55 μs | 1,41 μs | 25,41% | :white_check_mark: | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 5,24 μs | 5,88 μs | 0,64 μs | 10,88% | :white_check_mark: | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 6,80 μs | 6,33 μs | -0,47 μs | -7,51% | :x: | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 218,26 μs | 220,13 μs | 1,87 μs | 0,85% | :white_check_mark: | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 4,81 μs | 5,23 μs | 0,42 μs | 8,03% | :white_check_mark: | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 212,18 μs | 249,44 μs | 37,26 μs | 14,94% | :white_check_mark: | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 202,38 μs | 200,34 μs | -2,03 μs | -1,02% | :x: | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 218,30 μs | 288,82 μs | 70,52 μs | 24,42% | :white_check_mark: | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 224,33 μs | 270,83 μs | 46,50 μs | 17,17% | :white_check_mark: | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 271,95 μs | 301,93 μs | 29,98 μs | 9,93% | :white_check_mark: | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 249,23 μs | 318,00 μs | 68,77 μs | 21,63% | :white_check_mark: | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 513,49 μs | 440,15 μs | -73,34 μs | -16,66% | :x: | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 247,94 μs | 265,78 μs | 17,84 μs | 6,71% | :white_check_mark: | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 286,49 μs | 145,38 μs | -141,12 μs | -97,07% | :x: | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 306,13 μs | 95,26 μs | -210,87 μs | -221,36% | :x: |  |
+| String aggregate custom separator | Active | 602,05 μs | 193,10 μs | -408,95 μs | -211,78% | :x: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 669,28 μs | 86,44 μs | -582,84 μs | -674,27% | :x: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 974,90 μs | 210,90 μs | -764,00 μs | -362,26% | :x: | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 469,58 μs | 107,68 μs | -361,90 μs | -336,1% | :x: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 457,07 μs | 117,02 μs | -340,05 μs | -290,59% | :x: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 898,33 μs | 148,62 μs | -749,71 μs | -504,44% | :x: | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 1.235,63 μs | 255,68 μs | -979,95 μs | -383,27% | :x: | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 906,52 μs | 222,86 μs | -683,66 μs | -306,77% | :x: | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 2.310,50 μs | 210,13 μs | -2.100,37 μs | -999,56% | :x: | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 236,06 μs | 171,65 μs | -64,41 μs | -37,52% | :x: | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 5,70 μs | 6,49 μs | 0,79 μs | 12,17% | :white_check_mark: | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 294,51 μs | 273,38 μs | -21,13 μs | -7,73% | :x: | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 240,42 μs | 291,98 μs | 51,56 μs | 17,66% | :white_check_mark: | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 2,38 μs | 4,28 μs | 1,91 μs | 44,51% | :white_check_mark: | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 516,62 μs | 159,48 μs | -357,15 μs | -223,95% | :x: | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 474,84 μs | 137,94 μs | -336,90 μs | -244,24% | :x: | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 165,80 μs | 72,37 μs | -93,43 μs | -129,1% | :x: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 192,74 μs | 28,18 μs | -164,57 μs | -584,08% | :x: | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 146,09 μs | 60,63 μs | -85,46 μs | -140,95% | :x: | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 152,60 μs | 70,62 μs | -81,98 μs | -116,09% | :x: | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 6,70 μs | 6,85 μs | 0,15 μs | 2,19% | :white_check_mark: | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 153,82 μs | 68,66 μs | -85,17 μs | -124,04% | :x: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 4,78 μs | 5,12 μs | 0,34 μs | 6,64% | :white_check_mark: | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 154,23 μs | 69,56 μs | -84,67 μs | -121,72% | :x: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 613,46 μs | 152,98 μs | -460,48 μs | -301,01% | :x: | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 6.685,58 μs | 1.630,10 μs | -5.055,48 μs | -310,13% | :x: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 5,44 μs | 5,38 μs | -0,06 μs | -1,12% | :x: | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 10,05 μs | 14,76 μs | 4,71 μs | 31,91% | :white_check_mark: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 312,16 μs | 167,80 μs | -144,36 μs | -86,03% | :x: | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 370,15 μs | 115,10 μs | -255,05 μs | -221,59% | :x: | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 319,62 μs | 119,72 μs | -199,90 μs | -166,97% | :x: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 282,00 μs | 63,26 μs | -218,74 μs | -345,78% | :x: | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 244,96 μs | 88,31 μs | -156,65 μs | -177,39% | :x: | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 224,21 μs | 71,64 μs | -152,57 μs | -212,97% | :x: | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 4,60 μs | 4,34 μs | -0,26 μs | -5,99% | :x: | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 270,40 μs | 85,73 μs | -184,67 μs | -215,41% | :x: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 5,92 μs | 6,58 μs | 0,66 μs | 10,03% | :white_check_mark: | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 309,40 μs | 100,97 μs | -208,43 μs | -206,43% | :x: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 572,73 μs | 158,59 μs | -414,14 μs | -261,14% | :x: | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 5.339,18 μs | 964,36 μs | -4.374,82 μs | -453,65% | :x: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 4,91 μs | 5,60 μs | 0,69 μs | 12,32% | :white_check_mark: | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 837,98 μs | 261,55 μs | -576,42 μs | -220,39% | :x: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 1.329,20 μs | 495,74 μs | -833,46 μs | -168,12% | :x: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 1.307,08 μs | 519,61 μs | -787,47 μs | -151,55% | :x: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 905,46 μs | 270,08 μs | -635,38 μs | -235,26% | :x: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 1.460,60 μs | 498,10 μs | -962,50 μs | -193,23% | :x: | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 716,58 μs | 347,20 μs | -369,38 μs | -106,39% | :x: |  |
+| Create table | Active | 1.037,86 μs | 275,90 μs | -761,96 μs | -276,17% | :x: | Create the benchmark users table. |
+| Create table with FK | Active | 1.551,93 μs | 571,87 μs | -980,06 μs | -171,38% | :x: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 1.623,48 μs | 597,88 μs | -1.025,59 μs | -171,54% | :x: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 820,74 μs | 244,98 μs | -575,76 μs | -235,02% | :x: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 1.620,90 μs | 692,48 μs | -928,42 μs | -134,07% | :x: | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 144,13 μs | 34,38 μs | -109,75 μs | -319,27% | :x: |  |
-| Scalar temporal matrix | Active | 666,52 μs | 226,82 μs | -439,70 μs | -193,85% | :x: | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 6.053,88 μs | 930,48 μs | -5.123,40 μs | -550,62% | :x: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 4.689,72 μs | 928,32 μs | -3.761,40 μs | -405,18% | :x: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 150,66 μs | 116,11 μs | -34,55 μs | -29,76% | :x: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 239,80 μs | 111,05 μs | -128,75 μs | -115,94% | :x: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 6,98 μs | 4,70 μs | -2,27 μs | -48,4% | :x: | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 6,32 μs | 5,60 μs | -0,72 μs | -12,86% | :x: | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 6,16 μs | 4,24 μs | -1,92 μs | -45,28% | :x: | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 4.873,20 μs | 719,82 μs | -4.153,38 μs | -577% | :x: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 4,69 μs | 5,52 μs | 0,83 μs | 15,04% | :white_check_mark: | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 308,92 μs | 186,75 μs | -122,17 μs | -65,42% | :x: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 250,36 μs | 172,12 μs | -78,24 μs | -45,46% | :x: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 3,85 μs | 5,14 μs | 1,29 μs | 25,1% | :white_check_mark: | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 144,57 μs | 80,70 μs | -63,87 μs | -79,14% | :x: |  |
+| Scalar temporal matrix | Active | 799,92 μs | 241,88 μs | -558,04 μs | -230,71% | :x: | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 5.434,30 μs | 915,84 μs | -4.518,46 μs | -493,37% | :x: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 3.975,34 μs | 1.068,30 μs | -2.907,04 μs | -272,12% | :x: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 154,94 μs | 76,01 μs | -78,93 μs | -103,84% | :x: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 248,95 μs | 108,95 μs | -140,00 μs | -128,5% | :x: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 7,70 μs | 8,82 μs | 1,12 μs | 12,7% | :white_check_mark: | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 5,60 μs | 6,53 μs | 0,93 μs | 14,24% | :white_check_mark: | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 3,97 μs | 8,46 μs | 4,49 μs | 53,07% | :white_check_mark: | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 4.490,45 μs | 609,78 μs | -3.880,68 μs | -636,41% | :x: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 5,08 μs | 4,88 μs | -0,20 μs | -4,1% | :x: | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 423,05 μs | 101,40 μs | -321,65 μs | -317,21% | :x: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 219,38 μs | 179,71 μs | -39,67 μs | -22,07% | :x: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 5,35 μs | 5,14 μs | -0,21 μs | -4,09% | :x: | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 2.207,84 μs | 937,14 μs | -1.270,70 μs | -135,59% | :x: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 4.431,38 μs | 960,08 μs | -3.471,31 μs | -361,57% | :x: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 2.630,50 μs | 835,80 μs | -1.794,70 μs | -214,73% | :x: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 124,92 μs | 102,40 μs | -22,52 μs | -21,99% | :x: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.343,65 μs | 989,90 μs | -1.353,75 μs | -136,76% | :x: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 64,90 μs | 93,76 μs | 28,86 μs | 30,78% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 2.411,43 μs | 580,62 μs | -1.830,81 μs | -315,32% | :x: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 2.217,36 μs | 944,85 μs | -1.272,51 μs | -134,68% | :x: |  |
-| Transaction rollback | Active | 1.632,84 μs | 907,80 μs | -725,04 μs | -79,87% | :x: |  |
+| Nested savepoint flow | Active | 2.173,92 μs | 800,86 μs | -1.373,06 μs | -171,45% | :x: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 4.166,14 μs | 1.039,95 μs | -3.126,19 μs | -300,61% | :x: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 2.893,54 μs | 845,22 μs | -2.048,32 μs | -242,34% | :x: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 97,66 μs | 111,30 μs | 13,64 μs | 12,26% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 2.370,77 μs | 1.000,05 μs | -1.370,72 μs | -137,07% | :x: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 87,73 μs | 119,42 μs | 31,70 μs | 26,54% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 2.431,18 μs | 545,06 μs | -1.886,12 μs | -346,04% | :x: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 2.364,68 μs | 783,78 μs | -1.580,90 μs | -201,7% | :x: |  |
+| Transaction rollback | Active | 2.000,28 μs | 806,09 μs | -1.194,19 μs | -148,15% | :x: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Sqlite_DbSqlLikeMem_Benchmarks-report.html
@@ -1779,249 +1779,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 5.170,70 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 5.759,18 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 2.247,46 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 791,14 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 1.891,80 μs | 10.152,42 μs | 8.260,62 μs | 81,37% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 6,06 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 637,13 μs | 9.965,36 μs | 9.328,23 μs | 93,61% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 967,01 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 7,03 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 775,55 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 438,40 μs | 11.955,41 μs | 11.517,01 μs | 96,33% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 764,98 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 5,30 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 719,66 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 688,42 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 1.424,55 μs | 8.249,11 μs | 6.824,56 μs | 82,73% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 769,33 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 4.343,20 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 1.345,82 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 800,05 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 3.130,13 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 3.316,34 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 2.397,06 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 3.418,05 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 3.967,88 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 4.032,83 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 2.922,30 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 2.101,78 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 3.655,48 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 3.055,18 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 3.476,73 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 1.728,07 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 2.157,03 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 737,78 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 656,88 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 712,83 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 3.149,76 μs | 956.713,28 μs | 953.563,52 μs | 99,67% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 5,45 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 1.394,90 μs | 15.650,90 μs | 14.256,00 μs | 91,09% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 903,16 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 671,68 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 1.852,78 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 701,50 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 595,38 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 631,30 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 543,98 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 1.813,13 μs | 9.378,62 μs | 7.565,49 μs | 80,67% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 720,65 μs | 8.288,22 μs | 7.567,57 μs | 91,31% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 14,88 μs | 7,74 μs | -7,14 μs | -92,25% | :x: | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 18,24 μs | 12,70 μs | -5,54 μs | -43,62% | :x: | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 11,45 μs | 17,88 μs | 6,43 μs | 35,94% | :white_check_mark: | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 16,04 μs | 28,28 μs | 12,24 μs | 43,28% | :white_check_mark: | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 14,93 μs | 7,92 μs | -7,01 μs | -88,51% | :x: | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 868,90 μs | 11.075,85 μs | 10.206,95 μs | 92,16% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 679,26 μs | 13.484,89 μs | 12.805,63 μs | 94,96% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 21.523,68 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 2.577,97 μs | 721.331,36 μs | 718.753,39 μs | 99,64% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 3.209,58 μs | 644.173,30 μs | 640.963,72 μs | 99,5% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 2.601,20 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 1.078,75 μs | 36.110,20 μs | 35.031,45 μs | 97,01% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.633,68 μs | 22.189,94 μs | 20.556,26 μs | 92,64% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 1.097,93 μs | 9.861,00 μs | 8.763,08 μs | 88,87% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 1.307,53 μs | 12.023,63 μs | 10.716,10 μs | 89,13% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 1.120,40 μs | 7.962,44 μs | 6.842,04 μs | 85,93% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 1.241,30 μs | 16.984,53 μs | 15.743,23 μs | 92,69% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 1.192,67 μs | 12.177,86 μs | 10.985,19 μs | 90,21% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 4.104,33 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 2.608,28 μs | 14.703,10 μs | 12.094,83 μs | 82,26% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 561,24 μs | 10.639,07 μs | 10.077,83 μs | 94,72% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 2.536,38 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 2.044,24 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 3,74 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 1.041,14 μs | 33.224,68 μs | 32.183,54 μs | 96,87% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 1.269,42 μs | 9.310,08 μs | 8.040,66 μs | 86,37% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 3.241,38 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 1.178,33 μs | 264,00 μs | -914,33 μs | -346,34% | :x: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 557,30 μs | 12.395,28 μs | 11.837,98 μs | 95,5% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 829,28 μs | 10.514,78 μs | 9.685,50 μs | 92,11% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 850,48 μs | 268,95 μs | -581,53 μs | -216,22% | :x: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 720,43 μs | 375,28 μs | -345,15 μs | -91,97% | :x: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 3.380,12 μs | 274,60 μs | -3.105,52 μs | -1130,92% | :x: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 1.862,60 μs | 359,63 μs | -1.502,98 μs | -417,93% | :x: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 899,58 μs | 12.417,19 μs | 11.517,61 μs | 92,76% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 2.793,38 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 3.269,15 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 300,32 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 589,74 μs | 41.003,08 μs | 40.413,34 μs | 98,56% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 3,10 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 277,16 μs | 9.431,03 μs | 9.153,87 μs | 97,06% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 329,40 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 3,78 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 292,13 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 327,98 μs | 14.456,95 μs | 14.128,97 μs | 97,73% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 250,85 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 2,63 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 292,02 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 325,83 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 492,74 μs | 16.061,22 μs | 15.568,48 μs | 96,93% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 499,47 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 1.198,83 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 435,15 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 330,93 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 1.019,58 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 1.113,70 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 774,28 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 888,03 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 1.460,28 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 1.177,18 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 1.073,53 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 958,13 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 1.138,25 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 1.170,90 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 1.623,43 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 812,35 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 1.165,92 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 264,42 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 258,00 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 377,28 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 1.038.461,92 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 594,67 μs | 14.085,55 μs | 13.490,88 μs | 95,78% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 407,72 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 487,40 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 29.899,85 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 310,90 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 268,75 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 298,25 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 281,15 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 535,52 μs | 13.107,70 μs | 12.572,18 μs | 95,91% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 267,30 μs | 10.373,27 μs | 10.105,97 μs | 97,42% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | 13,94 μs | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | 17,84 μs | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | 15,35 μs | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | 19,42 μs | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | 26,22 μs | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 432,06 μs | 10.166,14 μs | 9.734,08 μs | 95,75% | :white_check_mark: | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 318,02 μs | 12.965,83 μs | 12.647,81 μs | 97,55% | :white_check_mark: | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 5.795,58 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 1.034.910,72 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 1.225.313,75 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 1.176,36 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 394,04 μs | 10.609,40 μs | 10.215,36 μs | 96,29% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 657,20 μs | 9.430,92 μs | 8.773,72 μs | 93,03% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 394,88 μs | 18.025,37 μs | 17.630,50 μs | 97,81% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 503,38 μs | 29.045,22 μs | 28.541,85 μs | 98,27% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 364,68 μs | 9.010,50 μs | 8.645,83 μs | 95,95% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 445,40 μs | 11.700,85 μs | 11.255,45 μs | 96,19% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 438,38 μs | 11.970,03 μs | 11.531,66 μs | 96,34% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 1.487,73 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 932,12 μs | 33.681,15 μs | 32.749,03 μs | 97,23% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 253,05 μs | 8.885,38 μs | 8.632,33 μs | 97,15% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 1.051,10 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 654,15 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 2,37 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 390,98 μs | 7.587,75 μs | 7.196,77 μs | 94,85% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 459,14 μs | 10.661,66 μs | 10.202,52 μs | 95,69% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 743,48 μs | 1.327,48 μs | 583,99 μs | 43,99% | :white_check_mark: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 308,93 μs | 11.428,95 μs | 11.120,03 μs | 97,3% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 376,03 μs | 11.320,76 μs | 10.944,74 μs | 96,68% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 331,20 μs | 476,38 μs | 145,18 μs | 30,47% | :white_check_mark: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 420,46 μs | 313,83 μs | -106,64 μs | -33,98% | :x: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 1.017,65 μs | 436,13 μs | -581,53 μs | -133,34% | :x: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 1.022,75 μs | 457,70 μs | -565,05 μs | -123,45% | :x: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 322,04 μs | 8.292,72 μs | 7.970,68 μs | 96,12% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 3.467,88 μs | 552.833,92 μs | 549.366,05 μs | 99,37% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 9.031,13 μs | 603.259,82 μs | 594.228,69 μs | 98,5% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 2.200,20 μs | 727.582,80 μs | 725.382,60 μs | 99,7% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 2.663,18 μs | 598.114,45 μs | 595.451,27 μs | 99,55% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 2.107,68 μs | 717.130,78 μs | 715.023,10 μs | 99,71% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 1.763,26 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 2.446,60 μs | 686.285,75 μs | 683.839,15 μs | 99,64% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 1.956,80 μs | 557.396,89 μs | 555.440,09 μs | 99,65% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 3.724,20 μs | 1.292.339,67 μs | 1.288.615,47 μs | 99,71% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 18.015,60 μs | 2.679.836,20 μs | 2.661.820,60 μs | 99,33% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 22.942,52 μs | 25.236.620,06 μs | 25.213.677,54 μs | 99,91% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 16,58 μs | 12,24 μs | -4,34 μs | -35,46% | :x: | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 1.962,40 μs | 748.450,86 μs | 746.488,46 μs | 99,74% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 1.718,83 μs | 983.343,93 μs | 981.625,10 μs | 99,83% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 4.146,28 μs | 1.003.808,73 μs | 999.662,45 μs | 99,59% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 1.539,42 μs | 1.201.423,01 μs | 1.199.883,59 μs | 99,87% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 1.063,08 μs | 738.180,78 μs | 737.117,70 μs | 99,86% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 1.144,40 μs | 718.259,05 μs | 717.114,65 μs | 99,84% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 1.099,03 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 1.351,20 μs | 950.563,20 μs | 949.212,00 μs | 99,86% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 1.085,24 μs | 629.251,90 μs | 628.166,66 μs | 99,83% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 1.913,58 μs | 1.318.794,04 μs | 1.316.880,46 μs | 99,85% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 25.636,50 μs | 2.556.682,56 μs | 2.531.046,06 μs | 99% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 30.402,30 μs | 27.831.959,66 μs | 27.801.557,36 μs | 99,89% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | 15,08 μs | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 1.009,85 μs | 834.248,02 μs | 833.238,17 μs | 99,88% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 602,95 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 880,00 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 1.811,30 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 2.456,35 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 2.107,64 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 85,66 μs | 224.448,13 μs | 224.362,47 μs | 99,96% | :white_check_mark: |  |
-| Delete by PK | Active | 2.170,70 μs | 958.377,74 μs | 956.207,04 μs | 99,77% | :white_check_mark: |  |
-| Insert custom start id | Active | 2.975,13 μs | 655.314,23 μs | 652.339,10 μs | 99,55% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 2.757,74 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 875,59 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 2.223,74 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 2.100,54 μs | 734.146,46 μs | 732.045,92 μs | 99,71% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 2.534,90 μs | 664.881,68 μs | 662.346,78 μs | 99,62% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 3.126,31 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 3.645,27 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 2.972,48 μs | 770.272,48 μs | 767.300,01 μs | 99,61% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 0,33 μs | 0,34 μs | 0,02 μs | 4,41% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 3.268,25 μs | 889.429,98 μs | 886.161,73 μs | 99,63% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 518,84 μs | 12.115,16 μs | 11.596,32 μs | 95,72% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 795,34 μs | 35.299,88 μs | 34.504,54 μs | 97,75% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 0,26 μs | 0,52 μs | 0,26 μs | 50% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 2.932,45 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 1.649,94 μs | 689.743,55 μs | 688.093,61 μs | 99,76% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 230,83 μs | 13.678,38 μs | 13.447,55 μs | 98,31% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 2.410,84 μs | 645.383,64 μs | 642.972,80 μs | 99,63% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 481,08 μs | 9.430,41 μs | 8.949,33 μs | 94,9% | :white_check_mark: |  |
-| Select join | Active | 890,23 μs | 19.881,28 μs | 18.991,05 μs | 95,52% | :white_check_mark: |  |
-| Join count | Active | 799,32 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 1.926,66 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 1.594,42 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 3.173,60 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 3.065,23 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 3.625,52 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 7.146,86 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 854,06 μs | 97.357,63 μs | 96.503,57 μs | 99,12% | :white_check_mark: |  |
-| Sequence select projection | Active | 734,70 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 2.063,30 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 399,72 μs | 4,15 μs | -395,57 μs | -9531,81% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 12.093,33 μs | 823.788,66 μs | 811.695,33 μs | 98,53% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 5.501,23 μs | 1.025.985,95 μs | 1.020.484,73 μs | 99,46% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 5.879,26 μs | 759.617,98 μs | 753.738,72 μs | 99,23% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 3.621,66 μs | 684.479,10 μs | 680.857,44 μs | 99,47% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 5.481,73 μs | 617.122,92 μs | 611.641,20 μs | 99,11% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 5.459,37 μs | 610.442,66 μs | 604.983,29 μs | 99,11% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 4.807,30 μs | 667.957,25 μs | 663.149,95 μs | 99,28% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 0,32 μs | 0,58 μs | 0,26 μs | 44,83% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 6.831,06 μs | 769.051,90 μs | 762.220,84 μs | 99,11% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 5.529,80 μs | 855.271,24 μs | 849.741,44 μs | 99,35% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 2.492,50 μs | 943.683,36 μs | 941.190,86 μs | 99,74% | :white_check_mark: |  |
-| Update/delete round trip | Active | 2.317,95 μs | 768.575,77 μs | 766.257,82 μs | 99,7% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 2.841,35 μs | 756.495,52 μs | 753.654,17 μs | 99,62% | :white_check_mark: |  |
+| All rows count | Active | 394,48 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 554,40 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 858,82 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 1.463,50 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 1.081,28 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 59,26 μs | 276.746,86 μs | 276.687,60 μs | 99,98% | :white_check_mark: |  |
+| Delete by PK | Active | 1.588,35 μs | 614.868,90 μs | 613.280,55 μs | 99,74% | :white_check_mark: |  |
+| Insert custom start id | Active | 1.392,75 μs | 618.105,20 μs | 616.712,45 μs | 99,77% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 1.692,20 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 455,94 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 1.069,15 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 1.018,15 μs | 867.495,06 μs | 866.476,91 μs | 99,88% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 3.259,60 μs | 1.148.758,76 μs | 1.145.499,16 μs | 99,72% | :white_check_mark: | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 2.127,35 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 2.867,40 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 1.710,30 μs | 882.087,87 μs | 880.377,57 μs | 99,81% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 0,25 μs | 0,68 μs | 0,43 μs | 62,96% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 2.199,82 μs | 676.670,86 μs | 674.471,04 μs | 99,67% | :white_check_mark: | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 378,46 μs | 9.112,62 μs | 8.734,16 μs | 95,85% | :white_check_mark: | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 444,43 μs | 17.255,25 μs | 16.810,83 μs | 97,42% | :white_check_mark: | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 0,41 μs | 1,08 μs | 0,67 μs | 62,04% | :white_check_mark: | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 1.616,68 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 1.023,93 μs | 1.337.678,86 μs | 1.336.654,94 μs | 99,92% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 276,55 μs | 18.543,65 μs | 18.267,10 μs | 98,51% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 1.360,12 μs | 984.672,66 μs | 983.312,54 μs | 99,86% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 463,13 μs | 9.952,93 μs | 9.489,81 μs | 95,35% | :white_check_mark: |  |
+| Select join | Active | 659,72 μs | 9.886,41 μs | 9.226,69 μs | 93,33% | :white_check_mark: |  |
+| Join count | Active | 516,76 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 1.494,10 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 1.718,22 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 1.860,83 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 2.300,65 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 2.834,12 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 5.688,15 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 673,95 μs | 96.060,72 μs | 95.386,77 μs | 99,3% | :white_check_mark: |  |
+| Sequence select projection | Active | 542,00 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 1.207,33 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 334,02 μs | 7,16 μs | -326,86 μs | -4565,08% | :x: | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 5.935,32 μs | 873.014,13 μs | 867.078,81 μs | 99,32% | :white_check_mark: | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 3.379,88 μs | 684.808,85 μs | 681.428,98 μs | 99,51% | :white_check_mark: | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 4.432,80 μs | 698.154,06 μs | 693.721,26 μs | 99,37% | :white_check_mark: | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 1.821,17 μs | 649.732,35 μs | 647.911,18 μs | 99,72% | :white_check_mark: | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 2.928,95 μs | 971.137,56 μs | 968.208,61 μs | 99,7% | :white_check_mark: | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 3.586,93 μs | 607.939,60 μs | 604.352,67 μs | 99,41% | :white_check_mark: | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 3.252,44 μs | 602.220,10 μs | 598.967,66 μs | 99,46% | :white_check_mark: | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 0,28 μs | 1,15 μs | 0,87 μs | 75,65% | :white_check_mark: | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 4.112,85 μs | 1.094.033,62 μs | 1.089.920,77 μs | 99,62% | :white_check_mark: | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 4.170,83 μs | 856.546,48 μs | 852.375,65 μs | 99,51% | :white_check_mark: | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 1.522,90 μs | 724.794,00 μs | 723.271,10 μs | 99,79% | :white_check_mark: |  |
+| Update/delete round trip | Active | 1.828,33 μs | 904.942,42 μs | 903.114,10 μs | 99,8% | :white_check_mark: | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 1.847,70 μs | 863.021,78 μs | 861.174,08 μs | 99,79% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 408,95 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 219,90 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 5,92 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
-| Execute block SQLSTATE 23000 | Active | 1.628,82 μs | 575.123,73 μs | 573.494,91 μs | 99,72% | :white_check_mark: | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 1.199,64 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 4,26 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 6,66 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 654,12 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 5,35 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 383,84 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 2.167,20 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 5,44 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 369,84 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 322,09 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 433,56 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 5,65 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 1.184,89 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 4,83 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 5,58 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 246,14 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 11,72 μs | 12,35 μs | 0,63 μs | 5,1% | :white_check_mark: | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 9,54 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 360,00 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 265,51 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 268,30 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 440,28 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 273,97 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 293,40 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 752,35 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 731,79 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 410,53 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 565,74 μs | 21.227,34 μs | 20.661,60 μs | 97,33% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 410,42 μs | 14.786,10 μs | 14.375,68 μs | 97,22% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 611,70 μs | 10.233,83 μs | 9.622,13 μs | 94,02% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 2.995,07 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 451,23 μs | 11.391,80 μs | 10.940,57 μs | 96,04% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 802,38 μs | 12.862,28 μs | 12.059,90 μs | 93,76% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 1.397,48 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 3.563,58 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 1.300,97 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 2.643,73 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 166,23 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 4,70 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 248,30 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 260,68 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 3,01 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| APPROX_COUNT_DISTINCT | Active | 171,42 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 115,38 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 5,40 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
+| Firebird alias math | Active | 738,94 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 5,00 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 4,50 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 590,48 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 3,68 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 363,08 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 1.304,85 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 4,80 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 301,43 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 266,58 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 319,45 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 5,13 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 784,86 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 4,02 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 5,15 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 116,33 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | 10,17 μs | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 0,90 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 206,28 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 227,10 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 209,53 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 183,05 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 244,28 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 222,14 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 382,83 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 211,83 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 311,61 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 334,05 μs | 12.488,92 μs | 12.154,87 μs | 97,33% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 355,88 μs | 15.078,72 μs | 14.722,85 μs | 97,64% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 533,12 μs | 13.135,11 μs | 12.601,99 μs | 95,94% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 894,43 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 413,72 μs | 14.069,90 μs | 13.656,18 μs | 97,06% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 503,85 μs | 14.440,13 μs | 13.936,28 μs | 96,51% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 942,70 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 944,90 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 792,70 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 1.313,30 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 241,62 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 1,10 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 234,98 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 184,40 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 5,34 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 4,65 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 6,20 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 0,32 μs | 0,70 μs | 0,38 μs | 54,29% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 236,00 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 15,08 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 6,02 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 5,02 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 0,36 μs | 1,25 μs | 0,89 μs | 71,2% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 5,08 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 0,20 μs | 0,77 μs | 0,57 μs | 74,03% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 5,95 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 4,28 μs | 5,25 μs | 0,97 μs | 18,48% | :white_check_mark: | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 5,17 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 9,64 μs | 11,20 μs | 1,56 μs | 13,93% | :white_check_mark: | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 5,10 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 5,08 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 0,53 μs | 0,80 μs | 0,27 μs | 33,75% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 206,70 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 9,36 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 0,80 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 3,72 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 0,41 μs | 1,53 μs | 1,12 μs | 73,11% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 5,12 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 0,26 μs | 0,73 μs | 0,47 μs | 64,14% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 3,04 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 4,74 μs | 3,80 μs | -0,94 μs | -24,74% | :x: | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 5,84 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | 15,98 μs | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 1.126,20 μs | 717.753,54 μs | 716.627,34 μs | 99,84% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 1.925,51 μs | 1.270.638,90 μs | 1.268.713,39 μs | 99,85% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 1.940,75 μs | 1.317.462,07 μs | 1.315.521,32 μs | 99,85% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 1.483,98 μs | 571.147,54 μs | 569.663,57 μs | 99,74% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 1.988,63 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 609,97 μs | 920.913,08 μs | 920.303,11 μs | 99,93% | :white_check_mark: |  |
+| Create table | Active | 502,58 μs | 872.189,74 μs | 871.687,17 μs | 99,94% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 1.266,33 μs | 1.305.794,23 μs | 1.304.527,90 μs | 99,9% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 1.703,35 μs | 1.310.728,12 μs | 1.309.024,77 μs | 99,87% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 800,04 μs | 674.106,38 μs | 673.306,34 μs | 99,88% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 1.400,65 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 288,66 μs | 9.092,39 μs | 8.803,73 μs | 96,83% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 1.060,90 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 6.097,87 μs | 693.443,63 μs | 687.345,76 μs | 99,12% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 5.572,20 μs | 945.927,93 μs | 940.355,73 μs | 99,41% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 521,23 μs | 9.003,63 μs | 8.482,40 μs | 94,21% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 454,54 μs | 9.235,09 μs | 8.780,55 μs | 95,08% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 5,76 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 5,30 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 5,05 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 5.384,73 μs | 607.194,62 μs | 601.809,90 μs | 99,11% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 5,92 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 442,28 μs | 8.015,63 μs | 7.573,35 μs | 94,48% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 263,12 μs | 11.277,14 μs | 11.014,02 μs | 97,67% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 5,72 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 282,98 μs | 11.840,74 μs | 11.557,76 μs | 97,61% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 839,90 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 4.709,45 μs | 775.242,42 μs | 770.532,97 μs | 99,39% | :white_check_mark: | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 3.611,84 μs | 1.004.986,90 μs | 1.001.375,06 μs | 99,64% | :white_check_mark: | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 316,20 μs | 11.533,21 μs | 11.217,01 μs | 97,26% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 381,45 μs | 12.115,66 μs | 11.734,21 μs | 96,85% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 3,86 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 5,77 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 5,83 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 3.933,00 μs | 721.437,53 μs | 717.504,53 μs | 99,45% | :white_check_mark: | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 4,31 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 380,76 μs | 12.650,13 μs | 12.269,37 μs | 96,99% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 227,97 μs | 10.445,33 μs | 10.217,36 μs | 97,82% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 5,18 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 2.426,07 μs | 658.927,96 μs | 656.501,89 μs | 99,63% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 4.559,82 μs | 769.875,85 μs | 765.316,03 μs | 99,41% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 2.558,13 μs | 910.208,15 μs | 907.650,02 μs | 99,72% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 132,84 μs | 9.056,28 μs | 8.923,44 μs | 98,53% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 2.655,28 μs | 928.524,56 μs | 925.869,28 μs | 99,71% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 92,25 μs | 7.465,80 μs | 7.373,55 μs | 98,76% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 2.519,13 μs | 887.834,42 μs | 885.315,29 μs | 99,72% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 2.245,22 μs | 840.740,07 μs | 838.494,85 μs | 99,73% | :white_check_mark: |  |
-| Transaction rollback | Active | 2.175,20 μs | 685.335,38 μs | 683.160,18 μs | 99,68% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 2.317,13 μs | 1.014.402,40 μs | 1.012.085,28 μs | 99,77% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 4.067,18 μs | 662.043,41 μs | 657.976,23 μs | 99,39% | :white_check_mark: | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 2.100,23 μs | 826.196,10 μs | 824.095,88 μs | 99,75% | :white_check_mark: | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 90,09 μs | 8.592,28 μs | 8.502,19 μs | 98,95% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 1.937,00 μs | 793.688,78 μs | 791.751,78 μs | 99,76% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 96,05 μs | 10.024,52 μs | 9.928,47 μs | 99,04% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 2.587,48 μs | 1.126.315,34 μs | 1.123.727,86 μs | 99,77% | :white_check_mark: | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 1.918,94 μs | 749.240,47 μs | 747.321,53 μs | 99,74% | :white_check_mark: |  |
+| Transaction rollback | Active | 2.011,38 μs | 707.058,35 μs | 705.046,97 μs | 99,72% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Firebird_DbSqlLikeMem_Benchmarks-report.html
@@ -2032,249 +2032,249 @@ Source files:
 | Feature | Status | DbSqlLikeMem | Testcontainers | Diff | Percent | Result | Description |
 |---|:---:|---:|---:|---:|---:|:---:|:---:|
 | **AdvancedQuery** |  |  |  |  |  |  |  |
-| Apply temporal composite | Active | 2.371,50 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
-| Apply window temporal composite | Active | 2.921,63 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
-| Batch returning insert | Deprecated | 918,67 μs | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
-| BETWEEN predicate | Active | 343,80 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
-| Cross apply projection | Active | 750,93 μs | 2.431,86 μs | 1.680,94 μs | 69,12% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
-| CTE materialized hint | Active | 2,70 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
-| CTE simple | Active | 556,68 μs | 1.251,22 μs | 694,55 μs | 55,51% | :white_check_mark: | Backlog benchmark for common table expressions. |
-| Distinct LIKE order by ordinal matrix | Active | 496,56 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
-| Distinct ON projection | Active | 2,70 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
-| Distinct order by ordinal matrix | Active | 349,68 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
-| Distinct projection | Active | 249,76 μs | 2.145,34 μs | 1.895,58 μs | 88,36% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
-| Equal predicate | Active | 351,78 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
-| FOR JSON PATH projection | Active | 2,80 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
-| Greater-than-or-equal predicate | Active | 351,03 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
-| Greater-than predicate | Active | 354,80 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
-| Group by HAVING | Active | 513,65 μs | 1.462,00 μs | 948,35 μs | 64,87% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
-| Group by name having matrix | Active | 579,08 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
-| Group by name initial matrix | Active | 1.751,42 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
-| Group by ordinal matrix | Active | 4,08 μs | N/A | - | - | - | Group users by ordinal position. |
-| IN-list predicate | Active | 402,50 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
-| Join cast null matrix | Active | 1.746,96 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
-| Join cast text comparison matrix | Active | 1.590,05 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
-| Join distinct case matrix | Active | 978,68 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
-| Join distinct HAVING matrix | Active | 1.350,28 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
-| Join HAVING cast matrix | Active | 1.700,48 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
-| Join length numeric matrix | Active | 1.538,44 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
-| Join null aggregate matrix | Active | 1.700,68 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
-| Join temporal matrix | Active | 1.491,00 μs | N/A | - | - | - | Joined temporal comparison matrix. |
-| Join text case length matrix | Active | 1.434,45 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
-| Join typed expression matrix | Active | 1.584,48 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
-| Join window aggregate temporal matrix | Active | 1.996,88 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
-| Join window matrix | Active | 803,98 μs | N/A | - | - | - | Joined window-function matrix. |
-| Join window temporal matrix | Active | 1.272,90 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
-| Less-than-or-equal predicate | Active | 366,73 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
-| Less-than predicate | Active | 278,73 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
-| LIKE predicate | Active | 442,44 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
-| Merge basic | Deprecated | 1.148,95 μs | 810.404,03 μs | 809.255,08 μs | 99,86% | :white_check_mark: | Provider-specific alias for the upsert path. |
-| Merge insert then update | Active | 3,06 μs | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
-| Multi-join aggregate | Active | 670,70 μs | 7.201,98 μs | 6.531,28 μs | 90,69% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
-| Name pagination matrix | Active | 495,00 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
-| Not equal predicate | Active | 310,33 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
-| NOT IN subquery NULL | Active | 828,96 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
-| NOT LIKE predicate | Active | 319,05 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
-| Order by Name descending matrix | Active | 383,80 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
-| Order by Name matrix | Active | 297,60 μs | N/A | - | - | - | Order the seeded users table by Name. |
-| Order by ordinal matrix | Active | 315,25 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
-| Outer apply projection | Active | 843,93 μs | 2.121,93 μs | 1.278,00 μs | 60,23% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
-| Paged name projection | Active | 300,30 μs | 1.716,73 μs | 1.416,43 μs | 82,51% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
-| Parse auto-dialect TOP/LIMIT/FETCH | Active | 4,58 μs | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
-| Parse complex join | Active | 8,93 μs | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
-| Parse insert returning | Active | 7,68 μs | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
-| Parse on conflict do update | Active | 8,13 μs | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
-| Parse simple select | Active | 5,85 μs | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
-| Partition pruning select | Active | 437,78 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
-| Pivot count | Active | 333,15 μs | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
-| Relational composite | Active | 7.583,86 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
-| Returning insert | Active | 924,20 μs | 605.917,85 μs | 604.993,65 μs | 99,85% | :white_check_mark: | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
-| Returning update | Deprecated | 1.155,78 μs | 546.889,80 μs | 545.734,02 μs | 99,79% | :white_check_mark: | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
-| Apply projection | Active | 1.440,98 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
-| Select BETWEEN LIKE ORDER BY | Active | 420,88 μs | 2.926,44 μs | 2.505,57 μs | 85,62% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
-| Select correlated count | Active | 1.175,96 μs | 1.832,45 μs | 656,49 μs | 35,83% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
-| Select EXISTS predicate | Active | 673,98 μs | 1.273,00 μs | 599,02 μs | 47,06% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
-| Select IN subquery | Active | 567,88 μs | 2.571,17 μs | 2.003,30 μs | 77,91% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
-| Select LEFT JOIN anti-join | Active | 739,06 μs | 1.242,27 μs | 503,21 μs | 40,51% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
-| Select NOT EXISTS predicate | Active | 701,93 μs | 989,48 μs | 287,55 μs | 29,06% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
-| Select NOT IN subquery | Active | 698,25 μs | 3.030,68 μs | 2.332,43 μs | 76,96% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
-| Range and pivot | Active | 2.082,85 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
-| Select scalar CASE matrix | Active | 1.504,28 μs | 1.134,83 μs | -369,45 μs | -32,56% | :x: | Complex query benchmark combining scalar subqueries and CASE expressions. |
-| Select scalar subquery | Active | 402,16 μs | 1.783,52 μs | 1.381,36 μs | 77,45% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
-| Scalar subquery CASE matrix | Active | 1.227,58 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
-| Window functions | Active | 949,68 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
-| STRING_SPLIT projection | Active | 2,42 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
-| UNION ALL projection | Active | 475,96 μs | 1.957,84 μs | 1.481,88 μs | 75,69% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
-| UNION projection | Active | 599,30 μs | 1.731,82 μs | 1.132,52 μs | 65,39% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
-| Upsert insert then update | Active | 1.377,38 μs | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
-| Window FIRST_VALUE and LAST_VALUE | Active | 614,48 μs | 3.808,56 μs | 3.194,08 μs | 83,87% | :white_check_mark: | Backlog benchmark for first/last value window functions. |
-| Window LAG | Active | 514,26 μs | 2.100,44 μs | 1.586,18 μs | 75,52% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
-| Window LEAD | Active | 375,33 μs | 3.756,42 μs | 3.381,10 μs | 90,01% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
-| Window NTH_VALUE | Active | 393,33 μs | 4.510,78 μs | 4.117,46 μs | 91,28% | :white_check_mark: | Backlog benchmark for NTH_VALUE window function. |
-| Window NTILE | Active | 397,78 μs | 6.138,98 μs | 5.741,20 μs | 93,52% | :white_check_mark: | Backlog benchmark for NTILE distribution windows. |
-| Window PERCENT_RANK and CUME_DIST | Active | 752,25 μs | 3.377,13 μs | 2.624,88 μs | 77,73% | :white_check_mark: | Backlog benchmark for percentile distribution windows. |
-| Window RANK and DENSE_RANK | Active | 835,50 μs | 3.956,63 μs | 3.121,13 μs | 78,88% | :white_check_mark: | Backlog benchmark for ranking window functions. |
-| Window ROW_NUMBER | Active | 400,53 μs | 1.070,55 μs | 670,03 μs | 62,59% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
+| Apply temporal composite | Active | 3.793,82 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and temporal joins. |
+| Apply window temporal composite | Active | 4.649,55 μs | N/A | - | - | - | Composite benchmark that combines CROSS APPLY, OUTER APPLY, and window-temporal joins. |
+| Batch returning insert | Deprecated | N/A | N/A | - | - | - | Alias benchmark for the batch insert returning flow. |
+| BETWEEN predicate | Active | 308,40 μs | N/A | - | - | - | BETWEEN predicate benchmark over the seeded users table. |
+| Cross apply projection | Active | 664,70 μs | 1.696,62 μs | 1.031,92 μs | 60,82% | :white_check_mark: | Complex query benchmark using CROSS APPLY or LATERAL semantics. |
+| CTE materialized hint | Active | 3,24 μs | N/A | - | - | - | CTE query that uses a MATERIALIZED hint when the provider supports it. |
+| CTE simple | Active | 294,56 μs | 2.722,27 μs | 2.427,71 μs | 89,18% | :white_check_mark: | Backlog benchmark for common table expressions. |
+| Distinct LIKE order by ordinal matrix | Active | 398,62 μs | N/A | - | - | - | DISTINCT projection with a text filter ordered by ordinal position. |
+| Distinct ON projection | Active | 3,18 μs | N/A | - | - | - | DISTINCT ON projection over users and orders. |
+| Distinct order by ordinal matrix | Active | 270,08 μs | N/A | - | - | - | DISTINCT projection ordered by ordinal position. |
+| Distinct projection | Active | 269,88 μs | 2.370,28 μs | 2.100,40 μs | 88,61% | :white_check_mark: | Complex query benchmark for DISTINCT projection paths. |
+| Equal predicate | Active | 305,25 μs | N/A | - | - | - | Equality predicate benchmark over the seeded users table. |
+| FOR JSON PATH projection | Active | 3,08 μs | N/A | - | - | - | Projection benchmark for FOR JSON PATH over the users table. |
+| Greater-than-or-equal predicate | Active | 267,05 μs | N/A | - | - | - | Greater-than-or-equal predicate benchmark over the seeded users table. |
+| Greater-than predicate | Active | 268,73 μs | N/A | - | - | - | Greater-than predicate benchmark over the seeded users table. |
+| Group by HAVING | Active | 560,80 μs | 2.648,73 μs | 2.087,93 μs | 78,83% | :white_check_mark: | Complex query benchmark for GROUP BY ... HAVING. |
+| Group by name having matrix | Active | 370,30 μs | N/A | - | - | - | Group users by Name with HAVING filtering. |
+| Group by name initial matrix | Active | 1.232,13 μs | N/A | - | - | - | Group users by their initial letter and aggregate the counts. |
+| Group by ordinal matrix | Active | 3,20 μs | N/A | - | - | - | Group users by ordinal position. |
+| IN-list predicate | Active | 338,26 μs | N/A | - | - | - | IN-list predicate benchmark over the seeded users table. |
+| Join cast null matrix | Active | 1.126,60 μs | N/A | - | - | - | Joined users-and-orders projection with casts and null handling. |
+| Join cast text comparison matrix | Active | 1.309,18 μs | N/A | - | - | - | Joined users-and-orders projection with text casts and comparisons. |
+| Join distinct case matrix | Active | 750,63 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and CASE expressions. |
+| Join distinct HAVING matrix | Active | 1.195,72 μs | N/A | - | - | - | Joined users-and-orders projection with DISTINCT counts and HAVING filtering. |
+| Join HAVING cast matrix | Active | 1.559,66 μs | N/A | - | - | - | Joined users-and-orders projection with HAVING filters and casts. |
+| Join length numeric matrix | Active | 1.393,80 μs | N/A | - | - | - | Joined users-and-orders projection with text-length and numeric comparisons. |
+| Join null aggregate matrix | Active | 1.299,72 μs | N/A | - | - | - | Joined users-and-orders projection with null-handling aggregates. |
+| Join temporal matrix | Active | 1.241,65 μs | N/A | - | - | - | Joined temporal comparison matrix. |
+| Join text case length matrix | Active | 1.392,48 μs | N/A | - | - | - | Joined users-and-orders projection with text-case, length, and aggregate comparisons. |
+| Join typed expression matrix | Active | 1.262,93 μs | N/A | - | - | - | Joined users-and-orders projection with typed expressions and aggregates. |
+| Join window aggregate temporal matrix | Active | 1.942,73 μs | N/A | - | - | - | Joined window, aggregate, and temporal matrix. |
+| Join window matrix | Active | 847,43 μs | N/A | - | - | - | Joined window-function matrix. |
+| Join window temporal matrix | Active | 1.107,08 μs | N/A | - | - | - | Joined window-function matrix with temporal comparisons. |
+| Less-than-or-equal predicate | Active | 298,58 μs | N/A | - | - | - | Less-than-or-equal predicate benchmark over the seeded users table. |
+| Less-than predicate | Active | 271,00 μs | N/A | - | - | - | Less-than predicate benchmark over the seeded users table. |
+| LIKE predicate | Active | 359,30 μs | N/A | - | - | - | LIKE predicate benchmark over the seeded users table. |
+| Merge basic | Deprecated | N/A | 570.217,10 μs | - | - | - | Provider-specific alias for the upsert path. |
+| Merge insert then update | Active | N/A | N/A | - | - | - | Insert a row with merge and then update the same row with a second merge. |
+| Multi-join aggregate | Active | 849,22 μs | 2.172,20 μs | 1.322,98 μs | 60,91% | :white_check_mark: | Complex query benchmark for repeated joins with aggregate cardinality. |
+| Name pagination matrix | Active | 501,28 μs | N/A | - | - | - | Paginate a seeded users table ordered by Name. |
+| Not equal predicate | Active | 423,73 μs | N/A | - | - | - | Not-equal predicate benchmark over the seeded users table. |
+| NOT IN subquery NULL | Active | 33.455,93 μs | N/A | - | - | - | NOT IN subquery benchmark with a NULL branch. |
+| NOT LIKE predicate | Active | 331,08 μs | N/A | - | - | - | NOT LIKE predicate benchmark over the seeded users table. |
+| Order by Name descending matrix | Active | 291,76 μs | N/A | - | - | - | Order the seeded users table by Name in descending order. |
+| Order by Name matrix | Active | 262,86 μs | N/A | - | - | - | Order the seeded users table by Name. |
+| Order by ordinal matrix | Active | 353,00 μs | N/A | - | - | - | Order the seeded users table by ordinal position. |
+| Outer apply projection | Active | 681,70 μs | 2.743,96 μs | 2.062,26 μs | 75,16% | :white_check_mark: | Complex query benchmark using OUTER APPLY or LEFT LATERAL semantics. |
+| Paged name projection | Active | 266,14 μs | 1.778,56 μs | 1.512,42 μs | 85,04% | :white_check_mark: | Complex query benchmark for ordered pagination across dialects. |
+| Parse auto-dialect TOP/LIMIT/FETCH | Active | N/A | N/A | - | - | - | Parser benchmark for automatic pagination dialect adaptation. |
+| Parse complex join | Active | N/A | N/A | - | - | - | Parser-focused benchmark for larger join trees and predicates. |
+| Parse insert returning | Active | N/A | N/A | - | - | - | Parser benchmark for INSERT ... RETURNING flows. |
+| Parse on conflict do update | Active | N/A | N/A | - | - | - | Parser benchmark for PostgreSQL/SQLite style UPSERT syntax handling. |
+| Parse simple select | Active | N/A | N/A | - | - | - | Parser-focused benchmark to isolate simple SELECT parsing cost. |
+| Partition pruning select | Active | 321,43 μs | N/A | - | - | - | Backlog benchmark for partition-pruned read paths. |
+| Pivot count | Active | 320,20 μs | N/A | - | - | - | Backlog benchmark for PIVOT/UNPIVOT style transformation. |
+| Relational composite | Active | 7.484,38 μs | N/A | - | - | - | Composite benchmark that chains the core relational query flows. |
+| Returning insert | Active | N/A | 791.505,07 μs | - | - | - | MariaDB-specific INSERT RETURNING benchmark; other providers fall back to a plain insert path. |
+| Returning update | Deprecated | N/A | 603.862,10 μs | - | - | - | Provider-specific alias for a plain update/readback path when RETURNING or OUTPUT is unavailable. |
+| Apply projection | Active | 1.149,05 μs | N/A | - | - | - | Combined CROSS APPLY and OUTER APPLY projection benchmark. |
+| Select BETWEEN LIKE ORDER BY | Active | 310,30 μs | 1.619,05 μs | 1.308,75 μs | 80,83% | :white_check_mark: | Combined predicate and ordering benchmark using BETWEEN, LIKE, and ORDER BY. |
+| Select correlated count | Active | 729,86 μs | 2.702,63 μs | 1.972,77 μs | 72,99% | :white_check_mark: | Complex query benchmark using a correlated COUNT subquery in a predicate. |
+| Select EXISTS predicate | Active | 504,38 μs | 6.648,02 μs | 6.143,64 μs | 92,41% | :white_check_mark: | Complex query benchmark using EXISTS with a correlated subquery. |
+| Select IN subquery | Active | 435,83 μs | 1.409,73 μs | 973,90 μs | 69,08% | :white_check_mark: | Complex query benchmark using an IN sub-select predicate. |
+| Select LEFT JOIN anti-join | Active | 492,18 μs | 1.884,78 μs | 1.392,61 μs | 73,89% | :white_check_mark: | Complex query benchmark using LEFT JOIN ... IS NULL anti-join semantics. |
+| Select NOT EXISTS predicate | Active | 576,52 μs | 1.863,23 μs | 1.286,71 μs | 69,06% | :white_check_mark: | Complex query benchmark using NOT EXISTS with a correlated subquery. |
+| Select NOT IN subquery | Active | 446,90 μs | 1.890,75 μs | 1.443,85 μs | 76,36% | :white_check_mark: | Complex query benchmark using a NOT IN sub-select predicate. |
+| Range and pivot | Active | 1.744,05 μs | N/A | - | - | - | Combined range filtering and pivot-style aggregation benchmark. |
+| Select scalar CASE matrix | Active | 943,65 μs | 2.442,16 μs | 1.498,51 μs | 61,36% | :white_check_mark: | Complex query benchmark combining scalar subqueries and CASE expressions. |
+| Select scalar subquery | Active | 356,14 μs | 1.452,35 μs | 1.096,21 μs | 75,48% | :white_check_mark: | Complex query benchmark using a scalar sub-select. |
+| Scalar subquery CASE matrix | Active | 899,80 μs | N/A | - | - | - | Scalar subquery CASE matrix benchmark. |
+| Window functions | Active | 903,68 μs | N/A | - | - | - | Combined row-number, lag, and lead benchmark. |
+| STRING_SPLIT projection | Active | 3,62 μs | N/A | - | - | - | Projection benchmark for STRING_SPLIT over a user email column. |
+| UNION ALL projection | Active | 570,12 μs | 1.503,68 μs | 933,56 μs | 62,09% | :white_check_mark: | Complex query benchmark for UNION ALL over compatible projections. |
+| UNION projection | Active | 642,00 μs | 2.314,39 μs | 1.672,39 μs | 72,26% | :white_check_mark: | Complex query benchmark for UNION over compatible projections. |
+| Upsert insert then update | Active | N/A | N/A | - | - | - | Insert a row with upsert and then update the same row with a second upsert. |
+| Window FIRST_VALUE and LAST_VALUE | Active | 645,08 μs | 1.924,63 μs | 1.279,55 μs | 66,48% | :white_check_mark: | Backlog benchmark for first/last value window functions. |
+| Window LAG | Active | 401,22 μs | 4.038,15 μs | 3.636,93 μs | 90,06% | :white_check_mark: | Backlog benchmark for LAG/analytic window processing. |
+| Window LEAD | Active | 509,06 μs | 1.838,96 μs | 1.329,90 μs | 72,32% | :white_check_mark: | Backlog benchmark for LEAD/analytic window processing. |
+| Window NTH_VALUE | Active | 540,90 μs | 1.719,58 μs | 1.178,68 μs | 68,54% | :white_check_mark: | Backlog benchmark for NTH_VALUE window function. |
+| Window NTILE | Active | 682,43 μs | 1.702,33 μs | 1.019,91 μs | 59,91% | :white_check_mark: | Backlog benchmark for NTILE distribution windows. |
+| Window PERCENT_RANK and CUME_DIST | Active | 968,95 μs | 1.791,32 μs | 822,37 μs | 45,91% | :white_check_mark: | Backlog benchmark for percentile distribution windows. |
+| Window RANK and DENSE_RANK | Active | 1.095,52 μs | 3.004,10 μs | 1.908,58 μs | 63,53% | :white_check_mark: | Backlog benchmark for ranking window functions. |
+| Window ROW_NUMBER | Active | 365,20 μs | 2.850,07 μs | 2.484,87 μs | 87,19% | :white_check_mark: | Backlog benchmark for ROW_NUMBER window function. |
 | **Batch** |  |  |  |  |  |  |  |
-| Batch insert 10 | Active | 1.210,78 μs | 571.418,18 μs | 570.207,40 μs | 99,79% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
-| Batch insert 100 | Active | 5.538,00 μs | 606.439,32 μs | 600.901,32 μs | 99,09% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
-| Batch mixed read/write | Active | 1.165,12 μs | 560.542,05 μs | 559.376,93 μs | 99,79% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
-| Batch non-query | Active | 964,53 μs | 528.610,75 μs | 527.646,23 μs | 99,82% | :white_check_mark: | Benchmark for pure non-query batch execution. |
-| Batch reader multi-result | Active | 1.239,14 μs | 655.274,44 μs | 654.035,30 μs | 99,81% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
-| Batch row count in batch | Deprecated | 894,68 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
-| Batch scalar | Active | 1.278,66 μs | 600.425,70 μs | 599.147,04 μs | 99,79% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
-| Batch transaction control | Active | 967,66 μs | 1.036.978,73 μs | 1.036.011,07 μs | 99,91% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
-| Insert batch 10 | Active | 1.712,05 μs | 958.141,99 μs | 956.429,94 μs | 99,82% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
-| Insert batch 100 | Active | 8.910,50 μs | 1.267.229,63 μs | 1.258.319,13 μs | 99,3% | :white_check_mark: |  |
-| Insert batch 100 parallel | Active | 10.752,88 μs | 2.528.292,78 μs | 2.517.539,90 μs | 99,57% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
-| Parse multi-statement batch | Active | 7,20 μs | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
-| Row count in batch | Active | 850,30 μs | 994.136,12 μs | 993.285,82 μs | 99,91% | :white_check_mark: | Rowcount tracking across batch statements. |
+| Batch insert 10 | Active | 1.227,94 μs | 523.254,80 μs | 522.026,86 μs | 99,77% | :white_check_mark: | Multi-statement / runner-oriented batch insert scenario. |
+| Batch insert 100 | Active | 5.916,64 μs | 535.287,20 μs | 529.370,56 μs | 98,89% | :white_check_mark: | Multi-statement / runner-oriented batch insert 100 scenario. |
+| Batch mixed read/write | Active | 1.288,20 μs | 532.076,74 μs | 530.788,54 μs | 99,76% | :white_check_mark: | Mixed DML and query batch flow closer to real application scripts. |
+| Batch non-query | Active | 1.520,05 μs | 504.573,83 μs | 503.053,78 μs | 99,7% | :white_check_mark: | Benchmark for pure non-query batch execution. |
+| Batch reader multi-result | Active | 1.168,97 μs | 548.572,35 μs | 547.403,38 μs | 99,79% | :white_check_mark: | ExecuteReader and multi-result batch flow. |
+| Batch row count in batch | Deprecated | 816,90 μs | N/A | - | - | - | Alias benchmark for the batched row-count flow. |
+| Batch scalar | Active | 1.328,90 μs | 524.553,42 μs | 523.224,52 μs | 99,75% | :white_check_mark: | Multi-statement scalar pipeline benchmark. |
+| Batch transaction control | Active | 948,10 μs | 513.780,04 μs | 512.831,94 μs | 99,82% | :white_check_mark: | Batch flow with BEGIN/COMMIT/ROLLBACK or equivalent transaction control. |
+| Insert batch 10 | Active | 1.632,60 μs | 594.418,26 μs | 592.785,66 μs | 99,73% | :white_check_mark: | New benchmark for smaller batch size to complement InsertBatch100. |
+| Insert batch 100 | Active | 13.075,58 μs | 2.062.166,04 μs | 2.049.090,47 μs | 99,37% | :white_check_mark: |  |
+| Insert batch 100 parallel | Active | 14.047,15 μs | 2.387.078,28 μs | 2.373.031,13 μs | 99,41% | :white_check_mark: | Priority benchmark to measure concurrent batch insert throughput. |
+| Parse multi-statement batch | Active | N/A | N/A | - | - | - | Parser benchmark for multi-statement scripts and batch splitting. |
+| Row count in batch | Active | 828,20 μs | 552.685,38 μs | 551.857,18 μs | 99,85% | :white_check_mark: | Rowcount tracking across batch statements. |
 | **Core** |  |  |  |  |  |  |  |
-| All rows count | Active | 372,66 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
-| All rows snapshot | Active | 412,05 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
-| Check constraints invalid insert | Active | 725,14 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
-| Check constraints invalid update | Active | 1.383,49 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
-| Check constraints valid insert | Active | 1.163,74 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
-| Connection open | Active | 42,33 μs | 10.140,12 μs | 10.097,80 μs | 99,58% | :white_check_mark: |  |
-| Delete by PK | Active | 1.006,80 μs | 581.926,55 μs | 580.919,75 μs | 99,83% | :white_check_mark: |  |
-| Insert custom start id | Active | 1.259,02 μs | 504.090,08 μs | 502.831,06 μs | 99,75% | :white_check_mark: | Insert rows starting from a custom id. |
-| Insert default columns | Active | 1.235,30 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
-| Insert NOT NULL without default | Active | 371,78 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
-| Insert nullable columns | Active | 860,17 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
-| Insert single row | Active | 1.078,80 μs | 492.469,90 μs | 491.391,10 μs | 99,78% | :white_check_mark: |  |
-| Parameter date and currency matrix | Active | 1.723,47 μs | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
-| Parameter insert null round trip | Active | 2.549,36 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
-| Parameter insert round trip | Active | 2.409,90 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
-| Parameter insert single | Active | 1.112,99 μs | 676.739,93 μs | 675.626,94 μs | 99,84% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
-| Parameter projection | Active | 1.944,22 μs | 640.249,28 μs | 638.305,06 μs | 99,7% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
-| Parameter round trip matrix | Active | 1.535,85 μs | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
-| Parameter select by id | Active | 335,66 μs | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
-| Parameter select by name | Active | 393,28 μs | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
-| Parameter type matrix | Active | 1.808,42 μs | N/A | - | - | - | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
-| Parameter update/delete round trip | Active | 1.575,94 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
-| Row count after insert | Active | 665,06 μs | 761.311,00 μs | 760.645,94 μs | 99,91% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
-| Row count after select | Active | 282,56 μs | 7.465,13 μs | 7.182,57 μs | 96,21% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
-| Row count after update | Active | 956,58 μs | 555.865,10 μs | 554.908,52 μs | 99,83% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
-| Select by PK | Active | 177,45 μs | 2.959,85 μs | 2.782,40 μs | 94% | :white_check_mark: |  |
-| Select join | Active | 426,10 μs | 2.800,67 μs | 2.374,57 μs | 84,79% | :white_check_mark: |  |
-| Join count | Active | 331,20 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
-| Sequence CASE/WHERE matrix | Active | 959,45 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
-| Sequence current value | Active | 191,60 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
-| Sequence expression filter | Active | 1.533,14 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
-| Sequence insert expression | Active | 1.400,78 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
-| Sequence insert round-trip | Active | 2.137,88 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
-| Sequence join aggregate | Active | 3.322,52 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
-| Sequence next value | Active | 148,80 μs | 34.202,28 μs | 34.053,48 μs | 99,56% | :white_check_mark: |  |
-| Sequence select projection | Active | 360,44 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
-| Sequence temporal matrix | Active | 566,92 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
-| Stored procedure call | Active | 305,32 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
-| Typed field and function blend | Active | 4.187,88 μs | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
-| Typed field calculation matrix | Active | 3.462,84 μs | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
-| Typed field cast calculation matrix | Active | 2.760,68 μs | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
-| Typed field compound predicate matrix | Active | 1.726,02 μs | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
-| Typed field function matrix | Active | 2.831,90 μs | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
-| Typed field null comparison matrix | Active | 2.655,88 μs | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
-| Typed field predicate matrix | Active | 2.275,36 μs | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
-| Typed field storage matrix | Active | 4.052,22 μs | N/A | - | - | - | Insert and read back a wide typed column matrix with boundary values. |
-| Typed field text case matrix | Active | 3.386,25 μs | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
-| Typed field text length matrix | Active | 3.830,25 μs | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
-| Update by PK | Active | 1.039,15 μs | 569.385,77 μs | 568.346,62 μs | 99,82% | :white_check_mark: |  |
-| Update/delete round trip | Active | 1.352,43 μs | N/A | - | - | - | Update one row and delete another row in a single benchmark flow. |
-| Upsert | Active | 1.236,28 μs | 626.339,15 μs | 625.102,87 μs | 99,8% | :white_check_mark: |  |
+| All rows count | Active | 335,30 μs | N/A | - | - | - | Count the rows returned by a select over the seeded users table. |
+| All rows snapshot | Active | 408,13 μs | N/A | - | - | - | Capture the ordered Name snapshot returned by a select over the seeded users table. |
+| Check constraints invalid insert | Active | 1.920,13 μs | N/A | - | - | - | Attempt an insert that violates a CHECK constraint. |
+| Check constraints invalid update | Active | 2.383,14 μs | N/A | - | - | - | Attempt an update that violates a CHECK constraint. |
+| Check constraints valid insert | Active | 2.257,46 μs | N/A | - | - | - | Insert a row that satisfies the configured CHECK constraints. |
+| Connection open | Active | 26,50 μs | 6.272,40 μs | 6.245,90 μs | 99,58% | :white_check_mark: |  |
+| Delete by PK | Active | 1.180,88 μs | 566.659,85 μs | 565.478,98 μs | 99,79% | :white_check_mark: |  |
+| Insert custom start id | Active | 1.373,75 μs | 556.743,00 μs | 555.369,25 μs | 99,75% | :white_check_mark: | Insert rows starting from a custom id. |
+| Insert default columns | Active | 1.933,42 μs | N/A | - | - | - | Insert a row while omitting the default-backed columns. |
+| Insert NOT NULL without default | Active | 408,20 μs | N/A | - | - | - | Attempt an insert that omits a required NOT NULL column. |
+| Insert nullable columns | Active | 1.229,03 μs | N/A | - | - | - | Insert a row while omitting nullable columns. |
+| Insert single row | Active | 1.000,14 μs | 538.239,90 μs | 537.239,76 μs | 99,81% | :white_check_mark: |  |
+| Parameter date and currency matrix | Active | 2.547,88 μs | N/A | - | - | - | Benchmark for typed parameter projection across date and currency values. |
+| Parameter insert null round trip | Active | 1.499,33 μs | N/A | - | - | - | Benchmark for inserting nullable typed parameters and reading them back. |
+| Parameter insert round trip | Active | 2.445,85 μs | N/A | - | - | - | Benchmark for inserting rows with typed parameters and reading them back. |
+| Parameter insert single | Active | 1.106,88 μs | 909.395,28 μs | 908.288,40 μs | 99,88% | :white_check_mark: | Benchmark for binding parameters in a single-row INSERT. |
+| Parameter projection | Active | 1.903,83 μs | 551.008,62 μs | 549.104,80 μs | 99,65% | :white_check_mark: | Benchmark for binding a broad set of parameter types in a scalar projection. |
+| Parameter round trip matrix | Active | 1.349,80 μs | N/A | - | - | - | Benchmark for a typed insert/select round trip over user columns. |
+| Parameter select by id | Active | 288,58 μs | N/A | - | - | - | Benchmark for a parameterized lookup by id over a seeded users table. |
+| Parameter select by name | Active | 452,10 μs | N/A | - | - | - | Benchmark for a parameterized lookup by name over a seeded users table. |
+| Parameter type matrix | Active | 3.379,00 μs | N/A | - | - | - | Benchmark for typed parameter projection across text, numeric, temporal, GUID, and binary values. |
+| Parameter update/delete round trip | Active | 1.130,35 μs | N/A | - | - | - | Parameterized update and delete round trip over the users table. |
+| Row count after insert | Active | 723,63 μs | 543.005,52 μs | 542.281,90 μs | 99,87% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-insert tracking. |
+| Row count after select | Active | 271,88 μs | 2.206,27 μs | 1.934,39 μs | 87,68% | :white_check_mark: | FOUND_ROWS()/rowcount-style post-select tracking. |
+| Row count after update | Active | 804,23 μs | 542.122,45 μs | 541.318,23 μs | 99,85% | :white_check_mark: | ROWCOUNT/ROW_COUNT/CHANGES style post-update tracking. |
+| Select by PK | Active | 291,64 μs | 1.923,00 μs | 1.631,36 μs | 84,83% | :white_check_mark: |  |
+| Select join | Active | 409,88 μs | 11.322,16 μs | 10.912,28 μs | 96,38% | :white_check_mark: |  |
+| Join count | Active | 410,75 μs | N/A | - | - | - | Count the joined rows returned by the users and orders join. |
+| Sequence CASE/WHERE matrix | Active | 999,40 μs | N/A | - | - | - | Evaluate sequence values inside CASE and WHERE predicates. |
+| Sequence current value | Active | 162,05 μs | N/A | - | - | - | Read the current value from a database sequence after consumption. |
+| Sequence expression filter | Active | 1.143,92 μs | N/A | - | - | - | Use a sequence expression inside a filtered query. |
+| Sequence insert expression | Active | 1.661,48 μs | N/A | - | - | - | Insert rows using a sequence expression inside VALUES. |
+| Sequence insert round-trip | Active | 1.427,20 μs | N/A | - | - | - | Insert rows using sequence-generated keys and read them back. |
+| Sequence join aggregate | Active | 3.153,93 μs | N/A | - | - | - | Join sequence-driven rows and aggregate the results. |
+| Sequence next value | Active | 155,94 μs | 23.442,85 μs | 23.286,91 μs | 99,33% | :white_check_mark: |  |
+| Sequence select projection | Active | 348,30 μs | N/A | - | - | - | Project the next sequence value in a SELECT query. |
+| Sequence temporal matrix | Active | 636,67 μs | N/A | - | - | - | Combine sequence values with temporal expressions. |
+| Stored procedure call | Active | 192,03 μs | N/A | - | - | - | Benchmark for calling a registered stored procedure in the mock runtime. |
+| Typed field and function blend | Active | 4.112,90 μs | N/A | - | - | - | Typed inserts followed by common scalar functions over numeric, text, and temporal columns. |
+| Typed field calculation matrix | Active | 2.328,30 μs | N/A | - | - | - | Large projection query over typed columns with casts, arithmetic, and predicates. |
+| Typed field cast calculation matrix | Active | 2.895,23 μs | N/A | - | - | - | Typed inserts followed by casts, arithmetic, and boolean-style calculations. |
+| Typed field compound predicate matrix | Active | 1.319,90 μs | N/A | - | - | - | Typed inserts followed by a compound predicate count over text and null checks. |
+| Typed field function matrix | Active | 2.473,45 μs | N/A | - | - | - | Large projection query over typed columns with common SQL functions. |
+| Typed field null comparison matrix | Active | 2.616,80 μs | N/A | - | - | - | Typed inserts followed by null-handling and comparison predicates. |
+| Typed field predicate matrix | Active | 2.245,72 μs | N/A | - | - | - | Typed inserts followed by LIKE, BETWEEN, and null predicates. |
+| Typed field storage matrix | Active | 3.053,80 μs | N/A | - | - | - | Insert and read back a wide typed column matrix with boundary values. |
+| Typed field text case matrix | Active | 2.542,93 μs | N/A | - | - | - | Typed inserts followed by case conversion, trimming, and text predicates. |
+| Typed field text length matrix | Active | 2.704,95 μs | N/A | - | - | - | Typed inserts followed by text length, trim, and comparison projections. |
+| Update by PK | Active | 973,92 μs | 577.438,76 μs | 576.464,84 μs | 99,83% | :white_check_mark: |  |
+| Update/delete round trip | Active | 1.312,50 μs | N/A | - | - | - | Update one row and delete another row in a single benchmark flow. |
+| Upsert | Active | 1.122,78 μs | 587.757,33 μs | 586.634,55 μs | 99,81% | :white_check_mark: |  |
 | **Dialect** |  |  |  |  |  |  |  |
-| APPROX_COUNT_DISTINCT | Active | 139,45 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
-| Compression | Active | 117,28 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
-| DB2 alias math | Active | 404,38 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
+| APPROX_COUNT_DISTINCT | Active | 113,07 μs | N/A | - | - | - | Benchmark for APPROX_COUNT_DISTINCT. |
+| Compression | Active | 135,80 μs | N/A | - | - | - | Benchmark for COMPRESS and DECOMPRESS. |
+| DB2 alias math | Active | 418,73 μs | N/A | - | - | - | Benchmark for ABSVAL, MOD, TRUNC, and TRUNCATE. |
 | Execute block SQLSTATE 23000 | Active | N/A | N/A | - | - | - | Firebird EXECUTE BLOCK benchmark that traps SQLSTATE 23000. |
-| Firebird alias math | Active | 2,78 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
-| FORMAT | Active | 3,25 μs | N/A | - | - | - | Benchmark for FORMAT. |
-| FORMATMESSAGE | Active | 3,32 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
-| Greatest/least/mod | Active | 3,20 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
-| ISJSON | Active | 3,28 μs | N/A | - | - | - | Benchmark for ISJSON. |
-| Math COT | Active | 197,96 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
-| Math functions | Active | 887,88 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
-| Math LOG2 | Active | 2,00 μs | N/A | - | - | - | Benchmark for LOG2. |
-| Math LOG base | Active | 2,36 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
-| Math PI | Active | 2,86 μs | N/A | - | - | - | Benchmark for PI. |
-| Math RAND | Active | 232,18 μs | N/A | - | - | - | Benchmark for RAND. |
-| Math remainder | Active | 2,55 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
-| Math transcendental functions | Active | 549,17 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
-| Math TRUNC | Active | 2,68 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
-| MySQL utility math | Active | 2,25 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
-| Parse family | Active | 131,68 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
-| Parse string aggregate within group | Active | 5,09 μs | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
-| Percentile aggregate functions | Active | 3,55 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
-| SCOPE_IDENTITY | Active | 144,63 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
-| SOUNDEX | Active | 147,62 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
-| SQL Server aggregate functions | Active | 115,32 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
-| SQL Server context functions | Active | 181,95 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
-| SQL Server metadata functions | Active | 165,52 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
-| SQL Server session functions | Active | 166,90 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
-| SQL Server special functions | Active | 197,70 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
-| SQL Server system functions | Active | 187,32 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
-| SQL Server transaction state functions | Active | 169,93 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
-| String aggregate | Active | 465,88 μs | 2.857,80 μs | 2.391,93 μs | 83,7% | :white_check_mark: |  |
-| String aggregate custom separator | Active | 563,54 μs | 4.171,57 μs | 3.608,03 μs | 86,49% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
-| String aggregate distinct | Active | 493,86 μs | 3.842,10 μs | 3.348,24 μs | 87,15% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
-| String aggregate group case matrix | Active | 2.153,99 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
-| String aggregate large group | Active | 458,25 μs | 3.881,11 μs | 3.422,86 μs | 88,19% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
-| String aggregate ordered | Active | 473,76 μs | 3.377,13 μs | 2.903,37 μs | 85,97% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
-| String aggregate summary matrix | Active | 886,72 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
-| String aggregation group case matrix | Active | 2.654,18 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
-| String aggregation summary matrix | Deprecated | 922,28 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
-| String aggregation variants | Active | 1.868,83 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
-| String basic functions | Active | 169,50 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
-| STRING_ESCAPE | Active | 3,55 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
-| SQL Server string metadata functions | Active | 158,64 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
-| SQL Server string utility functions | Active | 185,00 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
-| TRANSLATE | Active | 3,62 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
+| Firebird alias math | Active | 2,81 μs | N/A | - | - | - | Benchmark for ABSVAL, BIN, COSH, SINH, TANH, and TRUNC. |
+| FORMAT | Active | 2,00 μs | N/A | - | - | - | Benchmark for FORMAT. |
+| FORMATMESSAGE | Active | 2,72 μs | N/A | - | - | - | Benchmark for FORMATMESSAGE. |
+| Greatest/least/mod | Active | 2,32 μs | N/A | - | - | - | Benchmark for GREATEST, LEAST, and MOD. |
+| ISJSON | Active | 2,53 μs | N/A | - | - | - | Benchmark for ISJSON. |
+| Math COT | Active | 204,82 μs | N/A | - | - | - | Benchmark for COT and related inverse-trigonometric math. |
+| Math functions | Active | 994,80 μs | N/A | - | - | - | Benchmark for ABS, CEIL/CEILING, DEGREES, FLOOR, LN/LOG10, POWER, RADIANS, ROUND, SIGN, SQRT, and SQUARE. |
+| Math LOG2 | Active | 2,85 μs | N/A | - | - | - | Benchmark for LOG2. |
+| Math LOG base | Active | 2,90 μs | N/A | - | - | - | Benchmark for an explicit-base LOG function. |
+| Math PI | Active | 2,52 μs | N/A | - | - | - | Benchmark for PI. |
+| Math RAND | Active | 174,30 μs | N/A | - | - | - | Benchmark for RAND. |
+| Math remainder | Active | 3,24 μs | N/A | - | - | - | Benchmark for REMAINDER or MOD-style math operations. |
+| Math transcendental functions | Active | 673,00 μs | N/A | - | - | - | Benchmark for ACOS, ASIN, ATAN, ATAN2, COS, EXP, SIN, and TAN. |
+| Math TRUNC | Active | 1,96 μs | N/A | - | - | - | Benchmark for TRUNC and optional scale variants. |
+| MySQL utility math | Active | 2,32 μs | N/A | - | - | - | Benchmark for BIN, GREATEST, LEAST, LOG2, MOD, POW, and TRUNCATE. |
+| Parse family | Active | 127,73 μs | N/A | - | - | - | Benchmark for PARSE, TRY_CONVERT, and TRY_PARSE. |
+| Parse string aggregate within group | Active | N/A | N/A | - | - | - | Parser benchmark for ordered-set aggregate syntax. |
+| Percentile aggregate functions | Active | 2,64 μs | N/A | - | - | - | Benchmark for PERCENTILE_CONT and PERCENTILE_DISC. |
+| SCOPE_IDENTITY | Active | 139,32 μs | N/A | - | - | - | Benchmark for SCOPE_IDENTITY. |
+| SOUNDEX | Active | 124,75 μs | N/A | - | - | - | Benchmark for SOUNDEX and DIFFERENCE. |
+| SQL Server aggregate functions | Active | 127,42 μs | N/A | - | - | - | Benchmark for SQL Server aggregate scalar functions. |
+| SQL Server context functions | Active | 154,90 μs | N/A | - | - | - | Benchmark for SQL Server context scalar functions. |
+| SQL Server metadata functions | Active | 138,78 μs | N/A | - | - | - | Benchmark for SQL Server metadata scalar functions. |
+| SQL Server session functions | Active | 131,21 μs | N/A | - | - | - | Benchmark for SQL Server session scalar functions. |
+| SQL Server special functions | Active | 137,61 μs | N/A | - | - | - | Benchmark for SQL Server special scalar functions. |
+| SQL Server system functions | Active | 132,56 μs | N/A | - | - | - | Benchmark for SQL Server system scalar functions. |
+| SQL Server transaction state functions | Active | 128,30 μs | N/A | - | - | - | Benchmark for SQL Server transaction-state scalar functions. |
+| String aggregate | Active | 386,80 μs | 1.741,76 μs | 1.354,96 μs | 77,79% | :white_check_mark: |  |
+| String aggregate custom separator | Active | 410,88 μs | 1.807,70 μs | 1.396,83 μs | 77,27% | :white_check_mark: | Aggregate concatenation with custom separator benchmark. |
+| String aggregate distinct | Active | 529,10 μs | 1.655,04 μs | 1.125,94 μs | 68,03% | :white_check_mark: | DISTINCT aggregate concatenation benchmark. |
+| String aggregate group case matrix | Active | 728,98 μs | N/A | - | - | - | Grouped string aggregation matrix with CASE and COALESCE. |
+| String aggregate large group | Active | 393,15 μs | 1.147,98 μs | 754,83 μs | 65,75% | :white_check_mark: | Large-group concatenation benchmark to stress aggregation engine. |
+| String aggregate ordered | Active | 399,28 μs | 1.514,75 μs | 1.115,47 μs | 73,64% | :white_check_mark: | Ordered STRING_AGG / GROUP_CONCAT / LISTAGG benchmark. |
+| String aggregate summary matrix | Active | 972,97 μs | N/A | - | - | - | Summary matrix combining ordered concatenation and row-count checks. |
+| String aggregation group case matrix | Active | 663,55 μs | N/A | - | - | - | Alias benchmark for the grouped string aggregation matrix. |
+| String aggregation summary matrix | Deprecated | 873,50 μs | N/A | - | - | - | Alias benchmark for the string aggregation summary matrix. |
+| String aggregation variants | Active | 1.491,96 μs | N/A | - | - | - | Composite benchmark for the plain, ordered, distinct, custom-separator, and large-group string aggregation flows. |
+| String basic functions | Active | 132,40 μs | N/A | - | - | - | Benchmark for LEN, LTRIM, RTRIM, and UNICODE. |
+| STRING_ESCAPE | Active | 2,56 μs | N/A | - | - | - | Benchmark for STRING_ESCAPE. |
+| SQL Server string metadata functions | Active | 133,44 μs | N/A | - | - | - | Benchmark for PARSENAME, QUOTENAME, and STR. |
+| SQL Server string utility functions | Active | 139,38 μs | N/A | - | - | - | Benchmark for ASCII, CHARINDEX, BINARY_CHECKSUM, CHECKSUM, REPLICATE, REVERSE, SPACE, and STUFF. |
+| TRANSLATE | Active | 2,45 μs | N/A | - | - | - | Benchmark for TRANSLATE. |
 | **Json** |  |  |  |  |  |  |  |
-| JSON each from array | Active | 2,22 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
-| JSON each from object | Active | 2,67 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
-| JSON insert cast | Active | 221,90 μs | 4.075,68 μs | 3.853,78 μs | 94,56% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
-| JSON insert cast returns null | Active | 186,30 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
-| JSON missing path read | Active | 221,83 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
-| JSON missing path returns null | Deprecated | 208,14 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
-| JSON_MODIFY replace | Active | 2,28 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
-| JSON path read | Active | 237,28 μs | 3.685,22 μs | 3.447,94 μs | 93,56% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
-| JSON_QUERY root fragment | Active | 199,65 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
-| JSON scalar read | Active | 240,30 μs | 3.548,44 μs | 3.308,14 μs | 93,23% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
-| JSON tree structure | Active | 2,68 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
-| JSON typed field matrix | Active | 2.946,19 μs | N/A | - | - | - | Large projection query over JSON profile columns and typed fields. |
-| OPENJSON array | Active | 3,20 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
-| Parse JSON extract | Active | 6,40 μs | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
+| JSON each from array | Active | 3,14 μs | N/A | - | - | - | Read rows from json_each over a JSON array. |
+| JSON each from object | Active | 3,34 μs | N/A | - | - | - | Read rows from json_each over a JSON object. |
+| JSON insert cast | Active | 231,00 μs | 2.330,10 μs | 2.099,10 μs | 90,09% | :white_check_mark: | JSON insert/extract flow including type coercion and cast overhead. |
+| JSON insert cast returns null | Active | 178,70 μs | N/A | - | - | - | Alias benchmark for the JSON insert/cast flow when the provider returns null. |
+| JSON missing path read | Active | 206,00 μs | N/A | - | - | - | Path-oriented JSON extraction when the target path is absent. |
+| JSON missing path returns null | Deprecated | 208,80 μs | N/A | - | - | - | Alias benchmark for a missing JSON path that returns null. |
+| JSON_MODIFY replace | Active | 2,98 μs | N/A | - | - | - | Replace a nested JSON value with JSON_MODIFY. |
+| JSON path read | Active | 243,58 μs | 2.550,18 μs | 2.306,60 μs | 90,45% | :white_check_mark: | Path-oriented JSON extraction with nested traversal. |
+| JSON_QUERY root fragment | Active | 247,00 μs | N/A | - | - | - | Read a raw root fragment with JSON_QUERY. |
+| JSON scalar read | Active | 209,20 μs | 2.630,28 μs | 2.421,08 μs | 92,05% | :white_check_mark: | JSON_VALUE / JSON_EXTRACT / operator-based scalar access. |
+| JSON tree structure | Active | 3,00 μs | N/A | - | - | - | Read rows from json_tree over JSON. |
+| JSON typed field matrix | Active | 2.591,90 μs | N/A | - | - | - | Large projection query over JSON profile columns and typed fields. |
+| OPENJSON array | Active | 2,62 μs | N/A | - | - | - | Read rows from OPENJSON over a JSON array. |
+| Parse JSON extract | Active | N/A | N/A | - | - | - | Parser benchmark for JSON path extraction expressions. |
 | **Setup** |  |  |  |  |  |  |  |
-| Create schema | Active | 578,28 μs | 420.126,78 μs | 419.548,50 μs | 99,86% | :white_check_mark: |  |
-| Create table | Active | N/A | N/A | - | - | - | Create the benchmark users table. |
-| Create table with FK | Active | 768,00 μs | 1.257.394,95 μs | 1.256.626,95 μs | 99,94% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
-| Create table with FK insert | Active | 880,23 μs | 1.256.019,40 μs | 1.255.139,17 μs | 99,93% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
-| Drop table | Active | 475,76 μs | 571.122,63 μs | 570.646,87 μs | 99,92% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
-| Insert in table with FK | Deprecated | 714,48 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
+| Create schema | Active | 408,75 μs | 531.430,25 μs | 531.021,50 μs | 99,92% | :white_check_mark: |  |
+| Create table | Active | 472,98 μs | 535.180,45 μs | 534.707,47 μs | 99,91% | :white_check_mark: | Create the benchmark users table. |
+| Create table with FK | Active | 798,52 μs | 1.142.574,58 μs | 1.141.776,06 μs | 99,93% | :white_check_mark: | Create the benchmark users and orders tables with a foreign-key relationship. |
+| Create table with FK insert | Active | 712,05 μs | 1.139.561,35 μs | 1.138.849,30 μs | 99,94% | :white_check_mark: | Create the foreign-key tables and insert a referenced row. |
+| Drop table | Active | 460,78 μs | 524.597,77 μs | 524.137,00 μs | 99,91% | :white_check_mark: | Drop the benchmark users table created by the DDL workflow. |
+| Insert in table with FK | Deprecated | 776,63 μs | N/A | - | - | - | Alias benchmark for the foreign-key table insert flow. |
 | **Temporal** |  |  |  |  |  |  |  |
-| Date scalar | Active | 149,82 μs | 2.510,05 μs | 2.360,23 μs | 94,03% | :white_check_mark: |  |
-| Scalar temporal matrix | Active | 655,30 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
-| Temporal arithmetic matrix | Active | 2.476,53 μs | N/A | - | - | - | Large projection query over temporal arithmetic and fallback logic. |
-| Temporal comparison matrix | Active | 2.919,44 μs | N/A | - | - | - | Large projection query over temporal comparisons and fallback logic. |
-| Temporal current timestamp | Active | 191,18 μs | 6.870,63 μs | 6.679,46 μs | 97,22% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
-| Temporal DATEADD | Active | 194,40 μs | 3.128,20 μs | 2.933,80 μs | 93,79% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
-| Temporal DATEDIFF_BIG | Active | 3,30 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
-| Temporal DATETRUNC | Active | 2,84 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
-| Temporal EOMONTH | Active | 2,28 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
-| Temporal field matrix | Active | 2.352,65 μs | N/A | - | - | - | Large projection query over temporal columns and typed fields. |
-| Temporal FROMPARTS | Active | 3,18 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
-| Temporal NOW in ORDER BY | Active | 160,55 μs | 3.650,86 μs | 3.490,31 μs | 95,6% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
-| Temporal NOW in WHERE | Active | 105,50 μs | 3.501,70 μs | 3.396,20 μs | 96,99% | :white_check_mark: | Predicate evaluation with current time function. |
-| Temporal time zone offset | Active | 3,38 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
+| Date scalar | Active | 196,26 μs | 1.786,65 μs | 1.590,39 μs | 89,02% | :white_check_mark: |  |
+| Scalar temporal matrix | Active | 648,52 μs | N/A | - | - | - | Composite benchmark for date scalar, current timestamp, DATEADD, and current-time predicate/order flows. |
+| Temporal arithmetic matrix | Active | 3.332,94 μs | N/A | - | - | - | Large projection query over temporal arithmetic and fallback logic. |
+| Temporal comparison matrix | Active | 3.138,70 μs | N/A | - | - | - | Large projection query over temporal comparisons and fallback logic. |
+| Temporal current timestamp | Active | 184,66 μs | 1.609,34 μs | 1.424,68 μs | 88,53% | :white_check_mark: | CURRENT_TIMESTAMP / NOW / GETDATE / SYSTIMESTAMP benchmark. |
+| Temporal DATEADD | Active | 355,13 μs | 1.585,58 μs | 1.230,46 μs | 77,6% | :white_check_mark: | DATEADD / DATE_ADD / TIMESTAMPADD cross-dialect benchmark. |
+| Temporal DATEDIFF_BIG | Active | 3,13 μs | N/A | - | - | - | DATEDIFF_BIG benchmark for large-span differences. |
+| Temporal DATETRUNC | Active | 3,70 μs | N/A | - | - | - | DATETRUNC benchmark for SQL Server-compatible providers. |
+| Temporal EOMONTH | Active | 2,70 μs | N/A | - | - | - | EOMONTH benchmark for month-end calculation. |
+| Temporal field matrix | Active | 3.167,70 μs | N/A | - | - | - | Large projection query over temporal columns and typed fields. |
+| Temporal FROMPARTS | Active | 2,34 μs | N/A | - | - | - | DATEFROMPARTS, DATETIMEFROMPARTS, and related constructor benchmark. |
+| Temporal NOW in ORDER BY | Active | 376,48 μs | 2.405,30 μs | 2.028,82 μs | 84,35% | :white_check_mark: | Sort/order benchmark involving current time expressions. |
+| Temporal NOW in WHERE | Active | 136,73 μs | 1.745,10 μs | 1.608,38 μs | 92,17% | :white_check_mark: | Predicate evaluation with current time function. |
+| Temporal time zone offset | Active | 4,02 μs | N/A | - | - | - | DATEPART, DATENAME, TODATETIMEOFFSET, and SWITCHOFFSET benchmark. |
 | **Transactions** |  |  |  |  |  |  |  |
-| Nested savepoint flow | Active | 1.298,13 μs | 545.666,07 μs | 544.367,94 μs | 99,76% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
-| Parameter transaction commit | Active | 4.528,74 μs | N/A | - | - | - | Commit typed parameter inserts inside a transaction. |
-| Parameter transaction rollback | Active | 1.603,27 μs | N/A | - | - | - | Roll back typed parameter inserts inside a transaction. |
-| Release savepoint | Active | 70,52 μs | 9.973,49 μs | 9.902,97 μs | 99,29% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
-| Rollback to savepoint | Active | 1.161,21 μs | 535.638,16 μs | 534.476,95 μs | 99,78% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
-| Savepoint create | Active | 40,10 μs | 3.966,38 μs | 3.926,28 μs | 98,99% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
-| Transactional update/delete commit | Active | 2.375,28 μs | N/A | - | - | - | Commit an update/delete workflow inside one transaction. |
-| Transaction commit | Active | 1.888,28 μs | 592.464,32 μs | 590.576,04 μs | 99,68% | :white_check_mark: |  |
-| Transaction rollback | Active | 1.941,10 μs | 525.683,98 μs | 523.742,88 μs | 99,63% | :white_check_mark: |  |
+| Nested savepoint flow | Active | 1.633,02 μs | 547.488,40 μs | 545.855,38 μs | 99,7% | :white_check_mark: | Benchmark for nested savepoint orchestration in realistic transactional flows. |
+| Parameter transaction commit | Active | 2.377,18 μs | N/A | - | - | - | Commit typed parameter inserts inside a transaction. |
+| Parameter transaction rollback | Active | 1.750,45 μs | N/A | - | - | - | Roll back typed parameter inserts inside a transaction. |
+| Release savepoint | Active | 100,08 μs | 3.027,26 μs | 2.927,18 μs | 96,69% | :white_check_mark: | Benchmark for RELEASE SAVEPOINT handling. |
+| Rollback to savepoint | Active | 1.766,15 μs | 552.111,56 μs | 550.345,41 μs | 99,68% | :white_check_mark: | Benchmark for rollback-to-savepoint and snapshot restoration. |
+| Savepoint create | Active | 77,55 μs | 2.039,50 μs | 1.961,95 μs | 96,2% | :white_check_mark: | Benchmark for SAVEPOINT creation cost and transaction state tracking. |
+| Transactional update/delete commit | Active | 1.405,20 μs | N/A | - | - | - | Commit an update/delete workflow inside one transaction. |
+| Transaction commit | Active | 1.107,70 μs | 528.232,97 μs | 527.125,27 μs | 99,79% | :white_check_mark: |  |
+| Transaction rollback | Active | 947,18 μs | 552.317,84 μs | 551.370,66 μs | 99,83% | :white_check_mark: |  |
 
 Source files:
 - ./../../../docs/Wiki/BenchmarkResults/results/results/DbSqlLikeMem.Benchmarks.Suites.Db2_DbSqlLikeMem_Benchmarks-report.html
